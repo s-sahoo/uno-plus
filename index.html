@@ -464,14 +464,22 @@
 
     <div class="content up-prose">
       <h4 class="title is-5">Skip-layer LoRA</h4>
-      <div class="up-placeholder">Placeholder: LoRA on 25% of the layers against LoRA on every layer, in acceptance length, throughput and training time.</div>
+      <p>Figure 9 compares adapters on every layer with adapters on half of the layers, on K2H-7B. Halving the layers halves the trainable adapter parameters, from 349M to 175M, and cuts the training time for the same 9,375 steps by 11.7%, from 6.34 to 5.60 hours. The saving is smaller than the cut in parameters because the forward and backward passes still run through every layer. Acceptance length changes by −3.3% to +1.8% across six draft shapes, with no consistent direction.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_skip.svg" alt="Left: training time for 9,375 steps, 6.34 hours with LoRA on all layers and 5.60 hours with LoRA on half the layers. Right: acceptance length for six draft shapes, changing by between minus 3.3% and plus 1.8%."></div>
+      <p class="up-caption"><b>Figure 9.</b> Skip-layer LoRA on K2H-7B, with LoRA on all 36 layers or on 18 of them. Left: training time for 9,375 steps (−11.7%). Right: acceptance length averaged over 12 benchmarks. The two adapters also differ slightly in which layers use a draft attention window.</p>
+    </div>
+
+    <div class="content up-prose">
       <h4 class="title is-5">Draft-only INT4</h4>
-      <p>Figure 9 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
+      <p>Figure 10 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 9.</b> Speedup over AR at C=1 by input length on Qwen3.8-27B (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
+      <p class="up-caption"><b>Figure 10.</b> Speedup over AR at C=1 by input length on Qwen3.8-27B (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
     </div>
 
     <div class="content up-prose">
@@ -493,7 +501,7 @@
             <li><b>Downstream accuracy parity.</b> Uno-Plus is lossless by construction: every emitted token is verified against the unmodified BF16 target. We are running the empirical parity evaluation on math, coding and long-context benchmarks.</li>
             <li><b>Model coverage.</b> The throughput results are on a hybrid linear-attention model (Qwen3.8-27B), and the training-recipe and causal-head ablations are on a dense model (K2H-7B). MoVA and mixture-of-experts models are in progress.</li>
             <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on K2H-7B are not yet included.</li>
-            <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. Skip-layer LoRA is still being measured on its own.</li>
+            <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. The skip-layer ablation uses LoRA on half of the layers; the quarter-layer setting is still being measured.</li>
           </ul>
           <p>The broader takeaway from our serving study is that the best speculative decoding configuration depends on the serving regime, not only on the model: concurrency, context length, and the memory left over after the weights. The server, not the checkpoint, should choose the draft configuration, and four rules are enough to make that choice.</p>
         </div>
