@@ -113,6 +113,16 @@
                           </a>
                         </span>
 
+                        <!-- HuggingFace collection -->
+                        <span class="link-block">
+                          <a href="https://huggingface.co/collections/IFM/uno-plus-6b15203ceca6c3dfbc7933d8" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                            <span class="icon">
+                              <p>&#129303;</p>
+                            </span>
+                            <span>Models</span>
+                          </a>
+                        </span>
+
 
             </div>
           </div>
@@ -132,13 +142,13 @@
 <div class="content">
         <ol>
           <li>
-            <b>A simpler training recipe.</b> The target model writes its own answers to an open-source prompt set, and the adapters are trained on those answers with one block size and a single distillation loss. No curriculum is needed, and neither is the model's original training data.
+            <b>A simpler training recipe.</b> The target model writes its own answers to an open-source prompt set, and the adapters are trained on those answers with one block size and a distillation loss weighted by position in the block. No curriculum is needed, and neither is the model's original training data.
           </li>
           <li>
             <b>A causal head for longer accepted drafts.</b> After the single parallel draft pass, a small head walks the block from left to right and corrects each position using the token drafted just before it, so that neighbouring guesses fit together.
           </li>
           <li>
-            <b>A lighter draft.</b> Adapters sit on a quarter of the layers. Drafting reads a separate INT4 copy of the weights, while verification keeps the original BF16 weights, so the output is unchanged. With one request at a time (concurrency C=1), the INT4 draft is 11%–22% faster than a BF16 draft at every input length from 1k to 100k tokens.
+            <b>A lighter draft.</b> Adapters sit on a quarter of the layers, spaced evenly through the network. Drafting reads a separate INT4 copy of the weights, while verification keeps the original BF16 weights, so the output is unchanged. With one request at a time (concurrency C=1), the INT4 draft is 11%–22% faster than a BF16 draft at every input length from 1k to 100k tokens.
           </li>
           <li>
             <b>Fast under high load.</b> A four-rule schedule chooses the draft shape from the number of concurrent requests alone, and matches the best configuration in 25 of the 28 settings we tested (inputs of 1k–100k tokens, 1–64 concurrent requests). With 64 concurrent requests on Qwen3.8-27B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> stays 1.20×–1.22× faster than plain autoregressive decoding at 2k and 8k inputs, while DFlash2 and DSpine fall below it, to 0.78×–0.91×.
@@ -308,7 +318,7 @@
       <ul>
         <li><b>Self-generated data from open prompts.</b> The target model writes its own answers to the prompts of an open-source dataset, and the adapters are trained on those answers. Any open-weight model can produce this data, and its original training data is not needed.</li>
         <li><b>One block size.</b> Training uses block size 8 from start to finish, with no block-size curriculum.</li>
-        <li><b>Loss reweighting.</b> Uno trained with a weighted sum of two distillation losses, 0.01·KL + 1·TV, where TV is the total-variation distance between the draft's and the AR model's next-token distributions. Uno-Plus sets the KL weight to zero and trains on the TV distance alone. In standard speculative sampling a drafted token is accepted with probability one minus this distance, so the loss targets acceptance directly.</li>
+        <li><b>Loss reweighting across block positions.</b> A draft is accepted only up to its first rejected token. An error early in the block therefore discards every token drafted after it, while an error at the last position costs only that one token. The positions of a block do not matter equally, so Uno-Plus gives the distillation loss at each block position its own weight instead of weighting all positions the same.</li>
       </ul>
 
       <h3 class="title is-4">Longer accepted drafts: a causal head</h3>
@@ -358,7 +368,7 @@
 
       <h3 class="title is-4">A lighter draft</h3>
       <p>Bottleneck 2 is the cost of drafting with the whole model. Uno-Plus reduces it on both the training side and the inference side (Figure 4).</p>
-      <p><b>LoRA on a quarter of the layers.</b> Uno attached adapters to every layer. Uno-Plus attaches them to 25% of the layers, and the other 75% run the frozen base weights unchanged during drafting. Each draft pass does a quarter of the adapter work, and training updates a quarter as many adapter parameters, which cuts training time substantially.</p>
+      <p><b>LoRA on a quarter of the layers.</b> Uno attached adapters to every layer. Uno-Plus attaches them to 25% of the layers, spaced evenly through the depth of the network, and the other 75% run the frozen base weights unchanged during drafting. Each draft pass does a quarter of the adapter work, and training updates a quarter as many adapter parameters, which cuts training time substantially.</p>
       <p><b>Draft-only INT4.</b> This option exists only because the drafter is the whole model. A separate draft model is already small, so quantizing it saves little. Quantizing a plain AR model does save memory traffic, but it changes the model's outputs. A diffusion-augmented LLM drafts with a complete copy of the model's weights, which is exactly where the memory traffic is, while its verification pass needs the original weights untouched. Uno-Plus therefore keeps two copies: the adapters are folded into the base weights and quantized to INT4 for the draft pass, and the verification pass runs the original BF16 weights.</p>
       <div class="up-callout">
         <p><b>Why this costs no quality.</b> Rejection sampling compares each proposed token against the unmodified BF16 model. Quantization error in the draft can only make a proposal more likely to be rejected. It can lower the acceptance length \(\alpha\), but it cannot move a single token of the output distribution, because no quantized weight is consulted when deciding what to emit. The draft pass reads about 4× fewer weight bytes, and the INT4 copy adds about a quarter of the model's BF16 weight memory.</p>
@@ -402,7 +412,7 @@
           <text x="520" y="256" class="dg-small">so the output is exactly the AR model's</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 4.</b> The lighter draft. Left: adapters sit on a quarter of the layers, and the rest of the draft pass runs the frozen base weights. Right: the draft pass reads a separate INT4 copy of the weights, with the adapters folded in, which is a quarter of the size of the BF16 weights. The check pass still reads the original BF16 weights, so quantization can lower the acceptance length but never changes the output.</p>
+      <p class="up-caption"><b>Figure 4.</b> The lighter draft. Left: adapters sit on a quarter of the layers, spaced evenly through the network, and the rest of the draft pass runs the frozen base weights. Right: the draft pass reads a separate INT4 copy of the weights, with the adapters folded in, which is a quarter of the size of the BF16 weights. The check pass still reads the original BF16 weights, so quantization can lower the acceptance length but never changes the output.</p>
     </div>
 
     <div class="content up-prose">
