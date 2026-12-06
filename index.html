@@ -322,16 +322,100 @@
       </ul>
 
       <h3 class="title is-4">Longer accepted drafts: a causal head</h3>
-      <p>The diffusion pathway drafts every position of the block at once. Its hidden states carry rich information about the whole block, but each position is predicted without knowing which tokens were actually drafted before it. Two neighbouring guesses can each look plausible and still not fit together, and the first such mismatch ends the accepted prefix.</p>
-      <p>Uno-Plus adds a small causal head on top of the draft. The head reads the draft's hidden states from left to right and conditions each position on the tokens drafted before it. The draft backbone stays fully parallel, and only the lightweight head runs in order. Verification is unchanged, so the output is still exactly the AR model's. DeepSeek's DSpark uses the same idea, a parallel draft backbone with a small serial output head (<a href="https://arxiv.org/abs/2607.05147" target="_blank">Cheng et al., 2026</a>).</p>
+      <p>The diffusion pathway drafts every position of the block at once. Its hidden states carry rich information about the whole block, but each position is predicted without knowing which tokens were actually drafted before it. Two neighbouring guesses can each look plausible and still not fit together, and the first such mismatch ends the accepted prefix. For example, after "… we flew in and visited", position 1 may guess "New" (as in New York) while position 2 guesses "Francisco" (as in San Francisco). Each guess is reasonable on its own; together they read "New Francisco", and the check rejects the block at position 2.</p>
+      <p>Uno-Plus adds a small causal head after the draft pass (Figure 3). The draft backbone still runs once, in parallel, over the whole block. The head then walks the block from left to right. Before each position is sampled, the head adds a learned correction to that position's scores, computed from the token just drafted before it. After "New", position 2 moves toward "York". Each step of the head is a lookup and a small vector update, not another pass through the model, so the in-order part adds almost nothing to the cost of a cycle. Verification is unchanged, so the output is still exactly the AR model's. DeepSeek's DSpark uses the same idea, a parallel draft backbone with a small serial output head (<a href="https://arxiv.org/abs/2607.05147" target="_blank">Cheng et al., 2026</a>).</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="scroll"><svg class="dg" viewBox="0 0 820 280" role="img" aria-label="Diagram: one parallel draft pass gives position 1 the guesses New or San and position 2 the guesses York or Francisco. Sampled independently, the draft can read New Francisco and is rejected at position 2. With the causal head, position 2 is corrected using the drafted token New, so it picks York and both tokens are accepted.">
+          <defs><marker id="dg-arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"></path></marker></defs>
+          <text x="20" y="28" class="dg-cap">Draft pass: one parallel forward</text>
+          <rect x="20" y="44" width="108" height="40" rx="6" class="dg-tok"></rect><text x="74" y="69" class="dg-t" text-anchor="middle">… visited</text>
+          <rect x="138" y="44" width="104" height="34" rx="6" class="dg-draft"></rect><text x="190" y="66" class="dg-t" text-anchor="middle">New  .50</text>
+          <rect x="138" y="84" width="104" height="34" rx="6" class="dg-draft"></rect><text x="190" y="106" class="dg-t" text-anchor="middle">San  .40</text>
+          <rect x="250" y="44" width="132" height="34" rx="6" class="dg-draft"></rect><text x="316" y="66" class="dg-t" text-anchor="middle">York  .45</text>
+          <rect x="250" y="84" width="132" height="34" rx="6" class="dg-draft"></rect><text x="316" y="106" class="dg-t" text-anchor="middle">Francisco  .45</text>
+          <text x="190" y="138" class="dg-small" text-anchor="middle">position 1</text>
+          <text x="316" y="138" class="dg-small" text-anchor="middle">position 2</text>
+          <text x="20" y="168" class="dg-small">Each position's guesses are computed</text>
+          <text x="20" y="185" class="dg-small">without knowing the other position's pick.</text>
+          <line x1="392" y1="88" x2="432" y2="62" class="dg-arrow" marker-end="url(#dg-arr3)"></line>
+          <line x1="392" y1="96" x2="432" y2="196" class="dg-arrow" marker-end="url(#dg-arr3)"></line>
+
+          <text x="442" y="56" class="dg-t" font-weight="600">No causal head</text>
+          <text x="442" y="74" class="dg-small">each position samples</text>
+          <text x="442" y="90" class="dg-small">on its own</text>
+          <rect x="612" y="40" width="80" height="40" rx="6" class="dg-ok"></rect><text x="652" y="65" class="dg-okt" text-anchor="middle">✓ New</text>
+          <rect x="698" y="40" width="114" height="40" rx="6" class="dg-bad"></rect><text x="755" y="65" class="dg-badt" text-anchor="middle">✗ Francisco</text>
+          <text x="612" y="100" class="dg-small">rejected at position 2</text>
+
+          <text x="442" y="196" class="dg-t" font-weight="600">With causal head</text>
+          <text x="442" y="214" class="dg-small">left to right,</text>
+          <text x="442" y="230" class="dg-small">using the previous</text><text x="442" y="246" class="dg-small">drafted token</text>
+          <path d="M652,186 C672,150 734,150 754,184" class="dg-arrow" fill="none" marker-end="url(#dg-arr3)"></path>
+          <text x="703" y="146" class="dg-small" text-anchor="middle">correction from "New"</text>
+          <rect x="612" y="188" width="80" height="40" rx="6" class="dg-ok"></rect><text x="652" y="213" class="dg-okt" text-anchor="middle">✓ New</text>
+          <rect x="698" y="188" width="114" height="40" rx="6" class="dg-ok"></rect><text x="755" y="213" class="dg-okt" text-anchor="middle">✓ York</text>
+          <text x="612" y="250" class="dg-small">after the correction:</text>
+          <text x="612" y="267" class="dg-small">York .92, Francisco .02</text>
+        </svg></div>
+      </div>
+      <p class="up-caption"><b>Figure 3.</b> The causal head on a two-token example; the probabilities are illustrative. The parallel draft pass gives each position its own guesses. Sampled independently, "New" and "Francisco" are each plausible but do not fit together, and the check rejects the block at position 2. The causal head runs after the parallel pass and corrects position 2 using the token drafted at position 1, so the draft reads "New York". The expensive draft pass is still a single parallel forward.</p>
+    </div>
+
+    <div class="content up-prose">
 
       <h3 class="title is-4">A lighter draft</h3>
-      <p>Limitation 2 is the cost of drafting with the whole model. Uno-Plus reduces it on both the training side and the inference side.</p>
+      <p>Limitation 2 is the cost of drafting with the whole model. Uno-Plus reduces it on both the training side and the inference side (Figure 4).</p>
       <p><b>LoRA on a quarter of the layers.</b> Uno attached adapters to every layer. Uno-Plus attaches them to 25% of the layers, and the other 75% run the frozen base weights unchanged during drafting. Each draft pass does a quarter of the adapter work, and training updates a quarter as many adapter parameters, which cuts training time substantially.</p>
       <p><b>Draft-only INT4.</b> This option exists only because the drafter is the whole model. A separate draft model is already small, so quantizing it saves little. Quantizing a plain AR model does save memory traffic, but it changes the model's outputs. A diffusion-augmented LLM drafts with a complete copy of the model's weights, which is exactly where the memory traffic is, while its verification pass needs the original weights untouched. Uno-Plus therefore keeps two copies: the adapters are folded into the base weights and quantized to INT4 for the draft pass, and the verification pass runs the original BF16 weights.</p>
       <div class="up-callout">
         <p><b>Why this costs no quality.</b> Rejection sampling compares each proposed token against the unmodified BF16 model. Quantization error in the draft can only make a proposal more likely to be rejected. It can lower the acceptance length \(\alpha\), but it cannot move a single token of the output distribution, because no quantized weight is consulted when deciding what to emit. The draft pass reads about 4× fewer weight bytes, and the INT4 copy adds about a quarter of the model's BF16 weight memory.</p>
       </div>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="scroll"><svg class="dg" viewBox="0 0 820 290" role="img" aria-label="Diagram. Left: a stack of eight layers in which two carry LoRA adapters and six run the frozen base weights. Right: the draft pass reads a small INT4 copy of the weights with the adapters folded in, and the check pass reads the unchanged BF16 weights, which are four times larger.">
+          <defs><marker id="dg-arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"></path></marker></defs>
+          <text x="20" y="28" class="dg-cap">LoRA on a quarter of the layers</text>
+          <rect x="20" y="42" width="200" height="20" rx="4" class="dg-w"></rect><text x="120" y="57" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="68" width="200" height="20" rx="4" class="dg-w"></rect><rect x="228" y="68" width="62" height="20" rx="4" class="dg-lora"></rect><text x="259" y="83" class="dg-lsmall" text-anchor="middle">LoRA</text><text x="120" y="83" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="94" width="200" height="20" rx="4" class="dg-w"></rect><text x="120" y="109" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="120" width="200" height="20" rx="4" class="dg-w"></rect><text x="120" y="135" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="146" width="200" height="20" rx="4" class="dg-w"></rect><text x="120" y="161" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="172" width="200" height="20" rx="4" class="dg-w"></rect><rect x="228" y="172" width="62" height="20" rx="4" class="dg-lora"></rect><text x="259" y="187" class="dg-lsmall" text-anchor="middle">LoRA</text><text x="120" y="187" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="198" width="200" height="20" rx="4" class="dg-w"></rect><text x="120" y="213" class="dg-small" text-anchor="middle">frozen</text>
+          <rect x="20" y="224" width="200" height="20" rx="4" class="dg-w"></rect><text x="120" y="239" class="dg-small" text-anchor="middle">frozen</text>
+          <text x="20" y="268" class="dg-small">Fewer adapters to train and to run;</text>
+          <text x="20" y="284" class="dg-small">other layers use the base weights</text>
+
+          <line x1="352" y1="20" x2="352" y2="280" class="dg-link"></line>
+
+          <text x="384" y="28" class="dg-cap">Draft-only INT4: two copies of the weights</text>
+          <text x="384" y="66" class="dg-t" font-weight="600">1. Draft</text><text x="384" y="84" class="dg-small">reads INT4 weights</text>
+          <rect x="520" y="48" width="64" height="44" rx="8" class="dg-q"></rect><text x="552" y="75" class="dg-qt" text-anchor="middle">INT4</text>
+          <line x1="590" y1="70" x2="622" y2="70" class="dg-arrow" marker-end="url(#dg-arr4)"></line>
+          <rect x="628" y="52" width="40" height="36" rx="6" class="dg-draft"></rect>
+          <rect x="672" y="52" width="40" height="36" rx="6" class="dg-draft"></rect>
+          <rect x="716" y="52" width="40" height="36" rx="6" class="dg-draft"></rect>
+          <rect x="760" y="52" width="40" height="36" rx="6" class="dg-draft"></rect>
+          <text x="520" y="112" class="dg-small">LoRA folded into the base weights,</text><text x="520" y="128" class="dg-small">a quarter of the BF16 bytes</text>
+
+          <line x1="780" y1="94" x2="780" y2="164" class="dg-arrow" marker-end="url(#dg-arr4)"></line>
+          <text x="772" y="152" class="dg-small" text-anchor="end">draft tokens</text>
+
+          <text x="384" y="190" class="dg-t" font-weight="600">2. Check</text><text x="384" y="208" class="dg-small">reads BF16 weights</text>
+          <rect x="520" y="170" width="280" height="44" rx="8" class="dg-w"></rect><text x="660" y="197" class="dg-t" text-anchor="middle">BF16 weights θ, unchanged</text>
+          <text x="520" y="240" class="dg-small">every emitted token is decided here,</text>
+          <text x="520" y="256" class="dg-small">so the output is exactly the AR model's</text>
+        </svg></div>
+      </div>
+      <p class="up-caption"><b>Figure 4.</b> The lighter draft. Left: adapters sit on a quarter of the layers, and the rest of the draft pass runs the frozen base weights. Right: the draft pass reads a separate INT4 copy of the weights, with the adapters folded in, which is a quarter of the size of the BF16 weights. The check pass still reads the original BF16 weights, so quantization can lower the acceptance length but never changes the output.</p>
+    </div>
+
+    <div class="content up-prose">
 
       <h3 class="title is-4">Choosing the draft shape at serving time</h3>
       <p>Limitation 3 says the best draft shape depends on how busy the GPU is. Instead of a runtime predictor, Uno-Plus uses a fixed lookup on the number of concurrent requests, with no dependence on context length (Table 1). INT4 drafting is used only at low concurrency, where reading weights dominates the draft pass.</p>
@@ -358,33 +442,33 @@
       <h2 class="title is-3">4. Results</h2>
       <p>All throughput numbers come from SPEED-Bench on H200 GPUs: TP1, 4096-token outputs, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\). <b>AR, Uno-Plus and DFlash2 run on the same unified SGLang revision and the same node-packing protocol.</b> Comparisons across engines are a common reason published speedups fail to reproduce. To measure run-to-run noise we repeated one K2H-7B configuration in all 25 cells of its grid. At C ≥ 8 the two runs differ by under 1.1% in 19 of 20 cells; the outlier is 2.1%, at 1k with C=32. At C=1 they differ by up to 2.4%. Where this page marks a cell as within noise, it uses the largest repeat gap seen at that concurrency: 2.4% at C=1, 1.0% at C=8, 0.6% at C=16, 2.1% at C=32 and 0.6% at C=64.</p>
       <h3 class="title is-4">Main results</h3>
-      <p>Figure 3 compares Uno-Plus with plain AR decoding and two auxiliary-drafter methods, DFlash2 and DSpine (<a href="https://arxiv.org/abs/2609.36173" target="_blank">Zhang et al., 2026</a>), on Qwen3.8-27B with 2k- and 8k-token inputs. The top row shows throughput as a speedup over AR; the labels give the draft configuration at the first point and wherever it changes. Uno-Plus follows the schedule in Table 1, where INT4 marks the draft-only INT4 pathway. The bottom row shows the acceptance length of the same runs: the number of tokens accepted per verify cycle, including the bonus token.</p>
+      <p>Figure 5 compares Uno-Plus with plain AR decoding and two auxiliary-drafter methods, DFlash2 and DSpine (<a href="https://arxiv.org/abs/2609.36173" target="_blank">Zhang et al., 2026</a>), on Qwen3.8-27B with 2k- and 8k-token inputs. The top row shows throughput as a speedup over AR; the labels give the draft configuration at the first point and wherever it changes. Uno-Plus follows the schedule in Table 1, where INT4 marks the draft-only INT4 pathway. The bottom row shows the acceptance length of the same runs: the number of tokens accepted per verify cycle, including the bonus token.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/main_2k.svg" alt="Four panels. Top: speedup over AR against concurrency at 2k and 8k input for Uno-Plus, DFlash2 and DSpine. Bottom: acceptance length of the same runs."></div>
-      <p class="up-caption"><b>Figure 3.</b> Throughput (top) and acceptance length (bottom) at 2k and 8k input (H200, TP1, 4096-token output). At 2k the auxiliary drafters lead at low concurrency: at C=1 DSpine reaches 2.66× and DFlash2 2.63× against 2.54× for Uno-Plus, and at C=8 DSpine leads with 2.21×. At 8k Uno-Plus and DFlash2 are level at C=1, at 2.93× and 2.92×, against 2.67× for DSpine; at C=8 DSpine again leads, with 2.15×. At C=16 DFlash2 leads Uno-Plus by 3% at 2k and 5% at 8k. From C=32 the order reverses at both lengths. At C=64 Uno-Plus holds 1.20× at 2k and 1.22× at 8k, while DFlash2 falls to 0.78× and 0.91× and DSpine to 0.79× and 0.90×. Uno-Plus has the highest acceptance length up to C=16. From C=32 it switches to 4-token blocks, and DSpine, which always drafts 16-token blocks, accepts more per cycle.</p>
+      <p class="up-caption"><b>Figure 5.</b> Throughput (top) and acceptance length (bottom) at 2k and 8k input (H200, TP1, 4096-token output). At 2k the auxiliary drafters lead at low concurrency: at C=1 DSpine reaches 2.66× and DFlash2 2.63× against 2.54× for Uno-Plus, and at C=8 DSpine leads with 2.21×. At 8k Uno-Plus and DFlash2 are level at C=1, at 2.93× and 2.92×, against 2.67× for DSpine; at C=8 DSpine again leads, with 2.15×. At C=16 DFlash2 leads Uno-Plus by 3% at 2k and 5% at 8k. From C=32 the order reverses at both lengths. At C=64 Uno-Plus holds 1.20× at 2k and 1.22× at 8k, while DFlash2 falls to 0.78× and 0.91× and DSpine to 0.79× and 0.90×. Uno-Plus has the highest acceptance length up to C=16. From C=32 it switches to 4-token blocks, and DSpine, which always drafts 16-token blocks, accepts more per cycle.</p>
     </div>
 
     <div class="content up-prose">
       <p>At the same block size the gap in acceptance length is large. With 4-token blocks Uno-Plus accepts 3.58–3.60 tokens per cycle against 2.78–2.81 for DFlash2, 27%–30% more. With 8-token blocks it accepts 4.23–4.26 against 3.44–3.48, 22%–24% more. With 16-token blocks it accepts 4.44–4.46 against 3.78–3.92 for DSpine. Within one configuration, acceptance length at 2k barely moves with concurrency. The 8k runs show the same pattern: at B4, Uno-Plus accepts 3.67–3.68 tokens per cycle against 2.78 for DFlash2.</p>
       <h3 class="title is-4">Why the longest drafts do not win at C = 1</h3>
-      <p>Speedup is acceptance length divided by the cost of one cycle. Figure 4 places each method's C=1 configuration on those two axes, with cycle cost measured in AR decode steps. Uno-Plus accepts 36%–43% more tokens per cycle than DFlash2 at 2k and 44%–53% more at 8k, but each of its cycles costs 1.4–1.8 times as much at both lengths. The reason is the draft pass. Uno-Plus drafts with a full forward pass of the 27B model, while DFlash2 and DSpine draft with a small separate network. The draft-only INT4 pathway attacks exactly this cost: it lowers acceptance length by 5%–6% and cuts the cycle cost by 19%–22%.</p>
+      <p>Speedup is acceptance length divided by the cost of one cycle. Figure 6 places each method's C=1 configuration on those two axes, with cycle cost measured in AR decode steps. Uno-Plus accepts 36%–43% more tokens per cycle than DFlash2 at 2k and 44%–53% more at 8k, but each of its cycles costs 1.4–1.8 times as much at both lengths. The reason is the draft pass. Uno-Plus drafts with a full forward pass of the 27B model, while DFlash2 and DSpine draft with a small separate network. The draft-only INT4 pathway attacks exactly this cost: it lowers acceptance length by 5%–6% and cuts the cycle cost by 19%–22%.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/cycle_c1.svg" alt="Two scatter panels at C=1, 2k and 8k input: cost of one cycle in AR steps against acceptance length, with iso-speedup lines. An arrow shows Uno-Plus moving from the BF16 draft to the INT4 draft."></div>
-      <p class="up-caption"><b>Figure 4.</b> Cost of one cycle, in AR decode steps, against acceptance length at C=1. Dotted lines mark equal speedup over AR, since speedup is acceptance length divided by cycle cost. At 2k a DFlash2 cycle costs 1.33 AR steps and a DSpine cycle 1.48. Uno-Plus costs 2.39 with a BF16 draft and 1.86 with the INT4 draft, which moves it from 2.08× to 2.54×. At 8k DFlash2 costs 1.16 and DSpine 1.47. The INT4 draft takes Uno-Plus from 2.05 to 1.66 AR steps and from 2.53× to 2.93×, level with DFlash2 at 2.92×.</p>
+      <p class="up-caption"><b>Figure 6.</b> Cost of one cycle, in AR decode steps, against acceptance length at C=1. Dotted lines mark equal speedup over AR, since speedup is acceptance length divided by cycle cost. At 2k a DFlash2 cycle costs 1.33 AR steps and a DSpine cycle 1.48. Uno-Plus costs 2.39 with a BF16 draft and 1.86 with the INT4 draft, which moves it from 2.08× to 2.54×. At 8k DFlash2 costs 1.16 and DSpine 1.47. The INT4 draft takes Uno-Plus from 2.05 to 1.66 AR steps and from 2.53× to 2.93×, level with DFlash2 at 2.92×.</p>
     </div>
 
     <div class="content up-prose">
       <h3 class="title is-4">Acceptance length on other benchmarks</h3>
-      <p>Figure 5 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K.</p>
+      <p>Figure 7 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench for Uno-Plus B8, Uno-Plus T16-32-32 and DFlash2 B8."></div>
-      <p class="up-caption"><b>Figure 5.</b> Acceptance length on the z-lab benchmarks. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
+      <p class="up-caption"><b>Figure 7.</b> Acceptance length on the z-lab benchmarks. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
     </div>
 
     <div class="content up-prose">
@@ -397,12 +481,12 @@
       <h4 class="title is-5">Skip-layer LoRA</h4>
       <div class="up-placeholder">Placeholder: LoRA on 25% of the layers against LoRA on every layer, in acceptance length, throughput and training time.</div>
       <h4 class="title is-5">Draft-only INT4</h4>
-      <p>Figure 6 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small. At 2k input, acceptance length falls from 4.23–4.26 to 4.03–4.07 at B8, and from 4.99 to 4.73 for <code>T16-32-32</code>.</p>
+      <p>Figure 8 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small. At 2k input, acceptance length falls from 4.23–4.26 to 4.03–4.07 at B8, and from 4.99 to 4.73 for <code>T16-32-32</code>.</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 6.</b> Speedup over AR at C=1 by input length (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
+      <p class="up-caption"><b>Figure 8.</b> Speedup over AR at C=1 by input length (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
     </div>
 
     <div class="content up-prose">

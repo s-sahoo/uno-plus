@@ -163,3 +163,5 @@ svg.dg .dg-link { stroke: #b6bcc8; stroke-width: 1.4; stroke-dasharray: 4 4; }
 h2:hover > .up-anchor, h3:hover > .up-anchor, h4:hover > .up-anchor, .up-anchor:focus { opacity: .75; }
 @media (hover: none) { .up-anchor { opacity: .45; } }
 section h2[id], section h3[id], section h4[id], section[id] { scroll-margin-top: 16px; }
+svg.dg .dg-q { fill: #f3ebfc; stroke: #8b3dd9; stroke-width: 1.6; }
+svg.dg .dg-qt { fill: #5b1f99; font-size: 15px; font-weight: 700; }
