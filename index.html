@@ -65,11 +65,11 @@
               <span class="author-block">
                 <a href="https://sites.google.com/view/chunsanhong" target="_blank">Chunsan Hong<sup>1,3</sup></a>,</span>
               <span class="author-block">
-                <a href="http://tonghanghang.org" target="_blank">Hanghang Tong<sup>2,*</sup></a>,</span>
+                <a href="http://tonghanghang.org" target="_blank">Hanghang Tong<sup>2</sup></a>,</span>
               <span class="author-block">
-                <a href="https://hunterhector.github.io" target="_blank">Zhengzhong Liu<sup>1,*</sup></a>,</span>
+                <a href="https://hunterhector.github.io" target="_blank">Zhengzhong Liu<sup>1</sup></a>,</span>
               <span class="author-block">
-                <a href="https://s-sahoo.github.io" target="_blank"><b>Subham Sekhar Sahoo</b><sup>1,*</sup></a></span>
+                <a href="https://s-sahoo.github.io" target="_blank"><b>Subham Sekhar Sahoo</b><sup>1</sup></a></span>
               </div>
 
                   <div class="is-size-5 publication-authors">
@@ -78,7 +78,6 @@
                       <sup>2</sup>University of Illinois Urbana-Champaign &nbsp;&nbsp;&nbsp;
                       <sup>3</sup>KAIST
                     </span>
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding authors</small></span>
                   </div>
 
                   <div class="column has-text-centered">
@@ -123,16 +122,36 @@
 <div class="content">
         <ol>
           <li>
-            <b>A simpler training recipe.</b> The target model generates its own answers from an open prompt set, and adapters are trained with a fixed block size of 8 and a position-weighted distillation loss. The model's original training data is not needed.
+            <b>A simpler training recipe.</b>
+            <ul>
+              <li>The target model generates its own answers from an open prompt set, so its original training data is not needed.</li>
+              <li>Adapters are trained with a fixed block size of 8.</li>
+              <li>The distillation loss is weighted by position in the block.</li>
+            </ul>
           </li>
           <li>
-            <b>A causal head for coherent drafts.</b> After a single parallel draft pass, a lightweight head steps from left to right so each drafted token sees the token chosen right before it. Neighbouring guesses stay consistent, leading to longer accepted prefixes.
+            <b>A causal head for coherent drafts.</b>
+            <ul>
+              <li>After a single parallel draft pass, a lightweight head steps from left to right.</li>
+              <li>Each drafted token sees the token chosen right before it, so neighbouring guesses stay consistent.</li>
+              <li>This leads to longer accepted prefixes.</li>
+            </ul>
           </li>
           <li>
-            <b>A lighter draft pathway.</b> LoRA adapters are placed on a quarter of the layers, spaced evenly, and low-concurrency drafting reads a separate INT4 copy of the weights while verification uses the untouched BF16 model. Output quality is strictly unchanged, and single-request decoding (C=1) is 11% to 22% faster than with a BF16 draft across 1k to 100k context lengths.
+            <b>A lighter draft pathway.</b>
+            <ul>
+              <li>LoRA adapters are placed on a quarter of the layers, spaced evenly.</li>
+              <li>Low-concurrency drafting reads a separate INT4 copy of the weights, while verification uses the untouched BF16 model, so output quality is unchanged.</li>
+              <li>With a single request (C=1), decoding is 11% to 22% faster than with a BF16 draft across 1k to 100k context lengths.</li>
+            </ul>
           </li>
           <li>
-            <b>Strong speedups under high serving load.</b> A simple four-rule schedule selects draft precision and shape based solely on concurrency. At 64 concurrent requests on Qwen3.8-27B (8k input), <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> delivers a 1.22× speedup over standard autoregressive decoding, whereas auxiliary drafters DFlash2 and DSpine drop below 1.0× (to 0.91× and 0.90×).
+            <b>Strong speedups under high serving load.</b>
+            <ul>
+              <li>A simple four-rule schedule selects draft precision and shape based solely on concurrency.</li>
+              <li>At 64 concurrent requests on Qwen3.8-27B (8k input), <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> delivers a 1.22× speedup over standard autoregressive decoding.</li>
+              <li>The auxiliary drafters DFlash2 and DSpine drop below 1.0× (to 0.91× and 0.90×).</li>
+            </ul>
           </li>
         </ol>
 </div>
