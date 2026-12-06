@@ -45,6 +45,7 @@
   <link rel="stylesheet"
   href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/uno-plus.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
@@ -143,28 +144,32 @@
 </section>
 
 
-<!-- Teaser figure -->
-<!-- TODO: add teaser figure / GIF / talk video. Template from Uno:
+<!-- Teaser -->
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <div style="text-align: center;">
-        <img src="static/images/results_overview.png" alt="Results overview" style="width: 100%; height: auto;"/>
+      <div class="up-chartbox">
+        <div class="up-chart-head">
+          <div>
+            <p class="up-chart-title">Where each method wins: Qwen3.8-27B, all 28 measured cells</p>
+            <p class="up-chart-sub">Uno-Plus throughput ÷ DFlash2 throughput. Blue: Uno-Plus ahead. Red: DFlash2 ahead. Small text: Uno-Plus decode config.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Compare against">
+            <button type="button" id="wm-rel" aria-pressed="true">vs DFlash2-Rel</button>
+            <button type="button" id="wm-tun" aria-pressed="false">vs DFlash2-Tuned</button>
+          </div>
+        </div>
+        <div class="scroll"><svg id="winmap" class="wide" viewBox="0 0 860 420" role="img" aria-label="Heatmap of Uno-Plus throughput divided by DFlash2 throughput across six context lengths and five concurrency levels."></svg></div>
+        <div class="legend" id="wm-legend"></div>
+        <details class="data"><summary>Show the numbers</summary><div class="scroll" id="wm-table"></div></details>
       </div>
-      <h4 class="subtitle has-text-centered">
-        Caption goes here.
-      </h4>
-      <iframe width="100%" height="500"
-      src="https://www.youtube.com/embed/VIDEO_ID">
-      </iframe>
-      <h4 class="subtitle has-text-centered">
-        A talk on this paper.
+      <h4 class="subtitle has-text-centered image-caption" style="margin-top:14px">
+        Against the released DFlash2 configuration the map splits by concurrency. At C=32 and C=64 every cell is blue, reaching 1.59× at 1k context, because DFlash2-Rel caps out at about 13 active requests while <a class="uno">Uno-Plus</a> keeps admitting more. At C=1 to C=16, DFlash2's smaller draft pass wins by up to 7%, and the blue region moves left as context grows. Switch to DFlash2-Tuned for the stricter comparison: where both run, Tuned leads in most cells by 3%–9%; <a class="uno">Uno-Plus</a> wins clearly at 100k with C=16 and in every cell where Tuned cannot launch. Grey cells are within measured run-to-run noise.
       </h4>
     </div>
   </div>
 </section>
--->
-<!-- End teaser figure -->
+
 
 
 <!-- Key innovations -->
@@ -173,10 +178,22 @@
     <div class="columns is-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Key Innovations</h2>
-        <!-- TODO: fill in key innovations -->
+<div class="content">
         <ol>
-          <li>Coming soon.</li>
+          <li>
+            <b>A serving-regime analysis.</b> The ranking of speculative decoding methods changes under real serving load. Auxiliary draft models such as DFlash2 carry per-request intermediate state (about 1.2&nbsp;GB per request on Qwen3.8-27B). That state caps how many requests they can admit. Full-model self-drafting shares one set of weights and one KV cache, so it has no such cap.
+          </li>
+          <li>
+            <b>Asymmetric draft-only INT4</b> quantizes only the draft pathway, and verification still runs the untouched BF16 weights. The output distribution is therefore unchanged. At C=1 this beats BF16 drafting in all 30 of 30 cells, by 1.09×–1.23×, and cuts the gap to DFlash2 from 13%–22% to under 6%.
+          </li>
+          <li>
+            <b>A four-rule schedule indexed only by concurrency</b> picks the draft precision and shape. It matches the per-cell offline optimum in 25 of 28 cells, without looking at context length.
+          </li>
+          <li>
+            <b>With 64 concurrent requests, <a class="uno">Uno-Plus</a> holds 1.17×–1.27× over autoregressive decoding</b> on Qwen3.8-27B. At the same load, released DFlash2 falls to 0.73× at 1k context and the tuned configuration cannot launch. On K2H-7B, the C=64 speedup grows with context, from 1.09× at 1k to 1.68× at 32k.
+          </li>
         </ol>
+</div>
       </div>
     </div>
   </div>
@@ -184,21 +201,313 @@
 <!-- End key innovations -->
 
 
-<!-- Results -->
-<!-- TODO: add results section. Template from Uno:
-<section class="section" id="Results">
+<!-- Motivation -->
+<section class="section">
   <div class="container is-max-desktop">
-  <div class="content is-medium">
-    <h2 class="title">Section title</h2>
-    <img src="static/images/FIGURE.png" alt="Figure description" style="width: 100%; height: auto;">
-  </div>
-    <h4 class="subtitle has-text-centered image-caption">
-      Caption goes here.
-    </h4>
+    <div class="content up-prose">
+      <p>Decoding a token from a large language model is not a compute problem. It is a memory problem. Each token requires reading the entire weight matrix of the model out of HBM, plus the whole key-value (KV) cache of the conversation so far, in order to produce one token's worth of output. The arithmetic units sit mostly idle.</p>
+      <p>Speculative decoding exploits exactly this. If a forward pass that scores one token costs about the same as a forward pass that scores eight, then it is worth guessing eight tokens cheaply and checking them all at once. A rejection sampling step makes the check exact: the accepted tokens are distributed precisely as the original model would have produced them. The speedup costs no quality, and that is what makes the technique interesting rather than merely fast.</p>
+      <p>The question is where the guesses come from. Two answers dominate.</p>
+      <ul>
+        <li><b>Auxiliary drafters.</b> Train a small, separate model, such as EAGLE-3 or DFlash2, that reads the target model's internal states and proposes a block or tree of tokens. The draft pass is cheap because the draft model is small.</li>
+        <li><b>Full-model self-drafting.</b> Attach lightweight diffusion adapters to the target model itself, so one set of weights serves as both drafter and verifier. This is the idea behind <a href="https://s-sahoo.com/uno/" target="_blank" class="uno">Uno</a>.</li>
+      </ul>
+      <p>Measured at batch size one on a short prompt, the auxiliary drafter has the obvious advantage: its draft pass loads a fraction of the bytes. That is the setting nearly every speculative decoding paper reports. It is also not the setting anyone deploys in.</p>
+      <p>This page moves the measurement to where the GPUs actually are: six context lengths from 1k to 100k, five concurrency levels from 1 to 64, and every method on the same engine revision and the same hardware packing. The map at the top is the summary. The auxiliary drafter's advantage is real, but it is confined to low concurrency, and the right-hand side of that map is where serving throughput is decided.</p>
+    </div>
   </div>
 </section>
--->
-<!-- End results -->
+
+<!-- 1. Diffusion-augmented LLMs -->
+<section class="section" id="dllm">
+  <div class="container is-max-desktop">
+    <div class="content up-prose">
+      <h2 class="title is-3">1. What a diffusion-augmented LLM is</h2>
+      <p>Start from a frozen autoregressive model \(p_\theta\). A diffusion-augmented LLM adds a second set of weights \(\phi\), LoRA adapters worth a few percent of the parameter count, and a routing rule. Clean tokens flow through the frozen base weights, and noisy tokens flow through the base weights plus the adapters. One network, two pathways.</p>
+      <p>The adapters are trained by <em>diffusion distillation</em>: the base model generates its own rollouts, and \(\phi\) learns to denoise a masked block of that trajectory in a single step, conditioned on the clean prefix. Because the teacher is the model itself, no external dataset is needed and training is cheap.</p>
+      <p>At inference the model runs a two-pass cycle:</p>
+      <ol>
+        <li><span class="runin">Draft.</span> Run the adapted pathway once to propose \(B\) candidate tokens in parallel, arranged either as a linear block or as a tree of alternatives.</li>
+        <li><span class="runin">Verify.</span> Run the unmodified base pathway over all proposed tokens in one pass, and apply \(\Psi\)-Spec rejection sampling. On average \(\alpha\) tokens survive. This is the <em>acceptance length</em>.</li>
+      </ol>
+      <p>The verification step is the guarantee. Every emitted token is checked against the untouched \(p_\theta\), so the output distribution is exactly the autoregressive model's, no matter how good or bad the drafts were. Bad drafts cost speed, never quality.</p>
+      <p><span class="runin">The architectural consequence.</span> The drafter and the verifier are the same network. They share one copy of the weights and one KV cache. An auxiliary drafter cannot do this. It carries its own parameters and, more importantly, caches per-request intermediate state that the target model's KV cache does not already hold. On Qwen3.8-27B, DFlash2's intermediate state is roughly <b>1.2 GB per request</b>. Uno needs no such state. At batch size one, on a 1k prompt, that difference is invisible. It decides the outcome at batch size 64.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Limitations -->
+<section class="section" id="limits">
+  <div class="container is-max-desktop">
+    <div class="content up-prose">
+      <h2 class="title is-3">2. Where the recipe runs out</h2>
+      <p>Before fixing anything, it is worth writing down why the ranking should flip, because the fixes fall out of the same arithmetic. Let \(W_{\text{draft}}\) and \(W_{\text{target}}\) be the weight bytes touched by each pass, \(S_{\text{KV}}(L)\) the per-request cache at context length \(L\), and \(S_{\text{aux}}\) the per-request auxiliary state a separate drafter needs (\(S_{\text{aux}} = 0\) for self-drafting). Memory capacity caps how many requests can actually be in flight:</p>
+      <div class="up-eq">
+        \[ C_{\text{eff}}(L) = \min\!\left(C,\; \left\lfloor \frac{M_{\text{HBM}} - W_{\text{total}}}{S_{\text{KV}}(L) + S_{\text{aux}}} \right\rfloor\right) \]
+        <small>The concurrency you ask for is not always the concurrency you get.</small>
+      </div>
+      <p>Each pass is then a standard roofline, the larger of a bytes term and a FLOPs term, and total throughput is \(C_{\text{eff}} \cdot \alpha\) divided by the sum of the two pass times. This model predicts three boundaries, and each one is a wall that something hits.</p>
+      <p><span class="runin">Wall 1: the draft pass is a full forward.</span> At low concurrency and short context, \(C_{\text{eff}} S_{\text{KV}}(L)\) is small and the draft time is dominated by \(W_{\text{draft}} / B_{\text{mem}}\). A small auxiliary drafter has \(W_{\text{draft}} \ll W_{\text{target}}\) and therefore a genuinely cheaper draft, even though its acceptance length is lower. This is where Uno is weakest, and the loss is real, not a measurement artifact. With a BF16 draft, Uno trailed DFlash2 by 13%–22% at C=1.</p>
+      <p><span class="runin">Wall 2: the topology that wins at C=1 loses at C=64.</span> A draft tree raises \(\alpha\) by hedging across branches, at the cost of a larger verification budget. While the verify pass is memory-bound, those extra tokens are nearly free and the tree wins. Once \(C_{\text{eff}} \cdot B\) crosses the hardware's arithmetic-intensity ridge, verify time scales linearly with the token count and the tree becomes a tax. The best draft shape therefore depends on the serving load, not on the model.</p>
+      <p><span class="runin">Wall 3: the auxiliary drafter's own wall.</span> \(S_{\text{aux}} &gt; 0\) enters the denominator of \(C_{\text{eff}}\). As \(C\) or \(L\) grows, the auxiliary drafter stops being able to admit the requests it was asked to serve. Its throughput does not degrade gradually. It stops growing at a cap, and past that point the configuration does not launch. Self-drafting has no auxiliary state in that denominator.</p>
+      <p>Walls 1 and 2 are ours to fix. Wall 3 is built into the auxiliary-drafter design.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Uno-Plus -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="content up-prose">
+      <h2 class="title is-3">3. <span class="uno">Uno-Plus</span>: three changes and one rule</h2>
+      <p>Uno-Plus is not a new architecture. It is the same diffusion-augmented model with three recipe-level changes, each aimed at one of the boundaries above, and each keeping the output exactly lossless.</p>
+
+      <h3 class="title is-4">Skip-layer LoRA, a moderate rank, and the rectifier</h3>
+      <p>Adapting every layer during drafting costs adapter projections on every layer. Not every layer needs it: the frozen base representations already carry most of the predictive structure. Uno-Plus injects adapters on a strided subset of layers and leaves the rest untouched during the draft pass.</p>
+      <p>Two smaller choices complete the training recipe. Uno-Plus keeps the confidence rectifier from Uno, and it uses rank 128 rather than rank 256. Both choices are tested in the BBQ-7B ablation in Section 4. Removing the rectifier loses throughput in 24 of 25 cells, and rank 256 loses in 23 of 25. We are still measuring skip-layer LoRA on its own. The closest arm in that ablation also changes the draft window, so we do not yet claim a separate gain for it.</p>
+
+      <h3 class="title is-4">Asymmetric draft-only INT4</h3>
+      <p>This is the change that matters most, and the reason it works is worth stating plainly. Quantizing a model normally trades quality for speed. Here it cannot, because the two pathways have different jobs. We fold the diffusion adapters into the base projections and quantize <em>that copy only</em> to INT4, using it exclusively for the draft pass. The verification pass continues to run the untouched BF16 weights.</p>
+      <div class="up-callout">
+        <p><b>Why this costs no quality.</b> Rejection sampling compares each proposed token against the unmodified BF16 target. Quantization error in the draft pathway can only make a proposal more likely to be rejected. It can lower the acceptance length \(\alpha\). It cannot move a single token of the output distribution, because no quantized weight is ever consulted when deciding what to emit.</p>
+        <p>In practice the acceptance cost is small: 4.36 falls to 4.17 on SPEED-Bench. The draft pass reads close to 4× fewer weight bytes.</p>
+      </div>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="up-chart-head"><div>
+          <p class="up-chart-title">The C = 1 gap to DFlash2, before and after INT4 drafting: Qwen3.8-27B</p>
+          <p class="up-chart-sub">Best Uno configuration ÷ DFlash2-Rel, minus one. Shaded band: ±2.4% noise at C = 1.</p>
+        </div></div>
+        <div class="scroll"><svg id="dumbbell" viewBox="0 0 820 330" role="img" aria-label="Dumbbell chart showing the gap to DFlash2 at concurrency one for six context lengths, moving from minus thirteen to minus twenty-two percent with a BF16 draft to between minus five and plus one percent with an INT4 draft."></svg></div>
+        <div class="legend">
+          <span><i class="swatch ring"></i>Uno, BF16 draft</span>
+          <span><i class="swatch dot" style="background:var(--series-1)"></i>Uno-Plus, INT4 draft</span>
+        </div>
+      </div>
+      <p class="up-caption"><b>Figure 1.</b> With a BF16 draft, full-model drafting trailed DFlash2 by 13%–22% at batch size one. Quantizing only the draft pathway brings the gap to within noise at 8k, 16k and 32k. At 1k, 2k and 100k Uno-Plus is still 3%–5% behind. Draft quantization narrows the low-concurrency gap but does not close it everywhere.</p>
+    </div>
+
+    <div class="content up-prose">
+      <p>Across the grid, INT4 drafting beats BF16 drafting in <b>all 30 of 30 cells at C=1</b>, by 1.09× to 1.23×. The saving disappears where the roofline says it should. Once the draft batch grows past the arithmetic-intensity ridge, the draft pass is no longer bound by weight bandwidth. At 100k context and C=8, only a handful of requests fit, KV traffic dominates weight traffic, and INT4 loses at 0.95×. Uno-Plus uses BF16 in those cells.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="up-chart-head"><div>
+          <p class="up-chart-title">INT4 draft ÷ BF16 draft, by draft shape and context: Qwen3.8-27B</p>
+          <p class="up-chart-sub">Blue: INT4 faster. Red: BF16 faster. Grey: within noise.</p>
+        </div></div>
+        <div class="grid2">
+          <div><p class="panel-title">C = 1</p><div class="scroll"><svg id="q1" viewBox="0 0 420 250" role="img" aria-label="Heatmap of INT4 over BF16 draft throughput at concurrency one; every cell is blue."></svg></div></div>
+          <div><p class="panel-title">C = 8</p><div class="scroll"><svg id="q8" viewBox="0 0 420 250" role="img" aria-label="Heatmap of INT4 over BF16 draft throughput at concurrency eight; small drafts are blue except at 100k, B16 and the largest tree are red."></svg></div></div>
+        </div>
+        <div class="legend" id="q-legend"></div>
+        <details class="data"><summary>Show the numbers</summary><div class="scroll" id="q-table"></div></details>
+      </div>
+      <p class="up-caption"><b>Figure 2.</b> At C=1 the draft pass reads weights and does little else, so INT4 helps everywhere. At C=8 the picture splits by draft size. The 8-token block and the small tree still gain 3%–11% up to 32k, and lose at 100k. <code>T16-32-32</code> puts 256 draft tokens into each step at C=8, which crosses into the compute-bound regime: it gains at most 2.5% and loses up to 9.5%. B16 loses in every column, for a reason unrelated to quantization. With INT4 on, the verify pass carries one extra row, which takes B16 from 16 rows to 17, and the verify kernel pads 17 rows to 32. The schedule below uses INT4 only where it wins.</p>
+    </div>
+
+    <div class="content up-prose">
+      <h3 class="title is-4">A schedule indexed only by concurrency</h3>
+      <p>Wall 2 says the right draft topology depends on the operating point. The obvious response is a runtime predictor. In practice you do not need one. A four-line lookup on concurrency alone, with no knowledge of context length, is almost always right.</p>
+    </div>
+    <div class="up-tablewrap">
+      <table class="up-table">
+        <caption><b>Table 1. The entire Uno-Plus decode schedule.</b> <code>T16-32-32</code> is a three-level draft tree; <code>B8</code> and <code>B4</code> are linear blocks of 8 and 4. Match rate is against the per-cell offline optimum over six context lengths on Qwen3.8-27B.</caption>
+        <thead><tr><th>Concurrency</th><th>Precision</th><th>Draft shape</th><th>Exact match</th><th>Exceptions</th></tr></thead>
+        <tbody>
+          <tr><td>C = 1</td><td>INT4</td><td><code>T16-32-32</code></td><td>6 / 6</td><td class="sub">—</td></tr>
+          <tr><td>C = 8</td><td>INT4</td><td><code>B8</code></td><td>4 / 6</td><td class="sub">16k, 100k</td></tr>
+          <tr><td>C = 16</td><td>BF16</td><td><code>B8</code></td><td>6 / 6</td><td class="sub">—</td></tr>
+          <tr><td>C = 32</td><td>BF16</td><td><code>B4</code></td><td>5 / 5</td><td class="sub">—</td></tr>
+          <tr><td>C = 64</td><td>BF16</td><td><code>B4</code></td><td>4 / 5</td><td class="sub">32k</td></tr>
+          <tr class="hero"><td>Total</td><td colspan="2">four rules, no context lookup</td><td>25 / 28</td><td class="sub">89.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="content up-prose">
+      <p>All three misses are memory-constrained cells where \(C_{\text{eff}}\) has already fallen below the requested \(C\). In those cells concurrency is the wrong input to the schedule, as the \(C_{\text{eff}}\) equation predicts. A deployment can ship the four rules and stop tuning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Results -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="content up-prose">
+      <h2 class="title is-3">4. Results</h2>
+      <p>All throughput numbers come from SPEED-Bench on H200 GPUs: TP1, 4096-token outputs, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\). <b>AR, Uno-Plus and every baseline run on the same unified SGLang revision and the same node-packing protocol.</b> Comparisons across engines are a common reason published speedups fail to reproduce. To measure run-to-run noise we repeated one K2H-7B configuration in all 25 cells of its grid. At C ≥ 8 the two runs differ by under 1.1% in 19 of 20 cells; the outlier is 2.1%, at 1k with C=32. At C=1 they differ by up to 2.4%. Where this page marks a cell as within noise, it uses the largest repeat gap seen at that concurrency: 2.4% at C=1, 1.0% at C=8, 0.6% at C=16, 2.1% at C=32 and 0.6% at C=64.</p>
+      <h3 class="title is-4">The crossover</h3>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="up-chart-head"><div>
+          <p class="up-chart-title">Output throughput against concurrency: Qwen3.8-27B, 1k input</p>
+          <p class="up-chart-sub">Total tokens per second across all requests. Higher is better.</p>
+        </div></div>
+        <div class="scroll"><svg id="cross" viewBox="0 0 820 400" role="img" aria-label="Line chart of total output throughput against concurrency at 1k input. Uno-Plus and AR rise through C=64; DFlash2-Rel flattens after C=16 and falls below AR at C=64; DFlash2-Tuned stops after C=16."></svg></div>
+        <div class="legend">
+          <span><i class="swatch" style="background:var(--series-1)"></i>Uno-Plus</span>
+          <span><i class="swatch" style="background:var(--series-2)"></i>DFlash2-Rel</span>
+          <span><i class="swatch" style="background:var(--series-3)"></i>DFlash2-Tuned</span>
+          <span><i class="swatch dash"></i>AR baseline</span>
+        </div>
+      </div>
+      <p class="up-caption"><b>Figure 3.</b> At 1k context, DFlash2 leads from C=1 to C=16, by 4%–7% for the released configuration and 3%–9% for the tuned one. From C=32 the picture flips. DFlash2-Rel's state pool caps it at roughly 13 active requests, so its curve flattens and falls <em>below</em> plain autoregressive decoding at C=64 (0.73×). At this context length the tuned configuration cannot be launched at C=32 or C=64. At 2k–32k it runs at C=32 but still fails at C=64. Uno-Plus keeps scaling because it has no auxiliary state to allocate.</p>
+    </div>
+
+    <div class="content up-prose">
+      <p>The same inversion holds across contexts, and it arrives <em>earlier</em> as context grows. Against DFlash2-Rel the crossover moves from C=32 at short context to C=16 at 32k and C=8 at 100k. At C=64 Uno-Plus leads DFlash2-Rel by 1.59× at 1k, 1.54× at 2k, 1.34× at 8k, 1.09× at 16k and 1.04× at 32k.</p>
+      <h3 class="title is-4">The full latency–throughput frontier</h3>
+      <p>Throughput alone hides the other half of a serving decision: how fast each individual user sees tokens arrive. Figure 4 plots both, one panel per context length. Each line traces one method from C=1 at the right of the panel to the highest concurrency at the left.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="up-chart-head"><div>
+          <p class="up-chart-title">Per-user speed against total throughput: Qwen3.8-27B</p>
+          <p class="up-chart-sub">Both axes logarithmic and shared across panels. Up is more total throughput; right is faster per user.</p>
+        </div></div>
+        <div class="grid6" id="pareto"></div>
+        <div class="legend">
+          <span><i class="swatch" style="background:var(--series-1)"></i>Uno-Plus</span>
+          <span><i class="swatch" style="background:var(--series-2)"></i>DFlash2-Rel</span>
+          <span><i class="swatch dash"></i>AR baseline</span>
+        </div>
+        <details class="data"><summary>Show the numbers</summary><div class="scroll" id="pareto-table"></div></details>
+      </div>
+      <p class="up-caption"><b>Figure 4.</b> At short context the blue curve reaches higher than the orange one: for the same hardware, Uno-Plus serves more total tokens at the high-concurrency end. Read the orange points at C=32 and C=64 with care. DFlash2-Rel's per-user speed stays near 98 tok/s there because only about 13 requests are being decoded at a time. The rest wait in the queue, and per-user decode speed does not count that wait. Per-user speed and total throughput only describe the same experiment when achieved concurrency equals requested concurrency.</p>
+    </div>
+
+    <div class="up-tablewrap">
+      <table class="up-table">
+        <caption><b>Table 2. Selected cells of the Qwen3.8-27B grid</b> (H200, TP1, 4096-token output). Small numbers are speedup over AR. A dash means the configuration could not be launched.</caption>
+        <thead><tr><th>Setting</th><th>AR</th><th>Uno-Plus</th><th>DFlash2-Rel</th><th>DFlash2-Tuned</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Low concurrency: DFlash2's best region</td></tr>
+          <tr><td>1k, C = 1</td><td>69.3</td><td>168.6 <span class="sub">2.43×</span></td><td>178.1 <span class="sub">2.57×</span></td><td>174.7 <span class="sub">2.52×</span></td></tr>
+          <tr><td>8k, C = 1</td><td>57.4</td><td>168.1 <span class="sub">2.93×</span></td><td>167.5 <span class="sub">2.92×</span></td><td>171.0 <span class="sub">2.98×</span></td></tr>
+          <tr class="grp"><td colspan="5">High concurrency: where auxiliary state runs out</td></tr>
+          <tr class="hero"><td>1k, C = 64</td><td>2419.2</td><td>2828.0 <span class="sub">1.17×</span></td><td>1774.4 <span class="sub">0.73×</span></td><td>—</td></tr>
+          <tr><td>8k, C = 64</td><td>1412.2</td><td>1727.8 <span class="sub">1.22×</span></td><td>1286.6 <span class="sub">0.91×</span></td><td>—</td></tr>
+          <tr class="grp"><td colspan="5">Long context: level with or ahead of both</td></tr>
+          <tr><td>32k, C = 32</td><td>492.1</td><td>598.8 <span class="sub">1.22×</span></td><td>568.1 <span class="sub">1.15×</span></td><td>589.4 <span class="sub">1.20×</span></td></tr>
+          <tr class="hero"><td>100k, C = 16</td><td>141.3</td><td>204.2 <span class="sub">1.45×</span></td><td>181.7 <span class="sub">1.29×</span></td><td>198.0 <span class="sub">1.40×</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content up-prose">
+      <p>Two things stand out in this table. First, low concurrency still belongs to DFlash2. At 8k, 16k and 32k the methods are within noise at C=1, but at 1k, 2k and 100k Uno-Plus still trails by 3%–5%. Second, at C=64 DFlash2-Rel is slower than not using speculative decoding at all, at every context up to 8k. The long-context rows are closer than they look. At 32k with C=32, Uno-Plus leads the tuned baseline by 1.6%, inside the 2.1% noise at that concurrency, so 100k with C=16 is the one clear win over both.</p>
+      <h3 class="title is-4">Longer context helps speculation</h3>
+      <p>The clearest statement of the mechanism comes from the dense K2H-7B model. As the context grows, each decode step spends a larger share of its time reading KV cache. Every speculative token in a request reuses that same cache read, so verifying eight tokens against a 32k cache costs barely more than verifying one.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="up-chart-head"><div>
+          <p class="up-chart-title">Uno-Plus speedup over AR, by context and concurrency: K2H-7B</p>
+          <p class="up-chart-sub">One line per concurrency level. Dashed: parity with AR.</p>
+        </div></div>
+        <div class="scroll"><svg id="fan" viewBox="0 0 820 360" role="img" aria-label="Line chart of speedup over AR against context length for five concurrency levels on K2H-7B, from 1k to 32k; the lines start spread between 1.09 and 1.80 at 1k and converge between 1.66 and 1.76 at 32k."></svg></div>
+        <div class="legend" id="fan-legend"></div>
+        <details class="data"><summary>Show the numbers</summary><div class="scroll" id="fan-table"></div></details>
+      </div>
+      <p class="up-caption"><b>Figure 5.</b> At 1k context the speedup depends strongly on load, from 1.80× at C=8 down to 1.09× at C=64. By 32k the five lines have converged to between 1.66× and 1.76×. At C=64 the speedup grows monotonically from <b>1.09× at 1k to 1.68× at 32k</b>, because longer contexts make decoding more memory-bound and each cache read is spread over more accepted tokens. At long context, higher load no longer reduces the speedup.</p>
+    </div>
+
+    <div class="content up-prose">
+      <h3 class="title is-4">Which recipe step pays, and where: the BBQ-7B ablation</h3>
+      <p>To see what each training choice is worth on its own, we trained six adapters on the same frozen K2H-7B base, each one step away from its parent. We call this model family BBQ-7B. All six arms and AR were served on SPEED-Bench over the same 25 cells, five context lengths by five concurrency levels, with 4096-token outputs. Every comparison below is against arm b, and every cell has its own noise floor from a repeat run of b.</p>
+      <ul class="abltree">
+        <li><span class="arm">a</span> Self-rollout data, no rectifier. LoRA rank 128 on all 36 layers.
+          <ul>
+            <li><span class="arm arm-b">b</span> + rectifier. <em>The reference arm.</em>
+              <ul>
+                <li><span class="arm">c</span> + LoRA rank 256, with α/r held at 16.</li>
+                <li><span class="arm">d</span> + draft KV window of 2048 tokens on 18 of the 36 layers.</li>
+                <li><span class="arm">f</span> + draft KV window of 2048 tokens on all 36 layers.
+                  <ul><li><span class="arm">e</span> + skip-layer LoRA: LoRA and window on the same 18 layers; the other 18 run the base model with full context.</li></ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <p>Arms d, e and f need a word of explanation. A draft KV window lets the draft pass attend only to the most recent 2048 tokens on the windowed layers, while the verify pass still reads the full context. The output therefore stays lossless, and the draft stops paying for the \(C_{\text{eff}} S_{\text{KV}}(L)\) term of the roofline, which is the term that grows with context and concurrency. The adapter is trained with the window in place, and the two ship together: decoded with the window off, these arms lose 13.6%–15.9% of acceptance against b. Training for the window costs a roughly flat 8% of acceptance. Arm b's acceptance length runs 4.23–4.56 across the 25 cells and d's runs 4.00–4.07, with no trend along either axis. What the window buys is per-cycle time, and that saving grows along both axes: d saves 1.2% of cycle time at 1k with C=1 and 15.7% at 32k with C=64. The window does not apply to Qwen3.8-27B, whose linear-attention layers keep a fixed-size state instead of a growing KV cache.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox">
+        <div class="up-chart-head"><div>
+          <p class="up-chart-title">Each ablation arm's throughput ÷ arm b: BBQ-7B on SPEED-Bench</p>
+          <p class="up-chart-sub">Rows: input context. Columns: concurrency. Grey: within that cell's own run-to-run noise (b against a repeat of b).</p>
+        </div></div>
+        <p class="panel-title" style="margin-top:4px">Training recipe, full context</p>
+        <div class="panels">
+          <div><p class="panel-title">a · no rectifier</p><div class="scroll"><svg id="abl-a" viewBox="0 0 306 178" role="img" aria-label="Heatmap of arm a over arm b; 24 of 25 cells are red."></svg></div></div>
+          <div><p class="panel-title">c · LoRA rank 256</p><div class="scroll"><svg id="abl-c" viewBox="0 0 306 178" role="img" aria-label="Heatmap of arm c over arm b; 23 of 25 cells are red or grey below one."></svg></div></div>
+        </div>
+        <p class="panel-title" style="margin-top:16px">Draft KV window</p>
+        <div class="panels">
+          <div><p class="panel-title">d · window on 18 layers</p><div class="scroll"><svg id="abl-d" viewBox="0 0 306 178" role="img" aria-label="Heatmap of arm d over arm b; red at short context, blue at long context and high concurrency."></svg></div></div>
+          <div><p class="panel-title">e · skip-layer LoRA + window on 18 layers</p><div class="scroll"><svg id="abl-e" viewBox="0 0 306 178" role="img" aria-label="Heatmap of arm e over arm b; red at short context, blue at long context and high concurrency."></svg></div></div>
+          <div><p class="panel-title">f · window on all 36 layers</p><div class="scroll"><svg id="abl-f" viewBox="0 0 306 178" role="img" aria-label="Heatmap of arm f over arm b; the deepest red at short context and the deepest blue at 32k."></svg></div></div>
+        </div>
+        <div class="legend" id="abl-legend"></div>
+        <details class="data"><summary>Show the numbers (output tok/s)</summary><div class="scroll" id="abl-table"></div></details>
+      </div>
+      <p class="up-caption"><b>Figure 6.</b> The top row confirms the training recipe. Without the rectifier (a), throughput is lower than b in 24 of 25 cells. Rank 256 (c) is lower in 23 of 25. The bottom row shows the draft window. All three window arms lose at short context, where there is little KV to trim and the acceptance cost dominates. All three win at long context and high concurrency, and the boundary moves toward lower concurrency as context grows. f windows every layer, so it has both the largest saving and the largest acceptance cost, and it swings furthest: from 0.79× at 16k with C=1 to 1.16× at 32k with C=64.</p>
+    </div>
+
+    <div class="content up-prose">
+      <p>The training-recipe steps behave as the design intended. Without the rectifier, throughput drops by 1.6%–4.8% in 24 of 25 cells. The exception is 32k with C=1, where arm a is 0.7% ahead, inside that cell's 1.4% noise. Rank 256 trails b in 23 of 25 cells, by about 2% on average. The two cells where it leads are both at C=1 and both within noise. The 12-benchmark pool tells the same story in tokens per forward pass (Table 3). The rectifier is worth 1%–6% depending on draft shape. Rank 256 wins only at B16, and loses or ties at every other shape.</p>
+    </div>
+    <div class="up-tablewrap">
+      <table class="up-table">
+        <caption><b>Table 3. Tokens per forward pass for the full-context arms</b>, forward-weighted over a pool of 12 benchmarks. Best in each column in <b>bold</b>, second-best <u>underlined</u>.</caption>
+        <thead><tr><th>Arm</th><th>B4</th><th>B8</th><th>B16</th><th>T8-16-16</th><th>T16-32-32</th><th>T16-64-64</th></tr></thead>
+        <tbody>
+          <tr><td>a · no rectifier</td><td>1.89</td><td>2.37</td><td>2.61</td><td>2.51</td><td><u>2.89</u></td><td>2.97</td></tr>
+          <tr class="hero"><td>b · rectifier</td><td><b>1.97</b></td><td><b>2.51</b></td><td><u>2.67</u></td><td><b>2.58</b></td><td><b>2.92</b></td><td><b>3.12</b></td></tr>
+          <tr><td>c · LoRA rank 256</td><td><u>1.94</u></td><td><u>2.49</u></td><td><b>2.75</b></td><td><u>2.57</u></td><td><u>2.89</u></td><td><u>3.08</u></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="content up-prose">
+      <p>The window arms divide the grid along the same diagonal as the map at the top. Arm d first beats b at C=32 at 8k context, at C=16 at 16k, and at C=8 at 32k. Below that diagonal the 8% acceptance cost wins, and above it the per-cycle saving does. At 32k, f is the fastest arm in every cell from C=8 upward. Arm e also drops LoRA from half the layers, and it lands within 3% of d in 23 of 25 cells. The two exceptions are both at C=1. Arm e is not a clean test of skip-layer LoRA, because its windowed layers are not exactly d's. The pattern matches the head-to-head result. A change that removes per-request memory traffic pays off where per-request memory traffic dominates the step.</p>
+
+      <h3 class="title is-4">Acceptance length is not throughput</h3>
+      <p>One number deserves singling out, because it is the one most often reported as a proxy for speed. On SPEED-Bench, Uno-Plus at \(B=8\) reaches an acceptance length of <b>4.36</b>, against <b>3.43</b> for DFlash2 at the same block size. By the usual proxy, that is a decisive win.</p>
+      <p>It is not. At C=1 to C=16 on short contexts DFlash2 is still faster, because its draft pass is cheaper by more than the acceptance gap is worth. Acceptance length tells you how many tokens a cycle emits; it tells you nothing about what the cycle cost. The two only track each other when the draft pass costs almost nothing, and for a full-model drafter it does not.</p>
+      <p>A related pitfall is that the concurrency you request is not always the concurrency you get. A method whose state pool admits 13 of your 64 requests is not being measured at C=64, whatever the config file says. Figure 4 shows the consequence: a comparison that does not report achieved concurrency is comparing two different experiments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Limitations -->
+<section class="section hero is-light" id="limitations">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Limitations and Ongoing Work</h2>
+        <div class="content">
+          <ul>
+            <li><b>Downstream accuracy parity.</b> Uno-Plus is lossless by construction: every emitted token is verified against the unmodified BF16 target. We are running the empirical parity evaluation on math, coding and long-context benchmarks.</li>
+            <li><b>Model coverage.</b> The results here cover a dense model (K2H-7B) and a hybrid linear-attention model (Qwen3.8-27B). MoVA and mixture-of-experts models are in progress.</li>
+            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 on Qwen3.8-27B. Other auxiliary drafters, and a DFlash2 baseline on K2H-7B, are not yet included.</li>
+            <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. Skip-layer LoRA is still being measured on its own.</li>
+          </ul>
+          <p>The common thread in all three fixes is that the best speculative decoding configuration depends on the serving regime, not on the model: concurrency, context length, and the memory left over after the weights. Seen that way, Uno-Plus is less a new method than an argument that the server should choose the configuration instead of the checkpoint fixing it. Four rules are enough to make that choice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 
 <!--BibTex citation -->
@@ -249,5 +558,7 @@
   </div>
 </footer>
 
+<div id="tip" role="status" aria-live="polite"></div>
+<script src="static/js/uno-plus-charts.js"></script>
   </body>
 </html>
