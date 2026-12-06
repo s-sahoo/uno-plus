@@ -454,12 +454,12 @@
 
     <div class="content up-prose">
       <h3 class="title is-4">4.2 Acceptance length on other benchmarks</h3>
-      <p>Figure 7 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K.</p>
+      <p>Figure 7 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K. On K2-Horizon-7B, measured the same way except that reasoning effort is set to high (its chat template has no xhigh setting), Uno-Plus accepts 4.18–6.13 tokens per cycle with 8-token blocks and 4.42–6.76 with 16-token blocks.</p>
     </div>
 
     <div class="up-figure">
-      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench for Uno-Plus B8, Uno-Plus T16-32-32 and DFlash2 B8."></div>
-      <p class="up-caption"><b>Figure 7.</b> Acceptance length on the z-lab benchmarks, Qwen3.8-27B. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Two panels of grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench. Left, Qwen3.8-27B: Uno-Plus B8, Uno-Plus T16-32-32 and DFlash2 B8. Right, K2-Horizon-7B: Uno-Plus B8 and B16."></div>
+      <p class="up-caption"><b>Figure 7.</b> Acceptance length on the z-lab benchmarks at C=1. Left: Qwen3.8-27B, where the whisker on the DFlash2 bar spans its runs at C=1 to C=16. Right: the released K2-Horizon-7B adapter. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
     </div>
 
     <div class="content up-prose">
