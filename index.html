@@ -444,12 +444,12 @@
 
     <div class="content up-prose">
       <p>Uno-Plus has the highest acceptance length up to C=16: at C=1 it accepts 4.86 tokens per cycle, against 3.38 for DFlash2 and 3.92 for DSpine. At the same block size the gap is large: with 4-token blocks Uno-Plus accepts 3.67–3.68 tokens per cycle against 2.78 for DFlash2, 32% more. From C=32 Uno-Plus switches to 4-token blocks, and DSpine, which always drafts 16-token blocks, accepts more per cycle. Uno-Plus is still faster there, because its cycles cost less under load.</p>
-      <p>Figure 6 shows the five released K2-Horizon adapters on the same benchmark at 8k input, each drafting 8-token blocks and compared with its own AR baseline. All five are faster than AR at every concurrency, by 1.05× to 1.83×. The 7B model is the fastest up to C=32, at 1.79× for a single request and 1.83× at C=8. Acceptance length barely moves with concurrency for any model: about 3.3 tokens per cycle for 0.9B, 3.7 for 3.7B, and 4.3–4.4 for 7B, MoVA-36B and 375B.</p>
+      <p>Figure 6 shows the released K2-Horizon-7B adapter on the same benchmark at 8k input, drafting 8-token blocks. It is faster than AR at every concurrency: 1.79× for a single request, 1.83× at C=8, and still 1.39× at C=64. Its acceptance length stays between 4.39 and 4.45 tokens per cycle at every concurrency.</p>
     </div>
 
     <div class="up-figure">
-      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/k2h_8k.svg" alt="Two panels against concurrency at 8k input for five K2-Horizon models. Left: speedup over each model's own AR, between 1.05 and 1.83. Right: acceptance length, flat with concurrency."></div>
-      <p class="up-caption"><b>Figure 6.</b> The five released K2-Horizon Uno-Plus adapters on SPEED-Bench at 8k input (B8, 4096-token output). Each model is compared with its own AR baseline. The models run on different hardware (375B on 8 GPUs) and engine versions, so the lines should not be compared with each other. MoVA-36B at C=32 and C=64 runs about 25 requests at once, limited by KV memory.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/k2h_8k.svg" alt="Two panels against concurrency at 8k input for the K2-Horizon-7B adapter. Left: speedup over AR, from 1.83 at C=8 down to 1.39 at C=64. Right: acceptance length, flat at about 4.4."></div>
+      <p class="up-caption"><b>Figure 6.</b> Throughput and acceptance length of the released K2-Horizon-7B adapter on SPEED-Bench at 8k input (B8, H200, TP1, 4096-token output).</p>
     </div>
 
     <div class="content up-prose">
@@ -522,8 +522,8 @@
           <ul>
             <li><b>Training data.</b> Uno-Plus generates its training data from open prompts, but each new target model still needs its own generation run before training.</li>
             <li><b>Downstream accuracy parity.</b> Uno-Plus is lossless by construction: every emitted token is verified against the unmodified BF16 target. We are running the empirical parity evaluation on math, coding and long-context benchmarks.</li>
-            <li><b>Model coverage.</b> The throughput results cover a hybrid linear-attention model (Qwen3.8-27B) and the five released K2-Horizon models, including the MoVA-36B and 375B mixture-of-experts models. The training-recipe and causal-head ablations are on a dense model (K2H-7B).</li>
-            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on the K2-Horizon models are not yet included.</li>
+            <li><b>Model coverage.</b> The results here cover a hybrid linear-attention model (Qwen3.8-27B) and a dense model (K2H-7B), which also hosts the training-recipe and causal-head ablations. The other released K2-Horizon adapters, including the MoVA and mixture-of-experts models, report their own measurements on their model cards.</li>
+            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on K2H-7B are not yet included.</li>
             <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. The skip-layer ablation uses LoRA on half of the layers; the quarter-layer setting is still being measured.</li>
           </ul>
           <p>The broader takeaway from our serving study is that the best speculative decoding configuration depends on the serving regime, not only on the model: concurrency, context length, and the memory left over after the weights. The server, not the checkpoint, should choose the draft configuration, and four rules are enough to make that choice.</p>
