@@ -85,7 +85,7 @@
                       <sup>2</sup>University of Illinois Urbana-Champaign &nbsp;&nbsp;&nbsp;
                       <sup>3</sup>KAIST
                     </span>
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding author</small></span>
+                    <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding authors</small></span>
                   </div>
 
                   <div class="column has-text-centered">
@@ -318,7 +318,7 @@
       <ul>
         <li><b>Self-generated data from open prompts.</b> The target model writes its own answers to the prompts of an open-source dataset, and the adapters are trained on those answers. Any open-weight model can produce this data, and its original training data is not needed.</li>
         <li><b>One block size.</b> Training uses block size 8 from start to finish, with no block-size curriculum.</li>
-        <li><b>Loss reweighting across block positions.</b> A draft is accepted only up to its first rejected token. An error early in the block therefore discards every token drafted after it, while an error at the last position costs only that one token. The positions of a block do not matter equally, so Uno-Plus gives the distillation loss at each block position its own weight instead of weighting all positions the same.</li>
+        <li><b>Loss reweighting across block positions.</b> A draft is accepted only up to its first rejected token. An error early in the block therefore discards every token drafted after it, while an error at the last position costs only that one token. The positions of a block do not matter equally, so Uno-Plus weights the distillation loss at block position \(j = 0, \dots, B-1\) by \(w_j = e^{-j/(B-1)}\). The first position gets weight 1 and the last gets \(e^{-1} \approx 0.37\), so early positions, whose errors cost the most, count the most.</li>
       </ul>
 
       <h3 class="title is-4">Longer accepted drafts: a causal head</h3>
@@ -522,10 +522,11 @@
         Copy
       </button>
       <!-- TODO: add eprint / url once the paper is on arXiv -->
-      <pre><code id="bibtex-code">@misc{chen2026improvedtrainingtechniques,
+      <pre><code id="bibtex-code">@misc{unoplus2026,
   title={Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs},
   author={Lingjie Chen and Chunsan Hong and Hanghang Tong and Zhengzhong Liu and Subham Sekhar Sahoo},
   year={2026},
+  howpublished={\url{https://github.com/MBZUAI-IFM/uno-plus}},
 }</code></pre>
     </div>
   </div>
