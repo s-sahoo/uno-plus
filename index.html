@@ -277,7 +277,7 @@
       <h2 class="title is-3">2. Three bottlenecks from training to high-load serving</h2>
       <p>Original diffusion-augmented LLMs face one training bottleneck and two serving bottlenecks. Throughout this post, concurrency \(C\) denotes the number of requests decoded in parallel, from a single user (\(C=1\)) to a heavily loaded server (\(C=64\)).</p>
 
-      <p><span class="runin">Bottleneck 1: heavy, model-specific training.</span> Uno trained adapters on 7B tokens from a proprietary SFT dataset, using curricula over both block size and context length and attaching LoRA to every weight matrix in every layer. This required roughly 60 hours on 64 H200 GPUs and had to be retuned for each new model.</p>
+      <p><span class="runin">Bottleneck 1: heavy, model-specific training.</span> Uno trained adapters on up to 6.78B tokens from a proprietary SFT dataset, using curricula over both block size and context length and attaching LoRA to every weight matrix in every layer. This required roughly 60 hours on 64 H200 GPUs and had to be retuned for each new model.</p>
 
       <p><span class="runin">Bottleneck 2: full-model weight reads during drafting.</span> Because the drafter is the full model, every draft pass reads all model weights from GPU memory. At \(C=1\), this memory read dominates latency. A small auxiliary drafter reads far fewer bytes per step, which left BF16 Uno 13% to 22% slower than DFlash2 at \(C=1\) on Qwen3.8-27B.</p>
 
@@ -318,6 +318,7 @@
         <li><b>Fixed block size.</b> Training uses a constant block size of 8 from start to finish.</li>
         <li><b>Position-weighted loss.</b> Because verification stops at the first rejected token, an early error discards the rest of the block, whereas an error at the end costs only one token. Uno-Plus weights the distillation loss at position \(j\) by \(w_j = e^{-j/(B-1)}\), decaying smoothly from 1.0 at the first position to \(e^{-1} \approx 0.37\) at the last so early tokens receive the strongest supervision.</li>
       </ul>
+      <p>The recipe also needs less data. On K2-Horizon-7B, Uno-Plus trains on 4.92B tokens, while Uno trained on up to 6.78B tokens of proprietary data, and the two adapters reach about the same tokens per forward pass (Section 4.3.1).</p>
 
       <h3 class="title is-4">3.2 Longer accepted drafts: a causal head</h3>
       <p>In a purely parallel draft pass, every position in the block is predicted independently. Even when hidden states encode rich context, two neighbouring positions can make individually plausible choices that clash when combined. After <i>"we flew in and visited"</i>, for instance, position 1 might pick <i>"New"</i> (toward <i>New York</i>) while position 2 independently picks <i>"Francisco"</i> (toward <i>San Francisco</i>), producing <i>"New Francisco"</i> and causing rejection at position 2.</p>
@@ -462,44 +463,63 @@
 
     <div class="content up-prose">
       <h3 class="title is-4">4.3 Ablations</h3>
-      <p>We isolate each design choice of Uno-Plus below to measure its individual contribution to acceptance length, training efficiency, and serving speed. Every adapter in this section is trained with block size 8 and the position-weighted loss of Section 3.1.</p>
-      <h4 class="title is-5">4.3.1 Self-generated training data</h4>
-      <p>Figure 8 compares training on model-generated answers versus original dataset answers using OpenThoughts3 prompts on K2-Horizon-7B. Self-generated answers improve acceptance length across all block sizes both with and without the causal head, and the benefit grows with block length: roughly 3% at B4, 5% to 7% at B8, and 9% to 15% at B16.</p>
+      <p>We isolate each design choice of Uno-Plus below to measure its individual contribution to acceptance length, training efficiency, and serving speed. Every Uno-Plus adapter in this section is trained with block size 8 and the position-weighted loss of Section 3.1.</p>
+      <h4 class="title is-5">4.3.1 Training recipe</h4>
+      <p>Table 2 and Figure 8 compare an adapter trained with the Uno-Plus recipe against one trained with the Uno recipe, both on K2-Horizon-7B. Uno-Plus trains on self-generated answers to open-source prompts and uses 4.92B training tokens. Uno trained on proprietary SFT data and used up to 6.78B tokens. Across five math benchmarks, Uno-Plus reaches 1.05× Uno's tokens per forward pass (TPF) on average, ranging from 0.94× on AIME26 to 1.16× on AIME24. On MBPP it reaches 1.40×.</p>
+    </div>
+    <div class="up-tablewrap">
+      <table class="up-table">
+        <caption><b>Table 2. Training data for the Uno and Uno-Plus recipes on K2-Horizon-7B.</b> Training tokens are steps × sequence length × global batch size. The Uno count is an upper bound.</caption>
+        <thead><tr><th></th><th>Uno</th><th><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span></th></tr></thead>
+        <tbody>
+          <tr><td>Training data</td><td>Proprietary SFT data: rollouts on math, logic and code (correct solutions only), and a mixture of nine categories including agentic coding, tool use and search</td><td>Answers the target model generates for OpenThoughts3 prompts (open source)</td></tr>
+          <tr><td>Training tokens</td><td>≤ 6.78B</td><td>4.92B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_recipe.svg" alt="Grouped bars of tokens per forward for the Uno recipe and the Uno-Plus recipe on GSM8K, MATH500, AIME24, AIME25, AIME26, the mean of the five math benchmarks, and MBPP. Uno-Plus over Uno: 0.98, 1.09, 1.16, 1.07, 0.94, mean 1.05, and 1.40 on MBPP."></div>
+      <p class="up-caption"><b>Figure 8.</b> Tokens per forward pass (TPF) of the Uno recipe and the Uno-Plus recipe on K2-Horizon-7B. Labels give Uno-Plus ÷ Uno. Math mean is the average over the five math benchmarks.</p>
+    </div>
+
+    <div class="content up-prose">
+      <p>Figure 9 compares training on model-generated answers versus original dataset answers using OpenThoughts3 prompts on K2-Horizon-7B. Self-generated answers improve acceptance length across all block sizes both with and without the causal head, and the benefit grows with block length: roughly 3% at B4, 5% to 7% at B8, and 9% to 15% at B16.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_data.svg" alt="Two panels of grouped bars, without and with the causal head: acceptance length at block sizes 4, 8 and 16 for original and self-generated training answers. Self-generated answers are higher everywhere, by 2.9% to 14.7%."></div>
-      <p class="up-caption"><b>Figure 8.</b> Acceptance length on K2-Horizon-7B when trained on original dataset answers versus self-generated answers, averaged across 14 benchmarks.</p>
+      <p class="up-caption"><b>Figure 9.</b> Acceptance length on K2-Horizon-7B when trained on original dataset answers versus self-generated answers, averaged across 14 benchmarks.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.2 Causal head</h4>
-      <p>Figure 9 measures the effect of adding the causal head on K2-Horizon-7B. Across both linear blocks and draft trees, the causal head consistently increases acceptance length by 1.0% to 5.9%.</p>
+      <p>Figure 10 measures the effect of adding the causal head on K2-Horizon-7B. Across both linear blocks and draft trees, the causal head consistently increases acceptance length by 1.0% to 5.9%.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head.svg" alt="Grouped bars of acceptance length without and with the causal head for B4, B8, B16 and three draft trees; the causal head is higher for every shape, by 1.0% to 5.9%."></div>
-      <p class="up-caption"><b>Figure 9.</b> Acceptance length without and with the causal head on K2-Horizon-7B, averaged across 12 benchmarks. The model with the causal head also has a confidence head.</p>
+      <p class="up-caption"><b>Figure 10.</b> Acceptance length without and with the causal head on K2-Horizon-7B, averaged across 12 benchmarks. The model with the causal head also has a confidence head.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.3 Skip-layer LoRA</h4>
-      <p>Figure 10 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Using half the layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours), while acceptance length changes by only −3.3% to +1.8% across the six draft shapes.</p>
+      <p>Figure 11 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Using half the layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours), while acceptance length changes by only −3.3% to +1.8% across the six draft shapes.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_skip.svg" alt="Left: training time for 9,375 steps, 6.34 hours with LoRA on all layers and 5.60 hours with LoRA on half the layers. Right: acceptance length for six draft shapes, changing by between minus 3.3% and plus 1.8%."></div>
-      <p class="up-caption"><b>Figure 10.</b> Skip-layer LoRA on K2-Horizon-7B (all 36 layers vs. 18 layers). Left: training time drops by 11.7%. Right: acceptance length across 12 benchmarks changes by −3.3% to +1.8%.</p>
+      <p class="up-caption"><b>Figure 11.</b> Skip-layer LoRA on K2-Horizon-7B (all 36 layers vs. 18 layers). Left: training time drops by 11.7%. Right: acceptance length across 12 benchmarks changes by −3.3% to +1.8%.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.4 Draft-only INT4</h4>
-      <p>Figure 11 isolates draft quantization on Qwen3.8-27B at \(C=1\), where weight reads dominate step latency. Both runs use the exact same adapters and verify against BF16 weights. Switching the draft copy from BF16 to INT4 boosts end-to-end speedup across every context length by 11% to 22%, with only a minor shift in tree acceptance length (from 5.18 to 4.86 at 8k input).</p>
+      <p>Figure 12 isolates draft quantization on Qwen3.8-27B at \(C=1\), where weight reads dominate step latency. Both runs use the exact same adapters and verify against BF16 weights. Switching the draft copy from BF16 to INT4 boosts end-to-end speedup across every context length by 11% to 22%, with only a minor shift in tree acceptance length (from 5.18 to 4.86 at 8k input).</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 11.</b> Single-request speedup over AR by input length on Qwen3.8-27B (H200, TP1). Each bar uses the best draft shape at that precision. Draft-only INT4 lifts Uno-Plus from 1.92× to 2.53× up to 2.12× to 2.93×.</p>
+      <p class="up-caption"><b>Figure 12.</b> Single-request speedup over AR by input length on Qwen3.8-27B (H200, TP1). Each bar uses the best draft shape at that precision. Draft-only INT4 lifts Uno-Plus from 1.92× to 2.53× up to 2.12× to 2.93×.</p>
     </div>
 
     <div class="content up-prose">
