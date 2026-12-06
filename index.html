@@ -142,7 +142,7 @@
 <div class="content">
         <ol>
           <li>
-            <b>A simpler training recipe.</b> The target model writes its own answers to an open-source prompt set, and the adapters are trained on those answers with one block size and a distillation loss weighted by position in the block. No curriculum is needed, and neither is the model's original training data.
+            <b>A simpler training recipe.</b> The target model writes its own answers to an open-source prompt set, and the adapters are trained on those answers with block size 8 and a distillation loss weighted by position in the block. The model's original training data is not needed.
           </li>
           <li>
             <b>A causal head for longer accepted drafts.</b> After the single parallel draft pass, a small head walks the block from left to right and corrects each position using the token drafted just before it, so that neighbouring guesses fit together.
@@ -317,7 +317,7 @@
       <p>Uno-Plus replaces it with three simpler choices.</p>
       <ul>
         <li><b>Self-generated data from open prompts.</b> The target model writes its own answers to the prompts of an open-source dataset, and the adapters are trained on those answers. Any open-weight model can produce this data, and its original training data is not needed.</li>
-        <li><b>One block size.</b> Training uses block size 8 from start to finish, with no block-size curriculum.</li>
+        <li><b>One block size.</b> Training uses block size 8 from start to finish.</li>
         <li><b>Loss reweighting across block positions.</b> A draft is accepted only up to its first rejected token. An error early in the block therefore discards every token drafted after it, while an error at the last position costs only that one token. The positions of a block do not matter equally, so Uno-Plus weights the distillation loss at block position \(j = 0, \dots, B-1\) by \(w_j = e^{-j/(B-1)}\). The first position gets weight 1 and the last gets \(e^{-1} \approx 0.37\), so early positions, whose errors cost the most, count the most.</li>
       </ul>
 
@@ -464,7 +464,7 @@
 
     <div class="content up-prose">
       <h3 class="title is-4">4.3 Ablations</h3>
-      <p>Each ablation below changes one part of Uno-Plus at a time, so that its effect on acceptance length and throughput can be read on its own.</p>
+      <p>Each ablation below changes one part of Uno-Plus at a time, so that its effect on acceptance length and throughput can be read on its own. Every adapter in this section is trained with block size 8 and the position-weighted loss of Section 3.1.</p>
       <h4 class="title is-5">4.3.1 Training recipe</h4>
       <p>Figure 8 tests the first change in the recipe: training on answers the model generated itself instead of the original answers in the OpenThoughts3 dataset. The experiment uses K2H-7B, and in the pair without the causal head the two adapters differ only in their training data. Self-generated answers raise the acceptance length at every block size, with and without the causal head, and the gain grows with the block: about 3% at B4, 5%–7% at B8 and 9%–15% at B16.</p>
     </div>
@@ -475,7 +475,6 @@
     </div>
 
     <div class="content up-prose">
-      <div class="up-placeholder">Placeholder: a single block size of 8, and loss reweighting across block positions.</div>
       <h4 class="title is-5">4.3.2 Causal head</h4>
       <p>Figure 9 adds the causal head to adapters trained on self-generated answers, again on K2H-7B. Acceptance length rises for every draft shape, linear blocks and trees alike, by 1.0% to 5.9%.</p>
     </div>
