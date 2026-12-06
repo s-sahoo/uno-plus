@@ -444,56 +444,65 @@
 
     <div class="content up-prose">
       <p>Uno-Plus has the highest acceptance length up to C=16: at C=1 it accepts 4.86 tokens per cycle, against 3.38 for DFlash2 and 3.92 for DSpine. At the same block size the gap is large: with 4-token blocks Uno-Plus accepts 3.67–3.68 tokens per cycle against 2.78 for DFlash2, 32% more. From C=32 Uno-Plus switches to 4-token blocks, and DSpine, which always drafts 16-token blocks, accepts more per cycle. Uno-Plus is still faster there, because its cycles cost less under load.</p>
+      <p>Figure 6 shows the five released K2-Horizon adapters on the same benchmark at 8k input, each drafting 8-token blocks and compared with its own AR baseline. All five are faster than AR at every concurrency, by 1.05× to 1.83×. The 7B model is the fastest up to C=32, at 1.79× for a single request and 1.83× at C=8. Acceptance length barely moves with concurrency for any model: about 3.3 tokens per cycle for 0.9B, 3.7 for 3.7B, and 4.3–4.4 for 7B, MoVA-36B and 375B.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/k2h_8k.svg" alt="Two panels against concurrency at 8k input for five K2-Horizon models. Left: speedup over each model's own AR, between 1.05 and 1.83. Right: acceptance length, flat with concurrency."></div>
+      <p class="up-caption"><b>Figure 6.</b> The five released K2-Horizon Uno-Plus adapters on SPEED-Bench at 8k input (B8, 4096-token output). Each model is compared with its own AR baseline. The models run on different hardware (375B on 8 GPUs) and engine versions, so the lines should not be compared with each other. MoVA-36B at C=32 and C=64 runs about 25 requests at once, limited by KV memory.</p>
+    </div>
+
+    <div class="content up-prose">
       <h3 class="title is-4">4.2 Acceptance length on other benchmarks</h3>
-      <p>Figure 6 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K.</p>
+      <p>Figure 7 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench for Uno-Plus B8, Uno-Plus T16-32-32 and DFlash2 B8."></div>
-      <p class="up-caption"><b>Figure 6.</b> Acceptance length on the z-lab benchmarks, Qwen3.8-27B. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
+      <p class="up-caption"><b>Figure 7.</b> Acceptance length on the z-lab benchmarks, Qwen3.8-27B. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
     </div>
 
     <div class="content up-prose">
       <h3 class="title is-4">4.3 Ablations</h3>
       <p>Each ablation below changes one part of Uno-Plus at a time, so that its effect on acceptance length and throughput can be read on its own.</p>
       <h4 class="title is-5">4.3.1 Training recipe</h4>
-      <p>Figure 7 tests the first change in the recipe: training on answers the model generated itself instead of the original answers in the OpenThoughts3 dataset. The experiment uses K2H-7B, and in the pair without the causal head the two adapters differ only in their training data. Self-generated answers raise the acceptance length at every block size, with and without the causal head, and the gain grows with the block: about 3% at B4, 5%–7% at B8 and 9%–15% at B16.</p>
+      <p>Figure 8 tests the first change in the recipe: training on answers the model generated itself instead of the original answers in the OpenThoughts3 dataset. The experiment uses K2H-7B, and in the pair without the causal head the two adapters differ only in their training data. Self-generated answers raise the acceptance length at every block size, with and without the causal head, and the gain grows with the block: about 3% at B4, 5%–7% at B8 and 9%–15% at B16.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_data.svg" alt="Two panels of grouped bars, without and with the causal head: acceptance length at block sizes 4, 8 and 16 for original and self-generated training answers. Self-generated answers are higher everywhere, by 2.9% to 14.7%."></div>
-      <p class="up-caption"><b>Figure 7.</b> Acceptance length with original and self-generated training answers on K2H-7B, averaged over 14 benchmarks. The pair with the causal head also differs by an auxiliary confidence head.</p>
+      <p class="up-caption"><b>Figure 8.</b> Acceptance length with original and self-generated training answers on K2H-7B, averaged over 14 benchmarks. The pair with the causal head also differs by an auxiliary confidence head.</p>
     </div>
 
     <div class="content up-prose">
       <div class="up-placeholder">Placeholder: a single block size of 8, and loss reweighting across block positions.</div>
       <h4 class="title is-5">4.3.2 Causal head</h4>
-      <p>Figure 8 adds the causal head to adapters trained on self-generated answers, again on K2H-7B. Acceptance length rises for every draft shape, linear blocks and trees alike, by 1.0% to 5.9%.</p>
+      <p>Figure 9 adds the causal head to adapters trained on self-generated answers, again on K2H-7B. Acceptance length rises for every draft shape, linear blocks and trees alike, by 1.0% to 5.9%.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head.svg" alt="Grouped bars of acceptance length without and with the causal head for B4, B8, B16 and three draft trees; the causal head is higher for every shape, by 1.0% to 5.9%."></div>
-      <p class="up-caption"><b>Figure 8.</b> Acceptance length without and with the causal head on K2H-7B, averaged over 12 benchmarks. The model with the causal head also carries an auxiliary confidence head, whose effect is not separated here.</p>
+      <p class="up-caption"><b>Figure 9.</b> Acceptance length without and with the causal head on K2H-7B, averaged over 12 benchmarks. The model with the causal head also carries an auxiliary confidence head, whose effect is not separated here.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.3 Skip-layer LoRA</h4>
-      <p>Figure 9 compares adapters on every layer with adapters on half of the layers, on K2H-7B. Halving the layers halves the trainable adapter parameters, from 349M to 175M, and cuts the training time for the same 9,375 steps by 11.7%, from 6.34 to 5.60 hours. The saving is smaller than the cut in parameters because the forward and backward passes still run through every layer. Acceptance length changes by −3.3% to +1.8% across six draft shapes, with no consistent direction.</p>
+      <p>Figure 10 compares adapters on every layer with adapters on half of the layers, on K2H-7B. Halving the layers halves the trainable adapter parameters, from 349M to 175M, and cuts the training time for the same 9,375 steps by 11.7%, from 6.34 to 5.60 hours. The saving is smaller than the cut in parameters because the forward and backward passes still run through every layer. Acceptance length changes by −3.3% to +1.8% across six draft shapes, with no consistent direction.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_skip.svg" alt="Left: training time for 9,375 steps, 6.34 hours with LoRA on all layers and 5.60 hours with LoRA on half the layers. Right: acceptance length for six draft shapes, changing by between minus 3.3% and plus 1.8%."></div>
-      <p class="up-caption"><b>Figure 9.</b> Skip-layer LoRA on K2H-7B, with LoRA on all 36 layers or on 18 of them. Left: training time for 9,375 steps (−11.7%). Right: acceptance length averaged over 12 benchmarks. The two adapters also differ slightly in which layers use a draft attention window.</p>
+      <p class="up-caption"><b>Figure 10.</b> Skip-layer LoRA on K2H-7B, with LoRA on all 36 layers or on 18 of them. Left: training time for 9,375 steps (−11.7%). Right: acceptance length averaged over 12 benchmarks. The two adapters also differ slightly in which layers use a draft attention window.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.4 Draft-only INT4</h4>
-      <p>Figure 10 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
+      <p>Figure 11 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 10.</b> Speedup over AR at C=1 by input length on Qwen3.8-27B (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
+      <p class="up-caption"><b>Figure 11.</b> Speedup over AR at C=1 by input length on Qwen3.8-27B (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
     </div>
 
     <div class="content up-prose">
@@ -513,8 +522,8 @@
           <ul>
             <li><b>Training data.</b> Uno-Plus generates its training data from open prompts, but each new target model still needs its own generation run before training.</li>
             <li><b>Downstream accuracy parity.</b> Uno-Plus is lossless by construction: every emitted token is verified against the unmodified BF16 target. We are running the empirical parity evaluation on math, coding and long-context benchmarks.</li>
-            <li><b>Model coverage.</b> The throughput results are on a hybrid linear-attention model (Qwen3.8-27B), and the training-recipe and causal-head ablations are on a dense model (K2H-7B). MoVA and mixture-of-experts models are in progress.</li>
-            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on K2H-7B are not yet included.</li>
+            <li><b>Model coverage.</b> The throughput results cover a hybrid linear-attention model (Qwen3.8-27B) and the five released K2-Horizon models, including the MoVA-36B and 375B mixture-of-experts models. The training-recipe and causal-head ablations are on a dense model (K2H-7B).</li>
+            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on the K2-Horizon models are not yet included.</li>
             <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. The skip-layer ablation uses LoRA on half of the layers; the quarter-layer setting is still being measured.</li>
           </ul>
           <p>The broader takeaway from our serving study is that the best speculative decoding configuration depends on the serving regime, not only on the model: concurrency, context length, and the memory left over after the weights. The server, not the checkpoint, should choose the draft configuration, and four rules are enough to make that choice.</p>
