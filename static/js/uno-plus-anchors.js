@@ -9,7 +9,7 @@
     var id = h.id;
     if (!id && h.tagName === "H2" && sec && sec.id && !used[sec.id] && sec.querySelector("h2") === h) id = sec.id;
     if (!id) {
-      id = slug(h.textContent.replace(/^\d+\.\s*/, ""));
+      id = slug(h.textContent.replace(/^\d+(\.\d+)*\.?\s+/, ""));
       var base = id, n = 2;
       while (used[id] || (document.getElementById(id) && document.getElementById(id) !== h)) id = base + "-" + n++;
       h.id = id;
