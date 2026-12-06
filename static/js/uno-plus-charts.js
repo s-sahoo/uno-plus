@@ -110,54 +110,6 @@ function divLegend(el, posLabel, negLabel) {
   }).join("");
 }
 
-/* ============ Figure 1: win map ============ */
-function drawWinmap(mode) {
-  var svg = document.getElementById("winmap"); svg.innerHTML = "";
-  var L = 90, T = 34, CW = 150, RH = 60;
-  CS.forEach(function (c, j) { E("text", {x: L + j * CW + CW / 2, y: 22, "text-anchor": "middle", "class": "cat"}, svg, "C = " + c); });
-  CTX.forEach(function (ctx, i) {
-    E("text", {x: L - 14, y: T + i * RH + RH / 2 + 5, "text-anchor": "end", "class": "cat"}, svg, ctx);
-    CS.forEach(function (c, j) {
-      var x = L + j * CW + 2, y = T + i * RH + 2, w = CW - 4, h = RH - 4, r = cell(ctx, c);
-      if (!r) {
-        E("rect", {x: x, y: y, width: w, height: h, rx: 3, "class": "na"}, svg);
-        E("text", {x: x + w / 2, y: y + h / 2 + 4, "text-anchor": "middle", "class": "note"}, svg, "not measured");
-        return;
-      }
-      var den = mode === "tun" ? r[5] : r[4];
-      if (den == null) {
-        E("rect", {x: x, y: y, width: w, height: h, rx: 3, "class": "na"}, svg);
-        E("line", {x1: x + 8, y1: y + h - 8, x2: x + w - 8, y2: y + 8, "class": "naline"}, svg);
-        E("text", {x: x + w / 2, y: y + h / 2 - 2, "text-anchor": "middle", "class": "val"}, svg, "Tuned can't launch");
-        E("text", {x: x + w / 2, y: y + h / 2 + 15, "text-anchor": "middle", "class": "note"}, svg, "Uno-Plus " + X(r[3] / r[2]) + " AR");
-        var hn = E("rect", {x: x, y: y, width: w, height: h, "class": "hit"}, svg);
-        hover(hn, "<b>" + ctx + ", C = " + c + "</b><br>DFlash2-Tuned: cannot launch<br>Uno-Plus " + r[3].toFixed(1) + " tok/s (" + r[6] + ")");
-        return;
-      }
-      var ratio = r[3] / den, b = bin(ratio, tieTol(c));
-      E("rect", {x: x, y: y, width: w, height: h, rx: 3, style: "fill:" + fillVar(b)}, svg);
-      E("text", {x: x + w / 2, y: y + 25, "text-anchor": "middle", "class": "cellmain", style: "fill:" + inkVar(b)}, svg, X(ratio));
-      E("text", {x: x + w / 2, y: y + 43, "text-anchor": "middle", "class": "cellsub", style: "fill:" + inkVar(b)}, svg, r[6]);
-      var hh = E("rect", {x: x, y: y, width: w, height: h, "class": "hit"}, svg);
-      hover(hh, "<b>" + ctx + ", C = " + c + "</b><br>Uno-Plus " + r[3].toFixed(1) + " tok/s (" + r[6] + ")<br>" +
-        (mode === "tun" ? "DFlash2-Tuned " : "DFlash2-Rel ") + den.toFixed(1) + " tok/s<br>ratio " + X(ratio) + (b === "0" ? " · within noise" : ""));
-    });
-  });
-  E("text", {x: L, y: T + 6 * RH + 22, "class": "axt"}, svg, "Rows: input context length. Columns: requested concurrency.");
-}
-function setWin(mode) {
-  document.getElementById("wm-rel").setAttribute("aria-pressed", mode === "rel");
-  document.getElementById("wm-tun").setAttribute("aria-pressed", mode === "tun");
-  drawWinmap(mode);
-}
-document.getElementById("wm-rel").addEventListener("click", function () { setWin("rel"); });
-document.getElementById("wm-tun").addEventListener("click", function () { setWin("tun"); });
-setWin("rel");
-divLegend(document.getElementById("wm-legend"), "Uno-Plus ahead", "DFlash2 ahead");
-document.getElementById("wm-table").innerHTML = htmlTable(
-  ["Context","C","AR","Uno-Plus","config","DFlash2-Rel","DFlash2-Tuned","÷ Rel","÷ Tuned"],
-  QW.map(function (r) { return [r[0], r[1], r[2].toFixed(1), r[3].toFixed(1), r[6], r[4].toFixed(1), r[5] == null ? "can't launch" : r[5].toFixed(1), X(r[3] / r[4]), r[5] == null ? "—" : X(r[3] / r[5])]; }));
-
 /* ============ Figure 3: C=1 gap dumbbell ============ */
 (function () {
   var svg = document.getElementById("dumbbell");
@@ -292,7 +244,7 @@ divLegend(document.getElementById("q-legend"), "INT4 ahead", "BF16 ahead");
     QW.map(function (r) { return [r[0], r[1], r[2].toFixed(1), r[7].toFixed(1), r[3].toFixed(1), r[8].toFixed(1), r[4].toFixed(1), r[9].toFixed(1)]; }));
 })();
 
-/* ============ Figure 7: K2H-7B fan ============ */
+/* ============ Figure 7: K2H-7B speedup fan ============ */
 (function () {
   var svg = document.getElementById("fan");
   var L = 70, R = 680, T = 20, B = 300;
@@ -322,7 +274,7 @@ divLegend(document.getElementById("q-legend"), "INT4 ahead", "BF16 ahead");
     FAN.map(function (f) { return ["C = " + f[0]].concat(f[1].map(X)); }));
 })();
 
-/* ============ Figure 7: BBQ-7B ablation heatmaps ============ */
+/* ============ Figure 8: BBQ-7B ablation heatmaps ============ */
 (function () {
   function draw(arm) {
     var svg = document.getElementById("abl-" + arm);
