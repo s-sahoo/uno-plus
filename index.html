@@ -12,28 +12,27 @@
   <meta charset="utf-8">
   <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
   <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="Improved Training Techniques for Diffusion-augmented LLMs">
-  <meta property="og:title" content="Uno+ project page"/>
-  <meta property="og:description" content="Improved Training Techniques for Diffusion-augmented LLMs"/>
+  <meta name="description" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs">
+  <meta property="og:title" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs"/>
+  <meta property="og:description" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs"/>
   <meta property="og:url" content="https://s-sahoo.com/uno-plus"/>
   <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <!-- TODO: add a banner image at this path -->
-  <meta property="og:image" content="static/images/uno_plus_schematic.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+  <meta property="og:image" content="static/images/plots/main_2k.png" />
+  <meta property="og:image:width" content="2002"/>
+  <meta property="og:image:height" content="1451"/>
 
 
-  <meta name="twitter:title" content="Uno+ project page">
-  <meta name="twitter:description" content="Improved Training Techniques for Diffusion-augmented LLMs">
+  <meta name="twitter:title" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs">
+  <meta name="twitter:description" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs">
   <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/uno_plus_schematic.png">
+  <meta name="twitter:image" content="static/images/plots/main_2k.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Keywords for your paper to be indexed by-->
   <meta name="keywords" content="Uno Diffusion-augmented LLMs Training Techniques Lossless Speedups">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-  <title>Improved Training Techniques for Diffusion-augmented LLMs</title>
+  <title>Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs</title>
   <link rel="icon" type="image/x-icon" href="static/images/ganeshafavicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
   rel="stylesheet">
@@ -65,7 +64,7 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Improved Training Recipes for <br>Diffusion-augmented LLMs</h1>
+            <h1 class="title is-1 publication-title"><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span>: Improved Training Recipes for <br>Diffusion-augmented LLMs</h1>
             <div class="is-size-5 publication-authors">
               <!-- Paper authors -->
               <span class="author-block">
@@ -114,15 +113,6 @@
                           </a>
                         </span>
 
-                        <!-- HuggingFace link -->
-                        <span class="link-block">
-                          <a href="https://github.com/MBZUAI-IFM/uno-plus/tree/main" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                            <span class="icon">
-                              <p>&#129303;</p>
-                            </span>
-                            <span>HuggingFace</span>
-                          </a>
-                        </span>
 
             </div>
           </div>
@@ -142,16 +132,16 @@
 <div class="content">
         <ol>
           <li>
-            <b>A serving-regime analysis.</b> The ranking of speculative decoding methods changes under real serving load. Auxiliary draft models such as DFlash2 carry per-request intermediate state (about 1.2&nbsp;GB per request on Qwen3.8-27B). That state caps how many requests they can admit. Full-model self-drafting shares one set of weights and one KV cache, so it has no such cap.
+            <b>A simpler training recipe.</b> The target model writes its own answers to an open-source prompt set, and the adapters are trained on those answers with one block size and a single distillation loss. No curriculum is needed, and neither is the model's original training data.
           </li>
           <li>
-            <b>Asymmetric draft-only INT4</b> quantizes only the draft pathway, and verification still runs the untouched BF16 weights. The output distribution is therefore unchanged. At C=1 this beats BF16 drafting in all 30 of 30 cells, by 1.09×–1.23×, and cuts the gap to DFlash2 from 13%–22% to under 6%.
+            <b>A causal head for longer accepted drafts.</b> After the single parallel draft pass, a small head walks the block from left to right and corrects each position using the token drafted just before it, so that neighbouring guesses fit together.
           </li>
           <li>
-            <b>A four-rule schedule indexed only by concurrency</b> picks the draft precision and shape. It matches the per-cell offline optimum in 25 of 28 cells, without looking at context length.
+            <b>A lighter draft.</b> Adapters sit on a quarter of the layers. Drafting reads a separate INT4 copy of the weights, while verification keeps the original BF16 weights, so the output is unchanged. With one request at a time (concurrency C=1), the INT4 draft is 11%–22% faster than a BF16 draft at every input length from 1k to 100k tokens.
           </li>
           <li>
-            <b>With 64 concurrent requests, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> holds 1.17×–1.27× over autoregressive decoding</b> on Qwen3.8-27B. At the same load, released DFlash2 falls to 0.73× at 1k context and the tuned configuration cannot launch. On K2H-7B, the C=64 speedup grows with context, from 1.09× at 1k to 1.68× at 32k.
+            <b>Fast under high load.</b> A four-rule schedule chooses the draft shape from the number of concurrent requests alone, and matches the best configuration in 25 of the 28 settings we tested (inputs of 1k–100k tokens, 1–64 concurrent requests). With 64 concurrent requests on Qwen3.8-27B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> stays 1.20×–1.22× faster than plain autoregressive decoding at 2k and 8k inputs, while DFlash2 and DSpine fall below it, to 0.78×–0.91×.
           </li>
         </ol>
 </div>
@@ -274,22 +264,22 @@
 <section class="section" id="limits">
   <div class="container is-max-desktop">
     <div class="content up-prose">
-      <h2 class="title is-3">2. Limitations of diffusion-augmented LLMs</h2>
-      <p>Diffusion-augmented LLMs have three limitations. The first is about training; the other two are about serving.</p>
+      <h2 class="title is-3">2. Three bottlenecks from training to high-load serving</h2>
+      <p>Diffusion-augmented LLMs face three bottlenecks. The first is about training; the other two are about serving. Throughout this page, the concurrency C is the number of requests the GPU decodes at the same time: C=1 is a single user, and C=64 is a heavily loaded server.</p>
 
-      <p><span class="runin">Limitation 1: the training recipe is heavy and tied to the model.</span> Uno trained the adapters for its K2-Horizon models on data drawn from the model's own proprietary SFT mixture, with curricula over block size and context length, and with LoRA on every weight matrix of every layer. That took about 60 hours on 64 H200 GPUs. Applying the recipe to a new open-weight model means finding training data that fits it and tuning the schedules again.</p>
+      <p><span class="runin">Bottleneck 1: the training recipe is heavy and tied to the model.</span> Uno trained the adapters for its K2-Horizon models on data drawn from the model's own proprietary SFT mixture, with curricula over block size and context length, and with LoRA on every weight matrix of every layer. That took about 60 hours on 64 H200 GPUs. Applying the recipe to a new open-weight model means finding training data that fits it and tuning the schedules again.</p>
 
-      <p><span class="runin">Limitation 2: the draft pass is a full forward pass.</span> The drafter is the whole model, so every draft pass reads all of the model's weights from GPU memory. For a single user that read dominates the step. A small separate draft model reads far fewer bytes, so even though it guesses worse, its step is cheaper. With a BF16 draft, Uno trailed DFlash2 by 13%–22% at C=1 on Qwen3.8-27B.</p>
+      <p><span class="runin">Bottleneck 2: the draft pass is a full forward pass.</span> The drafter is the whole model, so every draft pass reads all of the model's weights from GPU memory. For a single user that read dominates the step. A small separate draft model reads far fewer bytes, so even though it guesses worse, its step is cheaper. With a BF16 draft, Uno trailed DFlash2 by 13%–22% at C=1 on Qwen3.8-27B.</p>
 
-      <p><span class="runin">Limitation 3: the best draft shape depends on how busy the GPU is.</span> A draft can be a single chain of tokens, or a tree that proposes several alternatives at each position. A tree is more likely to contain the right continuation, so more tokens are accepted. But every node of the tree has to be checked, so the check pass handles more tokens: about 32 per request for the <code>T16-32-32</code> tree, against about 4 for a block of 4.</p>
+      <p><span class="runin">Bottleneck 3: the best draft shape depends on how busy the GPU is.</span> A draft can be a single chain of tokens, or a tree that proposes several alternatives at each position. A tree is more likely to contain the right continuation, so more tokens are accepted. But every node of the tree has to be checked, so the check pass handles more tokens: about 32 per request for the <code>T16-32-32</code> tree, against about 4 for a block of 4.</p>
       <ul>
         <li><b>With one user (C=1)</b>, the GPU spends the check pass waiting on memory, not doing arithmetic. Checking 32 tokens costs about the same as checking 4, so the tree's extra acceptance is nearly free.</li>
         <li><b>With 64 users (C=64)</b>, one check pass carries all 64 requests: about 2,048 tokens with the tree against about 256 with the block. At that size the GPU's arithmetic units become the bottleneck, the check pass slows down in proportion to the token count, and the tree's extra candidates cost more than they bring.</li>
       </ul>
-      <p>On K2H-7B the <code>T16-32-32</code> tree is the fastest shape at C=1 (391 tok/s against 268 for a block of 4), and less than half as fast as the block at C=64 (3,057 against 7,201 tok/s, measured on the z-lab benchmark). No single fixed shape is right for both.</p>
+      <p>On K2H-7B the <code>T16-32-32</code> tree (a draft pass over 16 positions that keeps the 32 most likely candidates at each position, with a tree of 32 tokens checked per step) is the fastest shape at C=1 (391 tok/s against 268 for a block of 4), and less than half as fast as the block at C=64 (3,057 against 7,201 tok/s, measured on the z-lab benchmark). No single fixed shape is right for both.</p>
 
       <h3 class="title is-4">Auxiliary drafters hit a different limit</h3>
-      <p>A separate draft model avoids Limitation 2, but it pays elsewhere. It keeps per-request intermediate state that the target model's KV cache does not hold, about 1.2 GB per request for DFlash2 on Qwen3.8-27B. Let \(S_{\text{KV}}(L)\) be the per-request KV cache at context length \(L\), and \(S_{\text{aux}}\) that extra state, which is zero for a diffusion-augmented LLM. GPU memory then caps how many requests can be served at once:</p>
+      <p>A separate draft model avoids Bottleneck 2, but it pays elsewhere. It keeps per-request intermediate state that the target model's KV cache does not hold, about 1.2 GB per request for DFlash2 on Qwen3.8-27B. Let \(S_{\text{KV}}(L)\) be the per-request KV cache at context length \(L\), and \(S_{\text{aux}}\) that extra state, which is zero for a diffusion-augmented LLM. GPU memory then caps how many requests can be served at once:</p>
       <div class="up-eq">
         \[ C_{\text{eff}}(L) = \min\!\left(C,\; \left\lfloor \frac{M_{\text{HBM}} - W_{\text{total}}}{S_{\text{KV}}(L) + S_{\text{aux}}} \right\rfloor\right) \]
         <small>The concurrency you ask for is not always the concurrency you get.</small>
@@ -318,7 +308,7 @@
       <ul>
         <li><b>Self-generated data from open prompts.</b> The target model writes its own answers to the prompts of an open-source dataset, and the adapters are trained on those answers. Any open-weight model can produce this data, and its original training data is not needed.</li>
         <li><b>One block size.</b> Training uses block size 8 from start to finish, with no block-size curriculum.</li>
-        <li><b>Loss reweighting.</b> The distillation loss is reweighted during training.</li>
+        <li><b>Loss reweighting.</b> Uno trained with a weighted sum of two distillation losses, 0.01·KL + 1·TV, where TV is the total-variation distance between the draft's and the AR model's next-token distributions. Uno-Plus sets the KL weight to zero and trains on the TV distance alone. In standard speculative sampling a drafted token is accepted with probability one minus this distance, so the loss targets acceptance directly.</li>
       </ul>
 
       <h3 class="title is-4">Longer accepted drafts: a causal head</h3>
@@ -367,7 +357,7 @@
     <div class="content up-prose">
 
       <h3 class="title is-4">A lighter draft</h3>
-      <p>Limitation 2 is the cost of drafting with the whole model. Uno-Plus reduces it on both the training side and the inference side (Figure 4).</p>
+      <p>Bottleneck 2 is the cost of drafting with the whole model. Uno-Plus reduces it on both the training side and the inference side (Figure 4).</p>
       <p><b>LoRA on a quarter of the layers.</b> Uno attached adapters to every layer. Uno-Plus attaches them to 25% of the layers, and the other 75% run the frozen base weights unchanged during drafting. Each draft pass does a quarter of the adapter work, and training updates a quarter as many adapter parameters, which cuts training time substantially.</p>
       <p><b>Draft-only INT4.</b> This option exists only because the drafter is the whole model. A separate draft model is already small, so quantizing it saves little. Quantizing a plain AR model does save memory traffic, but it changes the model's outputs. A diffusion-augmented LLM drafts with a complete copy of the model's weights, which is exactly where the memory traffic is, while its verification pass needs the original weights untouched. Uno-Plus therefore keeps two copies: the adapters are folded into the base weights and quantized to INT4 for the draft pass, and the verification pass runs the original BF16 weights.</p>
       <div class="up-callout">
@@ -418,11 +408,11 @@
     <div class="content up-prose">
 
       <h3 class="title is-4">Choosing the draft shape at serving time</h3>
-      <p>Limitation 3 says the best draft shape depends on how busy the GPU is. Instead of a runtime predictor, Uno-Plus uses a fixed lookup on the number of concurrent requests, with no dependence on context length (Table 1). INT4 drafting is used only at low concurrency, where reading weights dominates the draft pass.</p>
+      <p>Bottleneck 3 says the best draft shape depends on how busy the GPU is. Instead of a runtime predictor, Uno-Plus uses a fixed lookup on the number of concurrent requests, with no dependence on context length (Table 1). INT4 drafting is used only at low concurrency, where reading weights dominates the draft pass.</p>
     </div>
     <div class="up-tablewrap">
       <table class="up-table">
-        <caption><b>Table 1. The Uno-Plus decode schedule.</b> <code>T16-32-32</code> is a draft tree; <code>B8</code> and <code>B4</code> are linear blocks of 8 and 4 tokens. Section 4 compares this rule with the best configuration found separately for each cell.</caption>
+        <caption><b>Table 1. The Uno-Plus decode schedule.</b> <code>T16-32-32</code> is a draft tree: the draft pass covers 16 positions and keeps the 32 most likely candidates at each one, and the check pass verifies a tree of 32 tokens. <code>B8</code> and <code>B4</code> are linear blocks of 8 and 4 tokens. Section 4 compares this rule with the best configuration found separately for each cell.</caption>
         <thead><tr><th>Concurrency</th><th>Draft precision</th><th>Draft shape</th></tr></thead>
         <tbody>
           <tr><td>C = 1</td><td>INT4</td><td><code>T16-32-32</code></td></tr>
@@ -530,7 +520,7 @@
       </button>
       <!-- TODO: add eprint / url once the paper is on arXiv -->
       <pre><code id="bibtex-code">@misc{chen2026improvedtrainingtechniques,
-  title={Improved Training Techniques for Diffusion-augmented LLMs},
+  title={Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs},
   author={Lingjie Chen and Chunsan Hong and Hanghang Tong and Zhengzhong Liu and Subham Sekhar Sahoo},
   year={2026},
 }</code></pre>
