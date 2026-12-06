@@ -157,3 +157,9 @@ svg.dg .dg-link { stroke: #b6bcc8; stroke-width: 1.4; stroke-dasharray: 4 4; }
 .unp .u { color: rgb(49, 92, 246); }
 .unp .p { color: #8b3dd9; }
 .up-placeholder { border: 1.5px dashed #c9b6e8; border-radius: 8px; padding: 12px 16px; margin: 6px 0 20px; color: #6b6b6b; background: #faf7fe; font-style: italic; font-size: .95rem; }
+.up-figimg { display: block; width: 100%; height: auto; }
+.up-figure-narrow { max-width: 640px; margin-left: auto; margin-right: auto; }
+.up-anchor { margin-left: .4em; font-size: .7em; text-decoration: none; opacity: 0; transition: opacity .15s; vertical-align: middle; }
+h2:hover > .up-anchor, h3:hover > .up-anchor, h4:hover > .up-anchor, .up-anchor:focus { opacity: .75; }
+@media (hover: none) { .up-anchor { opacity: .45; } }
+section h2[id], section h3[id], section h4[id], section[id] { scroll-margin-top: 16px; }

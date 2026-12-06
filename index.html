@@ -73,11 +73,11 @@
               <span class="author-block">
                 <a href="https://sites.google.com/view/chunsanhong" target="_blank">Chunsan Hong<sup>1,3</sup></a>,</span>
               <span class="author-block">
-                <a href="http://tonghanghang.org" target="_blank">Hanghang Tong<sup>2</sup></a>,</span>
+                <a href="http://tonghanghang.org" target="_blank">Hanghang Tong<sup>2,*</sup></a>,</span>
               <span class="author-block">
-                <a href="https://hunterhector.github.io" target="_blank">Zhengzhong Liu<sup>1</sup></a>,</span>
+                <a href="https://hunterhector.github.io" target="_blank">Zhengzhong Liu<sup>1,*</sup></a>,</span>
               <span class="author-block">
-                <a href="https://s-sahoo.github.io" target="_blank"><b>Subham Sekhar Sahoo</b><sup>1</sup></a></span>
+                <a href="https://s-sahoo.github.io" target="_blank"><b>Subham Sekhar Sahoo</b><sup>1,*</sup></a></span>
               </div>
 
                   <div class="is-size-5 publication-authors">
@@ -86,6 +86,7 @@
                       <sup>2</sup>University of Illinois Urbana-Champaign &nbsp;&nbsp;&nbsp;
                       <sup>3</sup>KAIST
                     </span>
+                    <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding author</small></span>
                   </div>
 
                   <div class="column has-text-centered">
@@ -357,104 +358,33 @@
       <h2 class="title is-3">4. Results</h2>
       <p>All throughput numbers come from SPEED-Bench on H200 GPUs: TP1, 4096-token outputs, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\). <b>AR, Uno-Plus and DFlash2 run on the same unified SGLang revision and the same node-packing protocol.</b> Comparisons across engines are a common reason published speedups fail to reproduce. To measure run-to-run noise we repeated one K2H-7B configuration in all 25 cells of its grid. At C ≥ 8 the two runs differ by under 1.1% in 19 of 20 cells; the outlier is 2.1%, at 1k with C=32. At C=1 they differ by up to 2.4%. Where this page marks a cell as within noise, it uses the largest repeat gap seen at that concurrency: 2.4% at C=1, 1.0% at C=8, 0.6% at C=16, 2.1% at C=32 and 0.6% at C=64.</p>
       <h3 class="title is-4">Main results</h3>
-      <p>Table 2 reports output throughput on Qwen3.8-27B with 2k-token inputs. The baselines are plain AR decoding and two auxiliary-drafter methods, DFlash2 and DSpine. Each speculative entry is a speedup over AR. For Uno-Plus and DFlash2, the small label under each entry gives the draft configuration; Uno-Plus follows the schedule in Table 1, where INT4 marks the draft-only INT4 pathway.</p>
-    </div>
-
-    <div class="up-tablewrap">
-      <table class="up-table">
-        <caption><b>Table 2. Output throughput at 2k input: Qwen3.8-27B</b> (H200, TP1, 4096-token output). The AR row is in tokens per second; every other row is speedup over AR. Best in each column in <b>bold</b>, second-best <u>underlined</u>.</caption>
-        <thead><tr><th>Method</th><th>C = 1</th><th>C = 8</th><th>C = 16</th><th>C = 32</th><th>C = 64</th></tr></thead>
-        <tbody>
-          <tr><td>AR (tok/s)</td><td>67.5</td><td>468.4</td><td>842.8</td><td>1438.6</td><td>2148.9</td></tr>
-          <tr class="hero"><td><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span></td><td>2.54× <span class="sub">INT4 · T16-32-32</span></td><td>1.92× <span class="sub">INT4 · B8</span></td><td><u>1.64×</u> <span class="sub">B8</span></td><td><b>1.48×</b> <span class="sub">B4</span></td><td><b>1.20×</b> <span class="sub">B4</span></td></tr>
-          <tr><td>DFlash2</td><td><u>2.63×</u> <span class="sub">B8</span></td><td><u>1.99×</u> <span class="sub">B8</span></td><td><b>1.69×</b> <span class="sub">B4</span></td><td><u>1.16×</u> <span class="sub">B4</span></td><td>0.78× <span class="sub">B4</span></td></tr>
-          <tr><td>DSpine</td><td><b>2.66×</b></td><td><b>2.21×</b></td><td>1.58×</td><td>1.02×</td><td><u>0.79×</u></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="content up-prose">
-      <p>At low concurrency the auxiliary drafters are ahead. At C=1 DFlash2 leads Uno-Plus by about 3% and DSpine by about 5%; at C=8 the leads are about 3% and 15%. At C=16 Uno-Plus passes DSpine but still trails DFlash2 by 3%. From C=32 the order reverses. Uno-Plus reaches 1.48× over AR, against 1.16× for DFlash2 and 1.02× for DSpine. At C=64 Uno-Plus is still 1.20× faster than AR, while both auxiliary drafters fall below AR, at 0.78× and 0.79×.</p>
-      <h3 class="title is-4">Acceptance length</h3>
-      <div class="up-placeholder">Placeholder: acceptance length of Uno-Plus against Uno and the auxiliary-drafter baselines, to be added.</div>
-      <h3 class="title is-4">The crossover</h3>
+      <p>Figure 3 compares Uno-Plus with plain AR decoding and two auxiliary-drafter methods, DFlash2 and DSpine (<a href="https://arxiv.org/abs/2609.36173" target="_blank">Zhang et al., 2026</a>), on Qwen3.8-27B with 2k-token inputs. The left panel shows throughput as a speedup over AR; the labels give the draft configuration at the first point and wherever it changes. Uno-Plus follows the schedule in Table 1, where INT4 marks the draft-only INT4 pathway. The right panel shows the acceptance length of the same runs: the number of tokens accepted per verify cycle, including the bonus token.</p>
     </div>
 
     <div class="up-figure">
-      <div class="up-chartbox">
-        <div class="up-chart-head"><div>
-          <p class="up-chart-title">Output throughput against concurrency: Qwen3.8-27B, 1k input</p>
-          <p class="up-chart-sub">Total tokens per second across all requests. Higher is better.</p>
-        </div></div>
-        <div class="scroll"><svg id="cross" viewBox="0 0 820 400" role="img" aria-label="Line chart of total output throughput against concurrency at 1k input. Uno-Plus and AR rise through C=64; DFlash2-Rel flattens after C=16 and falls below AR at C=64; DFlash2-Tuned stops after C=16."></svg></div>
-        <div class="legend">
-          <span><i class="swatch" style="background:var(--series-1)"></i>Uno-Plus</span>
-          <span><i class="swatch" style="background:var(--series-2)"></i>DFlash2-Rel</span>
-          <span><i class="swatch" style="background:var(--series-3)"></i>DFlash2-Tuned</span>
-          <span><i class="swatch dash"></i>AR baseline</span>
-        </div>
-      </div>
-      <p class="up-caption"><b>Figure 3.</b> At 1k context, DFlash2 leads from C=1 to C=16, by 4%–7% for the released configuration and 3%–9% for the tuned one. From C=32 the picture flips. DFlash2-Rel's state pool caps it at roughly 13 active requests, so its curve flattens and falls <em>below</em> plain autoregressive decoding at C=64 (0.73×). At this context length the tuned configuration cannot be launched at C=32 or C=64. At 2k–32k it runs at C=32 but still fails at C=64. Uno-Plus keeps scaling because it has no auxiliary state to allocate.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/main_2k.svg" alt="Two panels against concurrency at 2k input. Left: speedup over AR; DSpine and DFlash2 lead at C=1 and C=8, DFlash2 leads at C=16, Uno-Plus leads at C=32 and C=64 while both baselines fall below AR at C=64. Right: acceptance length; Uno-Plus is highest at every concurrency."></div>
+      <p class="up-caption"><b>Figure 3.</b> Throughput and acceptance length at 2k input (H200, TP1, 4096-token output). At low concurrency the auxiliary drafters are faster: at C=1 DSpine reaches 2.66× and DFlash2 2.63× against 2.54× for Uno-Plus, and at C=8 DSpine leads with 2.21×. At C=16 DFlash2 still leads Uno-Plus by 3%. From C=32 the order reverses: Uno-Plus reaches 1.48× against 1.16× and 1.02×, and at C=64 it stays at 1.20× while both baselines fall below AR, to 0.78× and 0.79×. Uno-Plus has the highest acceptance length at every concurrency.</p>
     </div>
 
     <div class="content up-prose">
-      <p>The same inversion holds across contexts, and it arrives <em>earlier</em> as context grows. Against DFlash2-Rel the crossover moves from C=32 at short context to C=16 at 32k and C=8 at 100k. At C=64 Uno-Plus leads DFlash2-Rel by 1.59× at 1k, 1.54× at 2k, 1.34× at 8k, 1.09× at 16k and 1.04× at 32k.</p>
-      <h3 class="title is-4">The full latency–throughput frontier</h3>
-      <p>Throughput alone hides the other half of a serving decision: how fast each individual user sees tokens arrive. Figure 4 plots both, one panel per context length. Each line traces one method from C=1 at the right of the panel to the highest concurrency at the left.</p>
+      <p>At the same block size the gap in acceptance length is large. With 4-token blocks Uno-Plus accepts 3.58–3.60 tokens per cycle against 2.78–2.81 for DFlash2, 27%–30% more. With 8-token blocks it accepts 4.23–4.26 against 3.44–3.48, 22%–24% more. With 16-token blocks it accepts 4.44–4.46 against 3.78–3.92 for DSpine. Within one configuration, acceptance length at 2k barely moves with concurrency.</p>
+      <h3 class="title is-4">Why the longest drafts do not win at C = 1</h3>
+      <p>Speedup is acceptance length divided by the time of one cycle. Figure 4 places each method's C=1 configuration on those two axes. Uno-Plus accepts 36%–43% more tokens per cycle than DFlash2, but each of its cycles takes 1.4–1.8 times as long. The reason is the draft pass. Uno-Plus drafts with a full forward pass of the 27B model, while DFlash2 and DSpine draft with a small separate model. The draft-only INT4 pathway attacks exactly this cost: it lowers acceptance length by about 5% and cuts the cycle time by 22%.</p>
     </div>
 
-    <div class="up-figure">
-      <div class="up-chartbox">
-        <div class="up-chart-head"><div>
-          <p class="up-chart-title">Per-user speed against total throughput: Qwen3.8-27B</p>
-          <p class="up-chart-sub">Both axes logarithmic and shared across panels. Up is more total throughput; right is faster per user.</p>
-        </div></div>
-        <div class="grid6" id="pareto"></div>
-        <div class="legend">
-          <span><i class="swatch" style="background:var(--series-1)"></i>Uno-Plus</span>
-          <span><i class="swatch" style="background:var(--series-2)"></i>DFlash2-Rel</span>
-          <span><i class="swatch dash"></i>AR baseline</span>
-        </div>
-        <details class="data"><summary>Show the numbers</summary><div class="scroll" id="pareto-table"></div></details>
-      </div>
-      <p class="up-caption"><b>Figure 4.</b> At short context the blue curve reaches higher than the orange one: for the same hardware, Uno-Plus serves more total tokens at the high-concurrency end. Read the orange points at C=32 and C=64 with care. DFlash2-Rel's per-user speed stays near 98 tok/s there because only about 13 requests are being decoded at a time. The rest wait in the queue, and per-user decode speed does not count that wait. Per-user speed and total throughput only describe the same experiment when achieved concurrency equals requested concurrency.</p>
-    </div>
-
-    <div class="up-tablewrap">
-      <table class="up-table">
-        <caption><b>Table 3. Selected cells of the Qwen3.8-27B grid</b> (H200, TP1, 4096-token output). Small numbers are speedup over AR. A dash means the configuration could not be launched.</caption>
-        <thead><tr><th>Setting</th><th>AR</th><th>Uno-Plus</th><th>DFlash2-Rel</th><th>DFlash2-Tuned</th></tr></thead>
-        <tbody>
-          <tr class="grp"><td colspan="5">Low concurrency: DFlash2's best region</td></tr>
-          <tr><td>1k, C = 1</td><td>69.3</td><td>168.6 <span class="sub">2.43×</span></td><td>178.1 <span class="sub">2.57×</span></td><td>174.7 <span class="sub">2.52×</span></td></tr>
-          <tr><td>8k, C = 1</td><td>57.4</td><td>168.1 <span class="sub">2.93×</span></td><td>167.5 <span class="sub">2.92×</span></td><td>171.0 <span class="sub">2.98×</span></td></tr>
-          <tr class="grp"><td colspan="5">High concurrency: where auxiliary state runs out</td></tr>
-          <tr class="hero"><td>1k, C = 64</td><td>2419.2</td><td>2828.0 <span class="sub">1.17×</span></td><td>1774.4 <span class="sub">0.73×</span></td><td>—</td></tr>
-          <tr><td>8k, C = 64</td><td>1412.2</td><td>1727.8 <span class="sub">1.22×</span></td><td>1286.6 <span class="sub">0.91×</span></td><td>—</td></tr>
-          <tr class="grp"><td colspan="5">Long context: level with or ahead of both</td></tr>
-          <tr><td>32k, C = 32</td><td>492.1</td><td>598.8 <span class="sub">1.22×</span></td><td>568.1 <span class="sub">1.15×</span></td><td>589.4 <span class="sub">1.20×</span></td></tr>
-          <tr class="hero"><td>100k, C = 16</td><td>141.3</td><td>204.2 <span class="sub">1.45×</span></td><td>181.7 <span class="sub">1.29×</span></td><td>198.0 <span class="sub">1.40×</span></td></tr>
-        </tbody>
-      </table>
+    <div class="up-figure up-figure-narrow">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/cycle_c1.svg" alt="Scatter of time per cycle against acceptance length at C=1 with iso-speedup lines. AR at 1 token and 14.8 ms; DFlash2 at 3.48 and 19.6 ms; DSpine at 3.92 and 21.8 ms; Uno-Plus BF16 draft at 4.99 and 35.5 ms; Uno-Plus INT4 draft at 4.73 and 27.6 ms."></div>
+      <p class="up-caption"><b>Figure 4.</b> Time per cycle against acceptance length at C=1 and 2k input. Dotted lines mark equal speedup over AR. One AR step takes 14.8 ms. A DFlash2 cycle takes 19.6 ms (1.32 AR steps) and a DSpine cycle 21.8 ms (1.47). Uno-Plus with a BF16 draft takes 35.5 ms (2.40) and with the INT4 draft 27.6 ms (1.86), which moves it from 2.08× to 2.54× over AR.</p>
     </div>
 
     <div class="content up-prose">
-      <p>Two things stand out in this table. First, low concurrency still belongs to DFlash2. At 8k, 16k and 32k the methods are within noise at C=1, but at 1k, 2k and 100k Uno-Plus still trails by 3%–5%. Second, at C=64 DFlash2-Rel is slower than not using speculative decoding at all, at every context up to 8k. The long-context rows are closer than they look. At 32k with C=32, Uno-Plus leads the tuned baseline by 1.6%, inside the 2.1% noise at that concurrency, so 100k with C=16 is the one clear win over both.</p>
-      <h3 class="title is-4">Longer context helps speculation</h3>
-      <p>The clearest statement of the mechanism comes from the dense K2H-7B model. As the context grows, each decode step spends a larger share of its time reading KV cache. Every speculative token in a request reuses that same cache read, so verifying eight tokens against a 32k cache costs barely more than verifying one.</p>
+      <h3 class="title is-4">Acceptance length on other benchmarks</h3>
+      <p>Figure 5 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs on the unified engine at C=1. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2 measured under the same protocol. The figure also marks the values reported on the DFlash2 and DSpine model cards. They are not directly comparable: under our protocol DFlash2 measures 6%–19% below its own card. We have not measured DSpine under this protocol. Its reported values lie between our B8 and tree results on four of the five benchmarks, and above both on GSM8K.</p>
     </div>
 
     <div class="up-figure">
-      <div class="up-chartbox">
-        <div class="up-chart-head"><div>
-          <p class="up-chart-title">Uno-Plus speedup over AR, by context and concurrency: K2H-7B</p>
-          <p class="up-chart-sub">One line per concurrency level. Dashed: parity with AR.</p>
-        </div></div>
-        <div class="scroll"><svg id="fan" viewBox="0 0 820 360" role="img" aria-label="Line chart of speedup over AR against context length for five concurrency levels on K2H-7B, from 1k to 32k; the lines start spread between 1.09 and 1.80 at 1k and converge between 1.66 and 1.76 at 32k."></svg></div>
-        <div class="legend" id="fan-legend"></div>
-        <details class="data"><summary>Show the numbers</summary><div class="scroll" id="fan-table"></div></details>
-      </div>
-      <p class="up-caption"><b>Figure 5.</b> At 1k context the speedup depends strongly on load, from 1.80× at C=8 down to 1.09× at C=64. By 32k the five lines have converged to between 1.66× and 1.76×. At C=64 the speedup grows monotonically from <b>1.09× at 1k to 1.68× at 32k</b>, because longer contexts make decoding more memory-bound and each cache read is spread over more accepted tokens. At long context, higher load no longer reduces the speedup.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench for Uno-Plus B8, Uno-Plus T16-32-32 and measured DFlash2 B8, with hollow diamonds for DFlash2 and DSpine model-card values."></div>
+      <p class="up-caption"><b>Figure 5.</b> Acceptance length on the z-lab benchmarks. Solid bars are measured; the whisker on the DFlash2 bar spans its runs at C=1 to C=16. Hollow diamonds are values reported on the model cards, under a different protocol. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8. The T16-32-32 tree raises Uno-Plus to 4.58–6.21.</p>
     </div>
 
     <div class="content up-prose">
@@ -467,23 +397,15 @@
       <h4 class="title is-5">Skip-layer LoRA</h4>
       <div class="up-placeholder">Placeholder: LoRA on 25% of the layers against LoRA on every layer, in acceptance length, throughput and training time.</div>
       <h4 class="title is-5">Draft-only INT4</h4>
-      <p>Table 4 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two Uno-Plus rows use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. With a BF16 draft, Uno-Plus trails DFlash2 by 13%–22% at every context length. With the INT4 draft it is level with DFlash2 at 8k, 16k and 32k, within the 2.4% run-to-run noise at C=1, and 3%–5% behind at 1k, 2k and 100k. The INT4 draft costs little acceptance: at block size 8 the acceptance length falls from 4.36 to 4.17.</p>
+      <p>Figure 6 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two Uno-Plus lines use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. With a BF16 draft, Uno-Plus trails DFlash2 by 13%–22% at every input length. With the INT4 draft it is level with DFlash2 at 8k, 16k and 32k, within the 2.4% run-to-run noise at C=1, and 3%–5% behind at 1k, 2k and 100k. The acceptance cost is small. At 2k input, acceptance length falls from 4.23–4.26 to 4.03–4.07 at B8, and from 4.99 to 4.73 for <code>T16-32-32</code>.</p>
     </div>
 
-    <div class="up-tablewrap">
-      <table class="up-table">
-        <caption><b>Table 4. Speedup over AR at C = 1, by input length: Qwen3.8-27B</b> (H200, TP1, 4096-token output). Each Uno-Plus entry is the best draft shape at that precision. Best in each column in <b>bold</b>, second-best <u>underlined</u>.</caption>
-        <thead><tr><th>Method</th><th>1k</th><th>2k</th><th>8k</th><th>16k</th><th>32k</th><th>100k</th></tr></thead>
-        <tbody>
-          <tr><td>DFlash2</td><td><b>2.57×</b></td><td><b>2.63×</b></td><td><u>2.92×</u></td><td><u>2.62×</u></td><td><b>2.39×</b></td><td><b>2.20×</b></td></tr>
-          <tr><td>Uno-Plus, BF16 draft</td><td>2.02×</td><td>2.08×</td><td>2.53×</td><td>2.20×</td><td><u>2.05×</u></td><td>1.92×</td></tr>
-          <tr class="hero"><td>Uno-Plus, INT4 draft</td><td><u>2.43×</u></td><td><u>2.54×</u></td><td><b>2.93×</b></td><td><b>2.64×</b></td><td><b>2.39×</b></td><td><u>2.12×</u></td></tr>
-        </tbody>
-      </table>
+    <div class="up-figure up-figure-narrow">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Speedup over AR at C=1 against input length for DFlash2, Uno-Plus with an INT4 draft and Uno-Plus with a BF16 draft. The INT4 line sits close to DFlash2; the BF16 line is well below both."></div>
+      <p class="up-caption"><b>Figure 6.</b> Speedup over AR at C=1 by input length (H200, TP1, 4096-token output). Each Uno-Plus point is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 2.02×–2.53× to 2.12×–2.93×, against 2.20×–2.92× for DFlash2.</p>
     </div>
 
     <div class="content up-prose">
-      <div class="up-placeholder">Placeholder: draft-only INT4 against DFlash2 at higher concurrency.</div>
       <h4 class="title is-5">Choosing the draft shape at serving time</h4>
       <p>Against the best configuration found separately for each cell on Qwen3.8-27B, the four-rule schedule in Table 1 picks the same configuration in 25 of 28 cells. The three misses are 16k and 100k with C=8, and 32k with C=64. In all three, memory has already capped the number of running requests below the requested C, so concurrency is the wrong input to the rule there.</p>
     </div>
@@ -561,7 +483,6 @@
   </div>
 </footer>
 
-<div id="tip" role="status" aria-live="polite"></div>
-<script src="static/js/uno-plus-charts.js"></script>
+<script src="static/js/uno-plus-anchors.js"></script>
   </body>
 </html>
