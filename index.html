@@ -338,17 +338,17 @@
           <rect x="240" y="126" width="112" height="34" rx="6" class="dg-draft"></rect><text x="296" y="148" class="dg-t" text-anchor="middle">Francisco</text>
           <text x="180" y="180" class="dg-small" text-anchor="middle">position 1</text>
           <text x="296" y="180" class="dg-small" text-anchor="middle">position 2</text>
-          <line x1="366" y1="112" x2="420" y2="66" class="dg-arrow" marker-end="url(#dg-arr3)"></line>
-          <line x1="366" y1="128" x2="420" y2="174" class="dg-arrow" marker-end="url(#dg-arr3)"></line>
+          <line x1="366" y1="112" x2="420" y2="62" class="dg-arrow" marker-end="url(#dg-arr3)"></line>
+          <line x1="366" y1="128" x2="420" y2="190" class="dg-arrow" marker-end="url(#dg-arr3)"></line>
 
           <text x="436" y="66" class="dg-t" font-weight="600">Without causal head</text>
-          <rect x="624" y="40" width="76" height="40" rx="6" class="dg-ok"></rect><text x="662" y="65" class="dg-okt" text-anchor="middle">✓ New</text>
-          <rect x="706" y="40" width="108" height="40" rx="6" class="dg-bad"></rect><text x="760" y="65" class="dg-badt" text-anchor="middle">✗ Francisco</text>
+          <rect x="614" y="40" width="76" height="40" rx="6" class="dg-ok"></rect><text x="652" y="65" class="dg-okt" text-anchor="middle">✓ New</text>
+          <rect x="696" y="40" width="108" height="40" rx="6" class="dg-bad"></rect><text x="750" y="65" class="dg-badt" text-anchor="middle">✗ Francisco</text>
 
           <text x="436" y="196" class="dg-t" font-weight="600">With causal head</text>
-          <path d="M662,170 C682,138 740,138 760,168" class="dg-arrow" fill="none" marker-end="url(#dg-arr3)"></path>
-          <rect x="624" y="172" width="76" height="40" rx="6" class="dg-ok"></rect><text x="662" y="197" class="dg-okt" text-anchor="middle">✓ New</text>
-          <rect x="706" y="172" width="108" height="40" rx="6" class="dg-ok"></rect><text x="760" y="197" class="dg-okt" text-anchor="middle">✓ York</text>
+          <path d="M652,170 C672,138 730,138 750,168" class="dg-arrow" fill="none" marker-end="url(#dg-arr3)"></path>
+          <rect x="614" y="172" width="76" height="40" rx="6" class="dg-ok"></rect><text x="652" y="197" class="dg-okt" text-anchor="middle">✓ New</text>
+          <rect x="696" y="172" width="108" height="40" rx="6" class="dg-ok"></rect><text x="750" y="197" class="dg-okt" text-anchor="middle">✓ York</text>
         </svg></div>
       </div>
       <p class="up-caption"><b>Figure 3.</b> The causal head. One parallel draft pass proposes candidates for every position. Sampled independently, the positions can clash ("New Francisco"), and the block is rejected at position 2. The causal head conditions position 2 on the token drafted at position 1, giving "New York". The draft pass itself is still a single parallel forward.</p>
@@ -425,7 +425,7 @@
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/main_8k.svg" alt="Two panels against concurrency at 8k input for Uno-Plus, DFlash2 and DSpine. Left: speedup over AR. Right: acceptance length of the same runs."></div>
-      <p class="up-caption"><b>Figure 5.</b> Throughput and acceptance length at 8k input (H200, TP1, 4096-token output). At C=1 Uno-Plus and DFlash2 are level, at 2.93× and 2.92×. DSpine leads at C=8 and DFlash2 at C=16. From C=32 Uno-Plus is the fastest, and at C=64 it holds 1.22× while DFlash2 and DSpine fall below AR, to 0.91× and 0.90×.</p>
+      <p class="up-caption"><b>Figure 5.</b> Throughput and acceptance length on Qwen3.8-27B at 8k input (H200, TP1, 4096-token output). At C=1 Uno-Plus and DFlash2 are level, at 2.93× and 2.92×. DSpine leads at C=8 and DFlash2 at C=16. From C=32 Uno-Plus is the fastest, and at C=64 it holds 1.22× while DFlash2 and DSpine fall below AR, to 0.91× and 0.90×.</p>
     </div>
 
     <div class="content up-prose">
@@ -436,25 +436,42 @@
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench for Uno-Plus B8, Uno-Plus T16-32-32 and DFlash2 B8."></div>
-      <p class="up-caption"><b>Figure 6.</b> Acceptance length on the z-lab benchmarks. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
+      <p class="up-caption"><b>Figure 6.</b> Acceptance length on the z-lab benchmarks, Qwen3.8-27B. The whisker on the DFlash2 bar spans its runs at C=1 to C=16. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
     </div>
 
     <div class="content up-prose">
       <h3 class="title is-4">Ablations</h3>
       <p>Each ablation below changes one part of Uno-Plus at a time, so that its effect on acceptance length and throughput can be read on its own.</p>
       <h4 class="title is-5">Training recipe</h4>
-      <div class="up-placeholder">Placeholder: self-generated data, a single block size of 8 and loss reweighting, each compared with Uno's recipe.</div>
+      <p>Figure 7 tests the first change in the recipe: training on answers the model generated itself instead of the original answers in the OpenThoughts3 dataset. The experiment uses K2H-7B, and in the pair without the causal head the two adapters differ only in their training data. Self-generated answers raise the acceptance length at every block size, with and without the causal head, and the gain grows with the block: about 3% at B4, 5%–7% at B8 and 9%–15% at B16.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_data.svg" alt="Two panels of grouped bars, without and with the causal head: acceptance length at block sizes 4, 8 and 16 for original and self-generated training answers. Self-generated answers are higher everywhere, by 2.9% to 14.7%."></div>
+      <p class="up-caption"><b>Figure 7.</b> Acceptance length with original and self-generated training answers on K2H-7B, averaged over 14 benchmarks. The pair with the causal head also differs by an auxiliary confidence head.</p>
+    </div>
+
+    <div class="content up-prose">
+      <div class="up-placeholder">Placeholder: a single block size of 8, and loss reweighting across block positions.</div>
       <h4 class="title is-5">Causal head</h4>
-      <div class="up-placeholder">Placeholder: acceptance length and throughput with and without the causal head.</div>
+      <p>Figure 8 adds the causal head to adapters trained on self-generated answers, again on K2H-7B. Acceptance length rises for every draft shape, linear blocks and trees alike, by 1.0% to 5.9%.</p>
+    </div>
+
+    <div class="up-figure">
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head.svg" alt="Grouped bars of acceptance length without and with the causal head for B4, B8, B16 and three draft trees; the causal head is higher for every shape, by 1.0% to 5.9%."></div>
+      <p class="up-caption"><b>Figure 8.</b> Acceptance length without and with the causal head on K2H-7B, averaged over 12 benchmarks. The model with the causal head also carries an auxiliary confidence head, whose effect is not separated here.</p>
+    </div>
+
+    <div class="content up-prose">
       <h4 class="title is-5">Skip-layer LoRA</h4>
       <div class="up-placeholder">Placeholder: LoRA on 25% of the layers against LoRA on every layer, in acceptance length, throughput and training time.</div>
       <h4 class="title is-5">Draft-only INT4</h4>
-      <p>Figure 7 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
+      <p>Figure 9 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 7.</b> Speedup over AR at C=1 by input length (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
+      <p class="up-caption"><b>Figure 9.</b> Speedup over AR at C=1 by input length on Qwen3.8-27B (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
     </div>
 
     <div class="content up-prose">
@@ -474,11 +491,11 @@
           <ul>
             <li><b>Training data.</b> Uno-Plus generates its training data from open prompts, but each new target model still needs its own generation run before training.</li>
             <li><b>Downstream accuracy parity.</b> Uno-Plus is lossless by construction: every emitted token is verified against the unmodified BF16 target. We are running the empirical parity evaluation on math, coding and long-context benchmarks.</li>
-            <li><b>Model coverage.</b> The results here cover a dense model (K2H-7B) and a hybrid linear-attention model (Qwen3.8-27B). MoVA and mixture-of-experts models are in progress.</li>
-            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 on Qwen3.8-27B. Other auxiliary drafters, and a DFlash2 baseline on K2H-7B, are not yet included.</li>
+            <li><b>Model coverage.</b> The throughput results are on a hybrid linear-attention model (Qwen3.8-27B), and the training-recipe and causal-head ablations are on a dense model (K2H-7B). MoVA and mixture-of-experts models are in progress.</li>
+            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on K2H-7B are not yet included.</li>
             <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. Skip-layer LoRA is still being measured on its own.</li>
           </ul>
-          <p>The common thread in all three fixes is that the best speculative decoding configuration depends on the serving regime, not on the model: concurrency, context length, and the memory left over after the weights. Seen that way, Uno-Plus is less a new method than an argument that the server should choose the configuration instead of the checkpoint fixing it. Four rules are enough to make that choice.</p>
+          <p>The broader takeaway from our serving study is that the best speculative decoding configuration depends on the serving regime, not only on the model: concurrency, context length, and the memory left over after the weights. The server, not the checkpoint, should choose the draft configuration, and four rules are enough to make that choice.</p>
         </div>
       </div>
     </div>
@@ -525,7 +542,7 @@
 
           <p>
             This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
             Commons Attribution-ShareAlike 4.0 International License</a>.
           </p>
 
