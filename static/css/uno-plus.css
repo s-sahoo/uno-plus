@@ -156,3 +156,4 @@ svg.dg .dg-link { stroke: #b6bcc8; stroke-width: 1.4; stroke-dasharray: 4 4; }
 .unp { font-weight: 700; white-space: nowrap; }
 .unp .u { color: rgb(49, 92, 246); }
 .unp .p { color: #8b3dd9; }
+.up-placeholder { border: 1.5px dashed #c9b6e8; border-radius: 8px; padding: 12px 16px; margin: 6px 0 20px; color: #6b6b6b; background: #faf7fe; font-style: italic; font-size: .95rem; }
