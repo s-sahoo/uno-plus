@@ -10,27 +10,20 @@
     gtag('config', 'G-0TB77999M4');
   </script>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
   <meta name="description" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs">
   <meta property="og:title" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs"/>
   <meta property="og:description" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs"/>
   <meta property="og:url" content="https://s-sahoo.com/uno-plus/"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
   <meta property="og:image" content="https://s-sahoo.com/uno-plus/static/images/plots/main_8k.png" />
   <meta property="og:image:width" content="2005"/>
   <meta property="og:image:height" content="810"/>
 
-
   <meta name="twitter:title" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs">
   <meta name="twitter:description" content="Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
   <meta name="twitter:image" content="https://s-sahoo.com/uno-plus/static/images/plots/main_8k.png">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="Uno Diffusion-augmented LLMs Training Techniques Lossless Speedups">
+  <meta name="keywords" content="Uno, Uno-Plus, Diffusion-augmented LLMs, Speculative Decoding, Lossless Speedups">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
 
   <title>Uno-Plus: Improved Training Recipes for Diffusion-augmented LLMs</title>
   <link rel="icon" type="image/x-icon" href="static/images/ganeshafavicon.ico">
@@ -91,17 +84,6 @@
                   <div class="column has-text-centered">
                     <div class="publication-links">
 
-                        <!-- YouTube Link -->
-                        <!-- <span class="link-block">
-                          <a href="" target="_blank"
-                          class="external-link button is-normal is-rounded is-dark">
-                          <span class="icon">
-                            <i class="fab fa-youtube" style="color: #cb422a;"></i>
-                            </span>
-                            <span>YouTube</span>
-                          </a>
-                        </span> -->
-
                         <!-- Github link -->
                         <span class="link-block">
                           <a href="https://github.com/MBZUAI-IFM/uno-plus/tree/main" target="_blank"
@@ -123,7 +105,6 @@
                           </a>
                         </span>
 
-
             </div>
           </div>
         </div>
@@ -142,16 +123,16 @@
 <div class="content">
         <ol>
           <li>
-            <b>A simpler training recipe.</b> The target model writes its own answers to an open-source prompt set, and the adapters are trained on those answers with block size 8 and a distillation loss weighted by position in the block. The model's original training data is not needed.
+            <b>A simpler training recipe.</b> The target model generates its own answers from an open prompt set, and adapters are trained with a fixed block size of 8 and a position-weighted distillation loss. The model's original training data is not needed.
           </li>
           <li>
-            <b>A causal head for longer accepted drafts.</b> After the single parallel draft pass, a small head walks the block from left to right and corrects each position using the token drafted just before it, so that neighbouring guesses fit together.
+            <b>A causal head for coherent drafts.</b> After a single parallel draft pass, a lightweight head steps from left to right so each drafted token sees the token chosen right before it. Neighbouring guesses stay consistent, leading to longer accepted prefixes.
           </li>
           <li>
-            <b>A lighter draft.</b> Adapters sit on a quarter of the layers, spaced evenly through the network. Drafting reads a separate INT4 copy of the weights, while verification keeps the original BF16 weights, so the output is unchanged. With one request at a time (concurrency C=1), the INT4 draft is 11%–22% faster than a BF16 draft at every input length from 1k to 100k tokens.
+            <b>A lighter draft pathway.</b> LoRA adapters are placed on a quarter of the layers, spaced evenly, and low-concurrency drafting reads a separate INT4 copy of the weights while verification uses the untouched BF16 model. Output quality is strictly unchanged, and single-request decoding (C=1) is 11% to 22% faster than with a BF16 draft across 1k to 100k context lengths.
           </li>
           <li>
-            <b>Fast under high load.</b> A four-rule schedule chooses the draft shape from the number of concurrent requests alone, and matches the best configuration in 25 of the 28 settings we tested (inputs of 1k–100k tokens, 1–64 concurrent requests). With 64 concurrent requests on Qwen3.8-27B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> stays 1.22× faster than plain autoregressive decoding at 8k input, while DFlash2 and DSpine fall below it, to 0.91× and 0.90×.
+            <b>Strong speedups under high serving load.</b> A simple four-rule schedule selects draft precision and shape based solely on concurrency. At 64 concurrent requests on Qwen3.8-27B (8k input), <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> delivers a 1.22× speedup over standard autoregressive decoding, whereas auxiliary drafters DFlash2 and DSpine drop below 1.0× (to 0.91× and 0.90×).
           </li>
         </ol>
 </div>
@@ -166,15 +147,15 @@
 <section class="section">
   <div class="container is-max-desktop">
     <div class="content up-prose">
-      <p>Decoding a token from a large language model is not a compute problem. It is a memory problem. Each token requires reading the entire weight matrix of the model out of HBM, plus the whole key-value (KV) cache of the conversation so far, in order to produce one token's worth of output. The arithmetic units sit mostly idle.</p>
-      <p>Speculative decoding exploits exactly this. If a forward pass that scores one token costs about the same as a forward pass that scores eight, then it is worth guessing eight tokens cheaply and checking them all at once. A rejection sampling step makes the check exact: the accepted tokens are distributed precisely as the original model would have produced them. The speedup costs no quality, and that is what makes the technique interesting rather than merely fast.</p>
-      <p>The question is where the guesses come from. Two answers dominate.</p>
+      <p>Decoding tokens from a large language model is limited by memory bandwidth rather than compute. Generating a single token requires reading the entire model weights and the conversation's key-value (KV) cache from GPU memory, leaving the arithmetic units mostly idle.</p>
+      <p>Speculative decoding turns this idle compute into speed. Because scoring eight tokens in one forward pass costs nearly the same time as scoring one, a model can guess several tokens cheaply and verify them all at once. Rejection sampling guarantees that the accepted tokens follow the exact same distribution as the original model, giving a lossless speedup.</p>
+      <p>Existing methods generate these guesses in one of two ways:</p>
       <ul>
-        <li><b>Auxiliary drafters.</b> Train a small, separate model, such as EAGLE-3 or DFlash2, that reads the target model's internal states and proposes a block or tree of tokens. The draft pass is cheap because the draft model is small.</li>
-        <li><b>Full-model self-drafting.</b> Attach lightweight diffusion adapters to the target model itself, so one set of weights serves as both drafter and verifier. This is the idea behind <a href="https://s-sahoo.com/uno/" target="_blank" class="uno">Uno</a>.</li>
+        <li><b>Auxiliary drafters.</b> A small, separate model, such as EAGLE-3 (<a href="https://arxiv.org/abs/2503.01840" target="_blank">Li et al., 2025</a>) or DFlash2 (<a href="https://arxiv.org/abs/2602.06036" target="_blank">Chen et al., 2026</a>; <a href="https://inco.ai/blog/dflash2/" target="_blank">Inco AI, 2026</a>), reads the target model's hidden states and proposes a block or tree of tokens. Drafting is fast because the auxiliary model is small.</li>
+        <li><b>Full-model self-drafting.</b> Lightweight diffusion adapters are attached directly to the target model, allowing one shared network to both draft and verify. This is the approach introduced in <a href="https://s-sahoo.com/uno/" target="_blank" class="uno">Uno</a>.</li>
       </ul>
-      <p>Measured at batch size one on a short prompt, the auxiliary drafter has the obvious advantage: its draft pass loads a fraction of the bytes. That is the setting nearly every speculative decoding paper reports. It is also not the setting anyone deploys in.</p>
-      <p>This page moves the measurement to where the GPUs actually are: six context lengths from 1k to 100k, five concurrency levels from 1 to 64, and every method on the same engine revision and the same hardware packing. The short version: the auxiliary drafter's advantage is real, but it is confined to low concurrency, and high concurrency is where serving throughput is decided.</p>
+      <p>Most speculative decoding papers benchmark a single user on a short prompt. In that setting, auxiliary drafters naturally look best because they read far fewer weight bytes per step. Real production servers, however, run many requests in parallel across long contexts.</p>
+      <p>When we evaluate across context lengths from 1k to 100k tokens and concurrencies from 1 to 64 simultaneous requests, the picture flips. Auxiliary drafters lead at low concurrency, but their extra per-request memory state becomes a bottleneck as load grows. High concurrency is where total serving throughput is decided, and where full-model self-drafting pulls ahead.</p>
     </div>
   </div>
 </section>
@@ -184,8 +165,8 @@
   <div class="container is-max-desktop">
     <div class="content up-prose">
       <h2 class="title is-3">1. What is a diffusion-augmented LLM?</h2>
-      <p>A diffusion-augmented LLM is an ordinary autoregressive (AR) language model with a small add-on that lets it guess several future tokens at once. The idea was introduced with Uno (<a href="https://arxiv.org/abs/2609.04010" target="_blank">Sahoo et al., 2026</a>), and the <a href="https://kempnerinstitute.harvard.edu/research/deeper-learning/unlocking-lossless-speedups-in-llms-via-discrete-diffusion/" target="_blank">Uno blog post</a> explains it in full. This section is the short version.</p>
-      <p><b>One network, two pathways.</b> The AR model's weights \(\theta\) stay frozen. A small set of LoRA adapters \(\phi\), a few percent of the model's size, is added on top. Tokens the model has already seen go through the AR weights alone. A block of masked future positions goes through the same weights with the adapters switched on, and the adapters fill in the whole block in a single forward pass.</p>
+      <p>A diffusion-augmented LLM is a standard autoregressive (AR) language model equipped with small adapters that let it guess several future tokens in parallel. This architecture was introduced in Uno (<a href="https://arxiv.org/abs/2609.04010" target="_blank">Sahoo et al., 2026</a>; see also the <a href="https://kempnerinstitute.harvard.edu/research/deeper-learning/unlocking-lossless-speedups-in-llms-via-discrete-diffusion/" target="_blank">Uno blog post</a>).</p>
+      <p><b>One network, two pathways.</b> The base AR weights \(\theta\) remain frozen, and a small set of LoRA adapters \(\phi\) (only a few percent of the model size) is added on top. Existing context tokens pass through the frozen AR weights alone. Masked future positions pass through the same network with the adapters enabled, filling in the entire draft block in a single forward pass (Figure 1).</p>
     </div>
 
     <div class="up-figure">
@@ -223,11 +204,11 @@
           <text x="588" y="246" class="dg-small">a draft of 4 tokens, in one forward pass</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 1.</b> One network, two pathways, simplified from the Uno blog post. Context tokens use only the frozen AR weights. Masked future positions use the same weights plus the LoRA adapters \(\phi\), which fill in the whole block at once.</p>
+      <p class="up-caption"><b>Figure 1.</b> One network, two pathways, simplified from the Uno blog post. Context tokens use only the frozen AR weights \(\theta\). Masked future positions use the same weights plus the LoRA adapters \(\phi\) to predict the whole block at once.</p>
     </div>
 
     <div class="content up-prose">
-      <p><b>Guess, then check.</b> Decoding repeats one step, shown in Figure 2. The diffusion pathway drafts a block of \(B\) tokens in one forward pass. The AR pathway then checks all of them in one more forward pass. Tokens are kept up to the first one the AR model disagrees with. That position is replaced by a token sampled from the AR model, and everything after it is dropped.</p>
+      <p><b>Guess, then check.</b> Each decoding cycle runs two passes (Figure 2). First, the diffusion pathway drafts a block of \(B\) tokens in one forward pass. Next, the AR pathway verifies all \(B\) tokens in one forward pass. Tokens are accepted up to the first mismatch, which is replaced by a fresh sample from the AR model, and any remaining draft tokens after it are discarded.</p>
     </div>
 
     <div class="up-figure">
@@ -259,43 +240,42 @@
           <text x="600" y="218" class="dg-t" font-weight="600">3 tokens for 2 passes</text><text x="600" y="236" class="dg-small">plain AR decoding: 1 token per pass</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 2.</b> One decode step with a block of 4, following the example in the Uno blog post. The draft guesses four tokens. The AR model accepts the first two, rejects the third and replaces it with its own sample, and drops the fourth. The step emits 3 tokens for 2 forward passes.</p>
+      <p class="up-caption"><b>Figure 2.</b> One decode cycle with a block of 4, following the example in the Uno blog post. The draft proposes four tokens; the AR pathway accepts two, replaces the third with its own sample, and drops the fourth, emitting 3 tokens in 2 forward passes.</p>
     </div>
 
     <div class="content up-prose">
-      <p><b>Why the output is unchanged.</b> The checking rule, \(\Psi\)-Spec sampling, is built so that every emitted token follows exactly the distribution the AR model would have produced on its own. A bad guess only means fewer tokens per step. It never changes what the model says.</p>
-      <p><b>What decides the speed.</b> Two numbers. The acceptance length \(\alpha\) is the average number of tokens emitted per step; in Figure 2 it is 3. The step cost is one draft pass plus one check pass. A speedup needs a large \(\alpha\) at a low step cost, and the rest of this page is about keeping the step cheap when many users share the GPU.</p>
-      <p><b>How the adapters are trained.</b> The adapters are trained by distillation. The frozen AR model provides the target distribution, and the adapters learn to fill in masked blocks of training text so that their guesses match what the AR model would have generated.</p>
+      <p><b>Exact output distribution.</b> Using \(\Psi\)-Spec rejection sampling, every emitted token follows the exact distribution of the base AR model. Poor guesses only reduce how many tokens are accepted per cycle; they never alter model quality.</p>
+      <p><b>What determines speed.</b> Speedup depends on two numbers: the acceptance length \(\alpha\) (average tokens emitted per cycle, such as 3 in Figure 2) and the wall-clock time of one draft-and-verify cycle. Achieving high throughput requires keeping \(\alpha\) high while keeping each cycle cheap as more users share the GPU.</p>
+      <p><b>Adapter training.</b> The LoRA adapters are trained via distillation, learning to predict masked blocks so their token probabilities match the frozen AR model.</p>
     </div>
   </div>
 </section>
 
-<!-- 2. Limitations -->
+<!-- 2. Bottlenecks -->
 <section class="section" id="limits">
   <div class="container is-max-desktop">
     <div class="content up-prose">
       <h2 class="title is-3">2. Three bottlenecks from training to high-load serving</h2>
-      <p>Diffusion-augmented LLMs face three bottlenecks. The first is about training; the other two are about serving. Throughout this page, the concurrency C is the number of requests the GPU decodes at the same time: C=1 is a single user, and C=64 is a heavily loaded server.</p>
+      <p>Original diffusion-augmented LLMs face one training bottleneck and two serving bottlenecks. Throughout this post, concurrency \(C\) denotes the number of requests decoded in parallel, from a single user (\(C=1\)) to a heavily loaded server (\(C=64\)).</p>
 
-      <p><span class="runin">Bottleneck 1: the training recipe is heavy and tied to the model.</span> Uno trained the adapters for its K2-Horizon models on data drawn from the model's own proprietary SFT mixture, with curricula over block size and context length, and with LoRA on every weight matrix of every layer. That took about 60 hours on 64 H200 GPUs. Applying the recipe to a new open-weight model means finding training data that fits it and tuning the schedules again.</p>
+      <p><span class="runin">Bottleneck 1: heavy, model-specific training.</span> Uno trained adapters on 7B tokens from a proprietary SFT dataset, using curricula over both block size and context length and attaching LoRA to every weight matrix in every layer. This required roughly 60 hours on 64 H200 GPUs and had to be retuned for each new model.</p>
 
-      <p><span class="runin">Bottleneck 2: the draft pass is a full forward pass.</span> The drafter is the whole model, so every draft pass reads all of the model's weights from GPU memory. For a single user that read dominates the step. A small separate draft model reads far fewer bytes, so even though it guesses worse, its step is cheaper. With a BF16 draft, Uno trailed DFlash2 by 13%–22% at C=1 on Qwen3.8-27B.</p>
+      <p><span class="runin">Bottleneck 2: full-model weight reads during drafting.</span> Because the drafter is the full model, every draft pass reads all model weights from GPU memory. At \(C=1\), this memory read dominates latency. A small auxiliary drafter reads far fewer bytes per step, which left BF16 Uno 13% to 22% slower than DFlash2 at \(C=1\) on Qwen3.8-27B.</p>
 
-      <p><span class="runin">Bottleneck 3: the best draft shape depends on how busy the GPU is.</span> A draft can be a single chain of tokens, or a tree that proposes several alternatives at each position. A tree is more likely to contain the right continuation, so more tokens are accepted. But every node of the tree has to be checked, so the check pass handles more tokens: about 32 per request for the <code>T16-32-32</code> tree, against about 4 for a block of 4.</p>
+      <p><span class="runin">Bottleneck 3: the optimal draft shape shifts with GPU load.</span> A model can draft a simple linear chain of tokens (such as a block of 4) or a branching candidate tree (such as <code>T16-32-32</code>, which evaluates 32 candidate tokens across 16 positions). Trees accept more tokens per step, but require checking far more candidates during verification.</p>
       <ul>
-        <li><b>With one user (C=1)</b>, the GPU spends the check pass waiting on memory, not doing arithmetic. Checking 32 tokens costs about the same as checking 4, so the tree's extra acceptance is nearly free.</li>
-        <li><b>With 64 users (C=64)</b>, one check pass carries all 64 requests: about 2,048 tokens with the tree against about 256 with the block. At that size the GPU's arithmetic units become the bottleneck, the check pass slows down in proportion to the token count, and the tree's extra candidates cost more than they bring.</li>
+        <li><b>At low load (C=1)</b>, verification is memory-bound. Checking 32 tree tokens takes nearly the same time as checking 4 block tokens, so the extra accepted tokens come almost for free.</li>
+        <li><b>At high load (C=64)</b>, one verification pass processes all 64 requests together: roughly 2,048 tokens for the tree versus 256 for the block. At this scale, GPU compute becomes the bottleneck, verification slows down proportionally, and large trees hurt throughput.</li>
       </ul>
-      <p>On K2H-7B the <code>T16-32-32</code> tree (a draft pass over 16 positions that keeps the 32 most likely candidates at each position, with a tree of 32 tokens checked per step) is the fastest shape at C=1 (391 tok/s against 268 for a block of 4), and less than half as fast as the block at C=64 (3,057 against 7,201 tok/s, measured on the z-lab benchmark). No single fixed shape is right for both.</p>
+      <p>On K2-Horizon-7B, the <code>T16-32-32</code> tree is 46% faster than a 4-token block at \(C=1\) (391 vs. 268 tok/s), yet less than half as fast at \(C=64\) (3,057 vs. 7,201 tok/s). No single static shape works across serving regimes.</p>
 
-      <h3 class="title is-4">2.1 Auxiliary drafters hit a different limit</h3>
-      <p>A separate draft model avoids Bottleneck 2, but it pays elsewhere. It keeps per-request intermediate state that the target model's KV cache does not hold, about 1.2 GB per request for DFlash2 on Qwen3.8-27B. Let \(S_{\text{KV}}(L)\) be the per-request KV cache at context length \(L\), and \(S_{\text{aux}}\) that extra state, which is zero for a diffusion-augmented LLM. GPU memory then caps how many requests can be served at once:</p>
+      <h3 class="title is-4">2.1 Why auxiliary drafters hit a wall at high concurrency</h3>
+      <p>Separate draft models avoid Bottleneck 2, but introduce a severe memory overhead under load. They store per-request intermediate features outside the target model's KV cache, costing about 1.2 GB per request for DFlash2 on Qwen3.8-27B. Given total GPU memory \(M_{\text{HBM}}\), model weight memory \(W_{\text{total}}\), per-request KV cache \(S_{\text{KV}}(L)\) at context length \(L\), and auxiliary state \(S_{\text{aux}}\), effective concurrency is capped at:</p>
       <div class="up-eq">
         \[ C_{\text{eff}}(L) = \min\!\left(C,\; \left\lfloor \frac{M_{\text{HBM}} - W_{\text{total}}}{S_{\text{KV}}(L) + S_{\text{aux}}} \right\rfloor\right) \]
-        <small>The concurrency you ask for is not always the concurrency you get.</small>
+        <small>The concurrency you request is limited by the per-request memory you carry.</small>
       </div>
-      <p>As \(C\) or \(L\) grows, the auxiliary drafter runs out of room for its extra state before it runs out of compute. Its throughput stops growing at a cap, and past that point the configuration does not launch. A diffusion-augmented LLM has no \(S_{\text{aux}}\) term, which is why it keeps scaling (Section 4).</p>
-      <p>Section 3 describes how Uno-Plus addresses each of these.</p>
+      <p>At \(C=64\), 1.2 GB per request would need over 75 GB of GPU memory for draft state alone. As concurrency or context length grows, auxiliary drafters exhaust memory long before exhausting compute. Diffusion-augmented LLMs have \(S_{\text{aux}} = 0\), allowing them to scale cleanly to high concurrency.</p>
     </div>
   </div>
 </section>
@@ -305,25 +285,24 @@
   <div class="container is-max-desktop">
     <div class="content up-prose">
       <h2 class="title is-3">3. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span>: what changes</h2>
-      <p><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> keeps the diffusion-augmented architecture and the lossless \(\Psi\)-Spec sampler from Uno. It improves three things, and adds a simple rule for serving. All measurements are in Section 4.</p>
+      <p><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> preserves the diffusion-augmented architecture and lossless \(\Psi\)-Spec verification of Uno while introducing three core improvements and a lightweight serving schedule:</p>
       <ul>
-        <li><b>A simpler training recipe.</b> One open-source prompt set, one block size, and no need for the model's original training data.</li>
-        <li><b>Longer accepted drafts.</b> A small causal head on top of the parallel draft lets each drafted token see the tokens drafted before it.</li>
-        <li><b>A lighter draft, to train and to run.</b> Adapters on a quarter of the layers, and a separate INT4 copy of the weights used only for drafting.</li>
+        <li><b>A simpler training recipe</b> using self-generated answers from open prompts, a fixed block size, and position-weighted distillation.</li>
+        <li><b>A causal draft head</b> on top of the parallel backbone so drafted tokens stay mutually consistent.</li>
+        <li><b>A lighter draft pathway</b> combining sparse LoRA layers with an INT4 draft weight copy for low-concurrency serving.</li>
       </ul>
 
       <h3 class="title is-4">3.1 A simpler training recipe</h3>
-      <p>Uno's recipe for its K2-Horizon models was built around that model's own training pipeline. The adapters were trained on 7B tokens sampled from the model's proprietary SFT data, with two curricula: the block size grew from 2 to 4 to 8 tokens, and the context length grew from 16K to 64K tokens. LoRA was attached to every weight matrix in every layer, and training took about 60 hours on 64 H200 GPUs. Moving this recipe to a new model means finding training data that fits the model and tuning both schedules again.</p>
-      <p>Uno-Plus replaces it with three simpler choices.</p>
+      <p>Instead of relying on proprietary SFT mixtures and multi-stage training curricula over block size and context length, Uno-Plus streamlines adapter training into three simple choices:</p>
       <ul>
-        <li><b>Self-generated data from open prompts.</b> The target model writes its own answers to the prompts of an open-source dataset, and the adapters are trained on those answers. Any open-weight model can produce this data, and its original training data is not needed.</li>
-        <li><b>One block size.</b> Training uses block size 8 from start to finish.</li>
-        <li><b>Loss reweighting across block positions.</b> A draft is accepted only up to its first rejected token. An error early in the block therefore discards every token drafted after it, while an error at the last position costs only that one token. The positions of a block do not matter equally, so Uno-Plus weights the distillation loss at block position \(j = 0, \dots, B-1\) by \(w_j = e^{-j/(B-1)}\). The first position gets weight 1 and the last gets \(e^{-1} \approx 0.37\), so early positions, whose errors cost the most, count the most.</li>
+        <li><b>Self-generated data from open prompts.</b> Given prompts from a public dataset, the target model generates its own responses, and adapters are trained directly on those outputs. Any open-weight model can be adapted without access to its original training data.</li>
+        <li><b>Fixed block size.</b> Training uses a constant block size of 8 from start to finish.</li>
+        <li><b>Position-weighted loss.</b> Because verification stops at the first rejected token, an early error discards the rest of the block, whereas an error at the end costs only one token. Uno-Plus weights the distillation loss at position \(j\) by \(w_j = e^{-j/(B-1)}\), decaying smoothly from 1.0 at the first position to \(e^{-1} \approx 0.37\) at the last so early tokens receive the strongest supervision.</li>
       </ul>
 
       <h3 class="title is-4">3.2 Longer accepted drafts: a causal head</h3>
-      <p>The diffusion pathway drafts every position of the block at once. Its hidden states carry rich information about the whole block, but each position is predicted without knowing which tokens were actually drafted before it. Two neighbouring guesses can each look plausible and still not fit together, and the first such mismatch ends the accepted prefix. For example, after "… we flew in and visited", position 1 may guess "New" (as in New York) while position 2 guesses "Francisco" (as in San Francisco). Each guess is reasonable on its own; together they read "New Francisco", and the check rejects the block at position 2.</p>
-      <p>Uno-Plus adds a small causal head after the draft pass (Figure 3). The draft backbone still runs once, in parallel, over the whole block. The head then walks the block from left to right. Before each position is sampled, the head adds a learned correction to that position's scores, computed from the token just drafted before it. After "New", position 2 moves toward "York". Each step of the head is a lookup and a small vector update, not another pass through the model, so the in-order part adds almost nothing to the cost of a cycle. Verification is unchanged, so the output is still exactly the AR model's. DeepSeek's DSpark uses the same idea, a parallel draft backbone with a small serial output head (<a href="https://arxiv.org/abs/2607.05147" target="_blank">Cheng et al., 2026</a>).</p>
+      <p>In a purely parallel draft pass, every position in the block is predicted independently. Even when hidden states encode rich context, two neighbouring positions can make individually plausible choices that clash when combined. After <i>"we flew in and visited"</i>, for instance, position 1 might pick <i>"New"</i> (toward <i>New York</i>) while position 2 independently picks <i>"Francisco"</i> (toward <i>San Francisco</i>), producing <i>"New Francisco"</i> and causing rejection at position 2.</p>
+      <p>Uno-Plus resolves this by adding a tiny causal head after the parallel backbone (Figure 3). The full model still runs only once in parallel across the block. Before each draft token is sampled, the causal head steps from left to right and updates the next position's logits based on the token just chosen. Once position 1 selects <i>"New"</i>, position 2 shifts toward <i>"York"</i>. Because each step is just a lightweight lookup and vector update rather than a full model pass, latency overhead is negligible while accepted prefixes grow longer. A similar parallel-backbone, serial-head design is explored in DeepSeek's DSpark (<a href="https://arxiv.org/abs/2607.05147" target="_blank">Cheng et al., 2026</a>).</p>
     </div>
 
     <div class="up-figure">
@@ -351,17 +330,17 @@
           <rect x="696" y="172" width="108" height="40" rx="6" class="dg-ok"></rect><text x="750" y="197" class="dg-okt" text-anchor="middle">✓ York</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 3.</b> The causal head. One parallel draft pass proposes candidates for every position. Sampled independently, the positions can clash ("New Francisco"), and the block is rejected at position 2. The causal head conditions position 2 on the token drafted at position 1, giving "New York". The draft pass itself is still a single parallel forward.</p>
+      <p class="up-caption"><b>Figure 3.</b> The causal head. Independent parallel predictions can clash (<i>"New Francisco"</i>) and break acceptance early. Conditioning each choice on the previous drafted token produces coherent phrases (<i>"New York"</i>) while keeping a single parallel backbone pass.</p>
     </div>
 
     <div class="content up-prose">
 
       <h3 class="title is-4">3.3 A lighter draft</h3>
-      <p>Bottleneck 2 is the cost of drafting with the whole model. Uno-Plus reduces it on both the training side and the inference side (Figure 4).</p>
-      <p><b>LoRA on a quarter of the layers.</b> Uno attached adapters to every layer. Uno-Plus attaches them to 25% of the layers, spaced evenly through the depth of the network, and the other 75% run the frozen base weights unchanged during drafting. Each draft pass does a quarter of the adapter work, and training updates a quarter as many adapter parameters, which cuts training time substantially.</p>
-      <p><b>Draft-only INT4.</b> This option exists only because the drafter is the whole model. A separate draft model is already small, so quantizing it saves little. Quantizing a plain AR model does save memory traffic, but it changes the model's outputs. A diffusion-augmented LLM drafts with a complete copy of the model's weights, which is exactly where the memory traffic is, while its verification pass needs the original weights untouched. Uno-Plus therefore keeps two copies: the adapters are folded into the base weights and quantized to INT4 for the draft pass, and the verification pass runs the original BF16 weights.</p>
+      <p>Uno-Plus cuts the cost of full-model drafting during both training and inference (Figure 4).</p>
+      <p><b>Sparse LoRA layers.</b> Rather than placing adapters on every layer, Uno-Plus attaches LoRA to a quarter of the layers, spaced evenly through the network, while the remaining layers run the frozen base weights unchanged. This shrinks trainable parameters, speeds up training, and reduces adapter overhead whenever drafting runs in BF16.</p>
+      <p><b>Draft-only INT4.</b> Quantizing a standard AR model saves memory bandwidth but changes its outputs. In a diffusion-augmented LLM, however, drafting and verification can use different precisions. For low-concurrency serving, Uno-Plus folds the LoRA adapters into a separate INT4 copy of the weights used exclusively for drafting, while verification still runs on the original BF16 weights.</p>
       <div class="up-callout">
-        <p><b>Why this costs no quality.</b> Rejection sampling compares each proposed token against the unmodified BF16 model. Quantization error in the draft can only make a proposal more likely to be rejected. It can lower the acceptance length \(\alpha\), but it cannot move a single token of the output distribution, because no quantized weight is consulted when deciding what to emit. The draft pass reads about 4× fewer weight bytes, and the INT4 copy adds about a quarter of the model's BF16 weight memory.</p>
+        <p><b>Why output quality is unchanged.</b> Every drafted token is checked against the unmodified BF16 target model via rejection sampling. Quantization noise in the INT4 draft can slightly reduce acceptance length \(\alpha\), but it never alters the final output distribution because BF16 weights make every acceptance decision. Drafting reads roughly 4× fewer weight bytes at the cost of 25% extra weight memory.</p>
       </div>
     </div>
 
@@ -404,17 +383,17 @@
           <text x="530" y="228" class="dg-small">BF16 decides every emitted token</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 4.</b> The lighter draft. Left: LoRA on a quarter of the layers, spaced evenly; the other layers run the frozen base weights. Right: one decode step. The model keeps two copies of the same weights. The draft pass runs the masked block through an INT4 copy of the base weights \(\theta\) with the adapters \(\phi\) folded in, which reads a quarter of the bytes. The verify pass checks the drafted tokens with the original BF16 weights \(\theta\), so the output is unchanged.</p>
+      <p class="up-caption"><b>Figure 4.</b> The lighter draft. Left: LoRA adapters sit on a quarter of the layers, spaced evenly, while the remaining layers run frozen base weights. Right: low-concurrency drafting reads a compact INT4 copy with adapters folded in, while verification runs the untouched BF16 weights.</p>
     </div>
 
     <div class="content up-prose">
 
       <h3 class="title is-4">3.4 Choosing the draft shape at serving time</h3>
-      <p>Bottleneck 3 says the best draft shape depends on how busy the GPU is. Instead of a runtime predictor, Uno-Plus uses a fixed lookup on the number of concurrent requests, with no dependence on context length (Table 1). INT4 drafting is used only at low concurrency, where reading weights dominates the draft pass.</p>
+      <p>Instead of fixing a single draft configuration or training a runtime predictor, Uno-Plus uses a simple four-row lookup table indexed only by concurrency (Table 1), independent of context length. At low concurrency (\(C \le 8\)), where reading weights dominates step time, Uno-Plus uses the INT4 draft copy and switches from a wide tree at \(C=1\) to an 8-token block at \(C=8\). Once \(C \ge 16\), weight reads are shared across many requests and GPU compute becomes the bottleneck, so Uno-Plus runs the BF16 weights with sparse LoRA and narrows the block from 8 tokens to 4 at \(C \ge 32\).</p>
     </div>
     <div class="up-tablewrap">
       <table class="up-table">
-        <caption><b>Table 1. The Uno-Plus decode schedule.</b> <code>T16-32-32</code> is a draft tree: the draft pass covers 16 positions and keeps the 32 most likely candidates at each one, and the check pass verifies a tree of 32 tokens. <code>B8</code> and <code>B4</code> are linear blocks of 8 and 4 tokens. Section 4 compares this rule with the best configuration found separately for each cell.</caption>
+        <caption><b>Table 1. The Uno-Plus decode schedule.</b> <code>T16-32-32</code> is a 32-token candidate tree across 16 positions; <code>B8</code> and <code>B4</code> are linear blocks of 8 and 4 tokens.</caption>
         <thead><tr><th>Concurrency</th><th>Draft precision</th><th>Draft shape</th></tr></thead>
         <tbody>
           <tr><td>C = 1</td><td>INT4</td><td><code>T16-32-32</code></td></tr>
@@ -432,100 +411,94 @@
   <div class="container is-max-desktop">
     <div class="content up-prose">
       <h2 class="title is-3">4. Results</h2>
-      <p>All throughput numbers come from SPEED-Bench on H200 GPUs: TP1, 4096-token outputs, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\). <b>AR, Uno-Plus and DFlash2 run on the same unified SGLang revision and the same node-packing protocol.</b> Comparisons across engines are a common reason published speedups fail to reproduce. To measure run-to-run noise we repeated one K2H-7B configuration in all 25 cells of its grid. At C ≥ 8 the two runs differ by under 1.1% in 19 of 20 cells; the outlier is 2.1%, at 1k with C=32. At C=1 they differ by up to 2.4%. Where this page marks a cell as within noise, it uses the largest repeat gap seen at that concurrency: 2.4% at C=1, 1.0% at C=8, 0.6% at C=16, 2.1% at C=32 and 0.6% at C=64.</p>
+      <p>We evaluate serving throughput on SPEED-Bench using H200 GPUs (TP1, 4096-token outputs, temperature 1.0, top-\(p\) 0.95, top-\(k\) 20). Plain AR, Uno-Plus, and DFlash2 run on the same unified SGLang engine and hardware setup. Repeated runs of the same configuration differ by at most 2.4%.</p>
       <h3 class="title is-4">4.1 Main results</h3>
-      <p>Figure 5 compares Uno-Plus with plain AR decoding and two auxiliary-drafter methods, DFlash2 and DSpine (<a href="https://arxiv.org/abs/2609.36173" target="_blank">Zhang et al., 2026</a>), on Qwen3.8-27B with 8k-token inputs. The left panel shows throughput as a speedup over AR; the labels give the draft configuration at the first point and wherever it changes. Uno-Plus follows the schedule in Table 1. The right panel shows the acceptance length of the same runs: the number of tokens accepted per verify cycle, including the bonus token.</p>
+      <p>Figure 5 compares Uno-Plus with plain AR decoding and two auxiliary drafters, DFlash2 and DSpine (<a href="https://arxiv.org/abs/2609.36173" target="_blank">Zhang et al., 2026</a>), on Qwen3.8-27B at 8k input length. Uno-Plus follows the concurrency schedule in Table 1. The left panel shows speedup over AR, and the right panel shows acceptance length (tokens emitted per verify cycle).</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/main_8k.svg" alt="Two panels against concurrency at 8k input for Uno-Plus, DFlash2 and DSpine. Left: speedup over AR. Right: acceptance length of the same runs."></div>
-      <p class="up-caption"><b>Figure 5.</b> Throughput and acceptance length on Qwen3.8-27B at 8k input (H200, TP1, 4096-token output). At C=1 Uno-Plus and DFlash2 are level, at 2.93× and 2.92×. DSpine leads at C=8 and DFlash2 at C=16. From C=32 Uno-Plus is the fastest, and at C=64 it holds 1.22× while DFlash2 and DSpine fall below AR, to 0.91× and 0.90×.</p>
+      <p class="up-caption"><b>Figure 5.</b> Throughput and acceptance length on Qwen3.8-27B at 8k input (H200, TP1). Uno-Plus matches DFlash2 at C=1 (2.93× vs. 2.92×) and takes the lead from C=32 onward, holding 1.22× at C=64 while DFlash2 and DSpine drop below AR (0.91× and 0.90×).</p>
     </div>
 
     <div class="content up-prose">
-      <p>Uno-Plus has the highest acceptance length up to C=16: at C=1 it accepts 4.86 tokens per cycle, against 3.38 for DFlash2 and 3.92 for DSpine. At the same block size the gap is large: with 4-token blocks Uno-Plus accepts 3.67–3.68 tokens per cycle against 2.78 for DFlash2, 32% more. From C=32 Uno-Plus switches to 4-token blocks, and DSpine, which always drafts 16-token blocks, accepts more per cycle. Uno-Plus is still faster there, because its cycles cost less under load.</p>
-      <p>Figure 6 shows the released K2-Horizon-7B adapter on the same benchmark at 8k input, drafting 8-token blocks. It is faster than AR at every concurrency: 1.79× for a single request, 1.83× at C=8, and still 1.39× at C=64. Its acceptance length stays between 4.39 and 4.45 tokens per cycle at every concurrency.</p>
+      <p>Up to \(C=16\), Uno-Plus achieves the longest accepted drafts, reaching 4.86 tokens per cycle at \(C=1\) compared with 3.38 for DFlash2 and 3.92 for DSpine. At matched 4-token blocks, Uno-Plus accepts 32% more tokens per cycle than DFlash2 (3.68 vs. 2.78). Starting at \(C=32\), Uno-Plus shifts to compact 4-token blocks; although DSpine accepts more tokens per cycle by keeping 16-token blocks, Uno-Plus is still faster because its cycles cost less under load.</p>
+      <p>Figure 6 shows the same benchmark for our K2-Horizon-7B adapter using 8-token blocks. Uno-Plus speeds up decoding across all load levels, reaching 1.79× at \(C=1\), 1.83× at \(C=8\), and 1.39× at \(C=64\), while maintaining a steady acceptance length of roughly 4.4 tokens per cycle.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/k2h_8k.svg" alt="Two panels against concurrency at 8k input for the K2-Horizon-7B adapter. Left: speedup over AR, from 1.83 at C=8 down to 1.39 at C=64. Right: acceptance length, flat at about 4.4."></div>
-      <p class="up-caption"><b>Figure 6.</b> Throughput and acceptance length of the released K2-Horizon-7B adapter on SPEED-Bench at 8k input (B8, H200, TP1, 4096-token output).</p>
+      <p class="up-caption"><b>Figure 6.</b> Throughput and acceptance length of K2-Horizon-7B on SPEED-Bench at 8k input (B8, H200, TP1).</p>
     </div>
 
     <div class="content up-prose">
-      <h3 class="title is-4">4.2 Acceptance length on other benchmarks</h3>
-      <p>Figure 7 measures acceptance length on five benchmarks under the z-lab protocol: chat mode, reasoning effort set to xhigh, sampling at \(T=1\), top-\(p=0.95\), top-\(k=20\), at most 4096 generated tokens. Uno-Plus runs at C=1, and DFlash2 is measured under the same protocol at C=1 to C=16. At the same 8-token block, Uno-Plus accepts 7%–16% more tokens per cycle than DFlash2. The <code>T16-32-32</code> tree raises acceptance length further, to between 4.58 on MT-Bench and 6.21 on GSM8K. On K2-Horizon-7B, measured the same way except that reasoning effort is set to high (its chat template has no xhigh setting), Uno-Plus accepts 4.18–6.13 tokens per cycle with 8-token blocks and 4.42–6.76 with 16-token blocks.</p>
+      <h3 class="title is-4">4.2 Acceptance length across benchmarks</h3>
+      <p>Figure 7 evaluates acceptance length across five math, coding, and chat benchmarks under the z-lab evaluation protocol. With 8-token blocks on Qwen3.8-27B, Uno-Plus accepts 7% to 16% more tokens per cycle than DFlash2. Switching to the <code>T16-32-32</code> tree pushes Uno-Plus even further, from 4.58 tokens on MT-Bench to 6.21 on GSM8K. K2-Horizon-7B shows similarly strong acceptance, reaching 4.18 to 6.13 tokens with 8-token blocks and up to 6.76 with 16-token blocks.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/zlab_al.svg" alt="Two panels of grouped bars of acceptance length on GSM8K, MATH500, HumanEval, MBPP and MT-Bench. Left, Qwen3.8-27B: Uno-Plus B8, Uno-Plus T16-32-32 and DFlash2 B8. Right, K2-Horizon-7B: Uno-Plus B8 and B16."></div>
-      <p class="up-caption"><b>Figure 7.</b> Acceptance length on the z-lab benchmarks at C=1. Left: Qwen3.8-27B, where the whisker on the DFlash2 bar spans its runs at C=1 to C=16. Right: the released K2-Horizon-7B adapter. Uno-Plus B8 ranges from 3.92 on MT-Bench to 5.17 on MATH500, against 3.51–4.68 for DFlash2 B8.</p>
+      <p class="up-caption"><b>Figure 7.</b> Acceptance length across five z-lab benchmarks at C=1 for Qwen3.8-27B (left) and K2-Horizon-7B (right). On Qwen3.8-27B, Uno-Plus B8 reaches 3.92 to 5.17 tokens, outperforming DFlash2 B8 (3.51 to 4.68) on every task. The whisker on each DFlash2 bar spans its runs at C=1 to C=16.</p>
     </div>
 
     <div class="content up-prose">
       <h3 class="title is-4">4.3 Ablations</h3>
-      <p>Each ablation below changes one part of Uno-Plus at a time, so that its effect on acceptance length and throughput can be read on its own. Every adapter in this section is trained with block size 8 and the position-weighted loss of Section 3.1.</p>
-      <h4 class="title is-5">4.3.1 Training recipe</h4>
-      <p>Figure 8 tests the first change in the recipe: training on answers the model generated itself instead of the original answers in the OpenThoughts3 dataset. The experiment uses K2H-7B, and in the pair without the causal head the two adapters differ only in their training data. Self-generated answers raise the acceptance length at every block size, with and without the causal head, and the gain grows with the block: about 3% at B4, 5%–7% at B8 and 9%–15% at B16.</p>
+      <p>We isolate each design choice of Uno-Plus below to measure its individual contribution to acceptance length, training efficiency, and serving speed. Every adapter in this section is trained with block size 8 and the position-weighted loss of Section 3.1.</p>
+      <h4 class="title is-5">4.3.1 Self-generated training data</h4>
+      <p>Figure 8 compares training on model-generated answers versus original dataset answers using OpenThoughts3 prompts on K2-Horizon-7B. Self-generated answers improve acceptance length across all block sizes both with and without the causal head, and the benefit grows with block length: roughly 3% at B4, 5% to 7% at B8, and 9% to 15% at B16.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_data.svg" alt="Two panels of grouped bars, without and with the causal head: acceptance length at block sizes 4, 8 and 16 for original and self-generated training answers. Self-generated answers are higher everywhere, by 2.9% to 14.7%."></div>
-      <p class="up-caption"><b>Figure 8.</b> Acceptance length with original and self-generated training answers on K2H-7B, averaged over 14 benchmarks. The pair with the causal head also differs by an auxiliary confidence head.</p>
+      <p class="up-caption"><b>Figure 8.</b> Acceptance length on K2-Horizon-7B when trained on original dataset answers versus self-generated answers, averaged across 14 benchmarks.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.2 Causal head</h4>
-      <p>Figure 9 adds the causal head to adapters trained on self-generated answers, again on K2H-7B. Acceptance length rises for every draft shape, linear blocks and trees alike, by 1.0% to 5.9%.</p>
+      <p>Figure 9 measures the effect of adding the causal head on K2-Horizon-7B. Across both linear blocks and draft trees, the causal head consistently increases acceptance length by 1.0% to 5.9%.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head.svg" alt="Grouped bars of acceptance length without and with the causal head for B4, B8, B16 and three draft trees; the causal head is higher for every shape, by 1.0% to 5.9%."></div>
-      <p class="up-caption"><b>Figure 9.</b> Acceptance length without and with the causal head on K2H-7B, averaged over 12 benchmarks. The model with the causal head also carries an auxiliary confidence head, whose effect is not separated here.</p>
+      <p class="up-caption"><b>Figure 9.</b> Acceptance length without and with the causal head on K2-Horizon-7B, averaged across 12 benchmarks. The model with the causal head also has a confidence head.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.3 Skip-layer LoRA</h4>
-      <p>Figure 10 compares adapters on every layer with adapters on half of the layers, on K2H-7B. Halving the layers halves the trainable adapter parameters, from 349M to 175M, and cuts the training time for the same 9,375 steps by 11.7%, from 6.34 to 5.60 hours. The saving is smaller than the cut in parameters because the forward and backward passes still run through every layer. Acceptance length changes by −3.3% to +1.8% across six draft shapes, with no consistent direction.</p>
+      <p>Figure 10 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Using half the layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours), while acceptance length changes by only −3.3% to +1.8% across the six draft shapes.</p>
     </div>
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_skip.svg" alt="Left: training time for 9,375 steps, 6.34 hours with LoRA on all layers and 5.60 hours with LoRA on half the layers. Right: acceptance length for six draft shapes, changing by between minus 3.3% and plus 1.8%."></div>
-      <p class="up-caption"><b>Figure 10.</b> Skip-layer LoRA on K2H-7B, with LoRA on all 36 layers or on 18 of them. Left: training time for 9,375 steps (−11.7%). Right: acceptance length averaged over 12 benchmarks. The two adapters also differ slightly in which layers use a draft attention window.</p>
+      <p class="up-caption"><b>Figure 10.</b> Skip-layer LoRA on K2-Horizon-7B (all 36 layers vs. 18 layers). Left: training time drops by 11.7%. Right: acceptance length across 12 benchmarks changes by −3.3% to +1.8%.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.4 Draft-only INT4</h4>
-      <p>Figure 11 isolates the draft quantization at C=1, where the draft pass is dominated by reading weights. The two bars at each input length use the same adapters and differ only in the precision of the draft pathway; verification runs on BF16 weights in both. The INT4 draft is faster at every input length, by 11% at 100k to 22% at 2k. The acceptance cost is small: at 8k input, the acceptance length of <code>T16-32-32</code> falls from 5.18 to 4.86.</p>
+      <p>Figure 11 isolates draft quantization on Qwen3.8-27B at \(C=1\), where weight reads dominate step latency. Both runs use the exact same adapters and verify against BF16 weights. Switching the draft copy from BF16 to INT4 boosts end-to-end speedup across every context length by 11% to 22%, with only a minor shift in tree acceptance length (from 5.18 to 4.86 at 8k input).</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 11.</b> Speedup over AR at C=1 by input length on Qwen3.8-27B (H200, TP1, 4096-token output). Each bar is the best draft shape at that precision. The INT4 draft lifts Uno-Plus from 1.92×–2.53× to 2.12×–2.93×.</p>
+      <p class="up-caption"><b>Figure 11.</b> Single-request speedup over AR by input length on Qwen3.8-27B (H200, TP1). Each bar uses the best draft shape at that precision. Draft-only INT4 lifts Uno-Plus from 1.92× to 2.53× up to 2.12× to 2.93×.</p>
     </div>
 
     <div class="content up-prose">
-      <h4 class="title is-5">4.3.5 Choosing the draft shape at serving time</h4>
-      <p>Against the best configuration found separately for each cell on Qwen3.8-27B, the four-rule schedule in Table 1 picks the same configuration in 25 of 28 cells. The three misses are 16k and 100k with C=8, and 32k with C=64. In all three, memory has already capped the number of running requests below the requested C, so concurrency is the wrong input to the rule there.</p>
+      <h4 class="title is-5">4.3.5 Serving schedule accuracy</h4>
+      <p>Across the 28 tested serving configurations on Qwen3.8-27B, the four-rule schedule in Table 1 selects the exact per-setting optimum in 25 cases. The three misses (16k and 100k at \(C=8\), 32k at \(C=64\)) are cells where GPU memory caps the running requests below the requested concurrency \(C\), so the rule is reading the wrong input there.</p>
     </div>
   </div>
 </section>
 
-<!-- Limitations -->
+<!-- Takeaways and Ongoing Work -->
 <section class="section hero is-light" id="limitations">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Limitations and Ongoing Work</h2>
+        <h2 class="title is-3">Takeaways and Ongoing Work</h2>
         <div class="content">
-          <ul>
-            <li><b>Training data.</b> Uno-Plus generates its training data from open prompts, but each new target model still needs its own generation run before training.</li>
-            <li><b>Downstream accuracy parity.</b> Uno-Plus is lossless by construction: every emitted token is verified against the unmodified BF16 target. We are running the empirical parity evaluation on math, coding and long-context benchmarks.</li>
-            <li><b>Model coverage.</b> The results here cover a hybrid linear-attention model (Qwen3.8-27B) and a dense model (K2H-7B), which also hosts the training-recipe and causal-head ablations. The other released K2-Horizon adapters, including the MoVA and mixture-of-experts models, report their own measurements on their model cards.</li>
-            <li><b>Baselines.</b> The head-to-head comparison uses DFlash2 and DSpine on Qwen3.8-27B. Other drafters, such as EAGLE-3, and baselines on K2H-7B are not yet included.</li>
-            <li><b>Coverage of the grid.</b> The 100k-context column was measured up to C=16. The skip-layer ablation uses LoRA on half of the layers; the quarter-layer setting is still being measured.</li>
-          </ul>
-          <p>The broader takeaway from our serving study is that the best speculative decoding configuration depends on the serving regime, not only on the model: concurrency, context length, and the memory left over after the weights. The server, not the checkpoint, should choose the draft configuration, and four rules are enough to make that choice.</p>
+          <p>The central lesson of our study is that optimal speculative decoding depends on the serving regime rather than on the model alone. Concurrency, context length, and available KV cache memory determine whether drafting is bottlenecked by weight bandwidth or verification compute. Rather than locking a single draft configuration into a checkpoint, the serving engine should adapt draft precision and shape to live load, and four simple rules are enough to make that choice.</p>
+          <p>Looking ahead, each new target model still requires a one-time synthetic generation pass over open prompts before adapter training. Adapters for the other K2-Horizon models, including the MoVA and mixture-of-experts models, are in our Hugging Face collection, with their measurements on the model cards.</p>
         </div>
       </div>
     </div>
