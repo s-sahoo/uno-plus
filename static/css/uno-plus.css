@@ -151,3 +151,8 @@ svg.dg .dg-strike { stroke: #a3a9b6; stroke-width: 1.5; }
 svg.dg .dg-arrow { stroke: #7d8496; stroke-width: 1.6; }
 svg.dg .dg-arrowhead { fill: #7d8496; }
 svg.dg .dg-link { stroke: #b6bcc8; stroke-width: 1.4; stroke-dasharray: 4 4; }
+
+/* method name: Uno in the Uno blue, -Plus in purple */
+.unp { font-weight: 700; white-space: nowrap; }
+.unp .u { color: rgb(49, 92, 246); }
+.unp .p { color: #8b3dd9; }
