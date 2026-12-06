@@ -124,33 +124,27 @@
           <li>
             <b>A simpler training recipe.</b>
             <ul>
-              <li>The target model generates its own answers from an open prompt set, so its original training data is not needed.</li>
+              <li>Trains on the model's own answers to open prompts, with no original training data.</li>
               <li>Adapters are trained with a fixed block size of 8.</li>
               <li>The distillation loss is weighted by position in the block.</li>
             </ul>
           </li>
           <li>
             <b>A causal head for coherent drafts.</b>
-            <ul>
-              <li>After a single parallel draft pass, a lightweight head steps from left to right.</li>
-              <li>Each drafted token sees the token chosen right before it, so neighbouring guesses stay consistent.</li>
-              <li>This leads to longer accepted prefixes.</li>
-            </ul>
           </li>
           <li>
             <b>A lighter draft pathway.</b>
             <ul>
-              <li>LoRA adapters are placed on a quarter of the layers, spaced evenly.</li>
-              <li>Low-concurrency drafting reads a separate INT4 copy of the weights, while verification uses the untouched BF16 model, so output quality is unchanged.</li>
-              <li>With a single request (C=1), decoding is 11% to 22% faster than with a BF16 draft across 1k to 100k context lengths.</li>
+              <li>LoRA on only 25% of the layers: acceptance length holds and training time drops by about 20%.</li>
+              <li>Drafting at low concurrency reads an INT4 copy of the weights; verification stays in BF16, so the output is unchanged.</li>
             </ul>
           </li>
           <li>
-            <b>Strong speedups under high serving load.</b>
+            <b>Faster than Uno and the strongest auxiliary drafters.</b>
             <ul>
-              <li>A simple four-rule schedule selects draft precision and shape based solely on concurrency.</li>
-              <li>At 64 concurrent requests on Qwen3.8-27B (8k input), <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> delivers a 1.22× speedup over standard autoregressive decoding.</li>
-              <li>The auxiliary drafters DFlash2 and DSpine drop below 1.0× (to 0.91× and 0.90×).</li>
+              <li>A four-rule schedule picks draft precision and shape from concurrency alone.</li>
+              <li>Over Uno on K2-Horizon-7B: 1.05× tokens per forward on math and 1.40× on MBPP, with fewer training tokens (4.92B vs. up to 6.78B).</li>
+              <li>Over DFlash2 and DSpine on Qwen3.8-27B (8k input): tied with DFlash2 for the best speedup at C=1 (2.93×), and the fastest from C=32 up. At C=64, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> reaches 1.22× over AR, 1.34× faster than DFlash2 and 1.36× faster than DSpine.</li>
             </ul>
           </li>
         </ol>
