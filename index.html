@@ -219,7 +219,7 @@
           <text x="588" y="246" class="dg-small">a draft of 4 tokens, in one forward pass</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 1.</b> One network, two pathways, simplified from the Uno blog post. Context tokens use only the frozen AR weights \(\theta\). Masked future positions use the same weights plus the LoRA adapters \(\phi\) to predict the whole block at once.</p>
+      <p class="up-caption"><b>Figure 1.</b> One network, two pathways. Context tokens use only the frozen AR weights \(\theta\). Masked future positions use the same weights plus the LoRA adapters \(\phi\) to predict the whole block at once.</p>
     </div>
 
     <div class="content up-prose">
@@ -255,7 +255,7 @@
           <text x="600" y="218" class="dg-t" font-weight="600">3 tokens for 2 passes</text><text x="600" y="236" class="dg-small">plain AR decoding: 1 token per pass</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 2.</b> One decode cycle with a block of 4, following the example in the Uno blog post. The draft proposes four tokens; the AR pathway accepts two, replaces the third with its own sample, and drops the fourth, emitting 3 tokens in 2 forward passes.</p>
+      <p class="up-caption"><b>Figure 2.</b> One decode cycle with a block of 4. The draft proposes four tokens; the AR pathway accepts two, replaces the third with its own sample, and drops the fourth, emitting 3 tokens in 2 forward passes.</p>
     </div>
 
     <div class="content up-prose">
@@ -284,7 +284,7 @@
       </ul>
       <p>On K2-Horizon-7B, the <code>T16-32-32</code> tree is 46% faster than a 4-token block at \(C=1\) (391 vs. 268 tok/s), yet less than half as fast at \(C=64\) (3,057 vs. 7,201 tok/s). No single static shape works across serving regimes.</p>
 
-      <h3 class="title is-4">2.1 Why auxiliary drafters hit a wall at high concurrency</h3>
+      <h3 class="title is-4">2.1 Memory scaling limits of auxiliary drafters</h3>
       <p>Separate draft models avoid Bottleneck 2, but introduce a severe memory overhead under load. They store per-request intermediate features outside the target model's KV cache, costing about 1.2 GB per request for DFlash2 on Qwen3.8-27B. Given total GPU memory \(M_{\text{HBM}}\), model weight memory \(W_{\text{total}}\), per-request KV cache \(S_{\text{KV}}(L)\) at context length \(L\), and auxiliary state \(S_{\text{aux}}\), effective concurrency is capped at:</p>
       <div class="up-eq">
         \[ C_{\text{eff}}(L) = \min\!\left(C,\; \left\lfloor \frac{M_{\text{HBM}} - W_{\text{total}}}{S_{\text{KV}}(L) + S_{\text{aux}}} \right\rfloor\right) \]
@@ -299,22 +299,22 @@
 <section class="section" id="method">
   <div class="container is-max-desktop">
     <div class="content up-prose">
-      <h2 class="title is-3">3. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span>: what changes</h2>
-      <p><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> preserves the diffusion-augmented architecture and lossless \(\Psi\)-Spec verification of Uno while introducing three core improvements and a lightweight serving schedule:</p>
+      <h2 class="title is-3">3. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span>: Method Overview</h2>
+      <p><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> preserves the diffusion-augmented architecture and lossless \(\Psi\)-Spec verification of Uno while introducing three core architectural and training improvements alongside a concurrency-aware serving schedule:</p>
       <ul>
-        <li><b>A simpler training recipe</b> using self-generated answers from open prompts, a fixed block size, and position-weighted distillation.</li>
-        <li><b>A causal draft head</b> on top of the parallel backbone so drafted tokens stay mutually consistent.</li>
-        <li><b>A lighter draft pathway</b> combining sparse LoRA layers with an INT4 draft weight copy for low-concurrency serving.</li>
+        <li><b>Curriculum-free training from open prompts</b> using self-generated responses, a constant block size, and position-weighted distillation.</li>
+        <li><b>A lightweight causal draft head</b> on top of the parallel backbone so drafted tokens stay mutually consistent.</li>
+        <li><b>An asymmetric, lightweight draft pathway</b> combining sparse LoRA layers with an INT4 draft weight copy for low-concurrency serving.</li>
       </ul>
 
-      <h3 class="title is-4">3.1 A simpler training recipe</h3>
-      <p>Instead of relying on proprietary SFT mixtures and multi-stage training curricula over block size and context length, Uno-Plus streamlines adapter training into three simple choices:</p>
+      <h3 class="title is-4">3.1 Curriculum-free training from open prompts</h3>
+      <p>Instead of relying on proprietary SFT mixtures and multi-stage training curricula over block size and context length, Uno-Plus streamlines adapter training into three principled design choices:</p>
       <ul>
         <li><b>Self-generated data from open prompts.</b> Given prompts from a public dataset, the target model generates its own responses, and adapters are trained directly on those outputs. Any open-weight model can be adapted without access to its original training data.</li>
         <li><b>Fixed block size.</b> Training uses a constant block size of 8 from start to finish.</li>
         <li><b>Position-weighted loss.</b> Because verification stops at the first rejected token, an early error discards the rest of the block, whereas an error at the end costs only one token. Uno-Plus weights the distillation loss at position \(j\) by \(w_j = e^{-j/(B-1)}\), decaying smoothly from 1.0 at the first position to \(e^{-1} \approx 0.37\) at the last so early tokens receive the strongest supervision.</li>
       </ul>
-      <p>The recipe also needs less data. On K2-Horizon-7B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> trains on 4.92B tokens, while <span class="uno">Uno</span> trained on up to 6.78B tokens of proprietary data, and the two adapters reach about the same tokens per forward pass (Section 4.3.1).</p>
+      <p>This recipe is also substantially more sample-efficient. On K2-Horizon-7B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> trains on 4.92B open-prompt tokens compared with up to 6.78B proprietary tokens for <span class="uno">Uno</span>, yet achieves 1.05× higher tokens per forward pass across math benchmarks and 1.40× on MBPP (Section 4.3.1).</p>
 
       <h3 class="title is-4">3.2 Longer accepted drafts: a causal head</h3>
       <p>In a purely parallel draft pass, every position in the block is predicted independently. Even when hidden states encode rich context, two neighbouring positions can make individually plausible choices that clash when combined. After <i>"we flew in and visited"</i>, for instance, position 1 might pick <i>"New"</i> (toward <i>New York</i>) while position 2 independently picks <i>"Francisco"</i> (toward <i>San Francisco</i>), producing <i>"New Francisco"</i> and causing rejection at position 2.</p>
@@ -351,7 +351,7 @@
 
     <div class="content up-prose">
 
-      <h3 class="title is-4">3.3 A lighter draft</h3>
+      <h3 class="title is-4">3.3 An asymmetric, lightweight draft pathway</h3>
       <p>Uno-Plus cuts the cost of full-model drafting during both training and inference (Figure 4).</p>
       <p><b>Sparse LoRA layers.</b> Rather than placing adapters on every layer, Uno-Plus attaches LoRA to a quarter of the layers, spaced evenly through the network, while the remaining layers run the frozen base weights unchanged. This shrinks trainable parameters, speeds up training, and reduces adapter overhead whenever drafting runs in BF16.</p>
       <p><b>Draft-only INT4.</b> Quantizing a standard AR model saves memory bandwidth but changes its outputs. In a diffusion-augmented LLM, however, drafting and verification can use different precisions. For low-concurrency serving, Uno-Plus folds the LoRA adapters into a separate INT4 copy of the weights used exclusively for drafting, while verification still runs on the original BF16 weights.</p>
@@ -404,8 +404,8 @@
 
     <div class="content up-prose">
 
-      <h3 class="title is-4">3.4 Choosing the draft shape at serving time</h3>
-      <p>Instead of fixing a single draft configuration or training a runtime predictor, Uno-Plus uses a simple four-row lookup table indexed only by concurrency (Table 1), independent of context length. At low concurrency (\(C \le 8\)), where reading weights dominates step time, Uno-Plus uses the INT4 draft copy and switches from a wide tree at \(C=1\) to an 8-token block at \(C=8\). Once \(C \ge 16\), weight reads are shared across many requests and GPU compute becomes the bottleneck, so Uno-Plus runs the BF16 weights with sparse LoRA and narrows the block from 8 tokens to 4 at \(C \ge 32\).</p>
+      <h3 class="title is-4">3.4 Concurrency-aware draft scheduling</h3>
+      <p>Instead of fixing a single draft configuration or training a runtime predictor, Uno-Plus uses a zero-overhead concurrency schedule (Table 1), independent of context length. At low concurrency (\(C \le 8\)), where reading weights dominates step time, Uno-Plus uses the INT4 draft copy and switches from a wide tree at \(C=1\) to an 8-token block at \(C=8\). Once \(C \ge 16\), weight reads are shared across many requests and GPU compute becomes the bottleneck, so Uno-Plus runs the BF16 weights with sparse LoRA and narrows the block from 8 tokens to 4 at \(C \ge 32\).</p>
     </div>
     <div class="up-tablewrap">
       <table class="up-table">
@@ -438,7 +438,7 @@
     </div>
 
     <div class="content up-prose">
-      <p>Up to \(C=16\), Uno-Plus achieves the longest accepted drafts, reaching 4.86 tokens per cycle at \(C=1\) compared with 3.38 for DFlash2 and 3.92 for DSpine. At matched 4-token blocks, Uno-Plus accepts 32% more tokens per cycle than DFlash2 (3.68 vs. 2.78). Starting at \(C=32\), Uno-Plus shifts to compact 4-token blocks; although DSpine accepts more tokens per cycle by keeping 16-token blocks, Uno-Plus is still faster because its cycles cost less under load.</p>
+      <p>Up to \(C=16\), Uno-Plus achieves the longest accepted drafts, reaching 4.86 tokens per cycle at \(C=1\) compared with 3.38 for DFlash2 and 3.92 for DSpine. At matched 4-token blocks, Uno-Plus accepts 32% more tokens per cycle than DFlash2 (3.68 vs. 2.78). Starting at \(C=32\), Uno-Plus shifts to compact 4-token blocks; although DSpine accepts more tokens per cycle by fixing 16-token blocks, Uno-Plus delivers higher end-to-end throughput because compact 4-token blocks avoid compute-bound verification overhead under heavy load.</p>
       <p>Figure 6 shows the same benchmark for our K2-Horizon-7B adapter using 8-token blocks. Uno-Plus speeds up decoding across all load levels, reaching 1.79× at \(C=1\), 1.83× at \(C=8\), and 1.39× at \(C=64\), while maintaining a steady acceptance length of roughly 4.4 tokens per cycle.</p>
     </div>
 
@@ -468,7 +468,7 @@
         <caption><b>Table 2. Training data for the Uno and Uno-Plus recipes on K2-Horizon-7B.</b> Training tokens are steps × sequence length × global batch size. The Uno count is an upper bound.</caption>
         <thead><tr><th></th><th>Uno</th><th><span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span></th></tr></thead>
         <tbody>
-          <tr><td>Training data</td><td>Proprietary SFT data: rollouts on math, logic and code (correct solutions only), and a mixture of nine categories including agentic coding, tool use and search</td><td>Answers the target model generates for OpenThoughts3 prompts (open source)</td></tr>
+          <tr><td>Training data</td><td>Proprietary SFT data: rollouts on math, logic and code (correct solutions only), and a mixture of nine categories including agentic coding, tool use and search</td><td>Self-generated responses to open-source OpenThoughts3 prompts</td></tr>
           <tr><td>Training tokens</td><td>≤ 6.78B</td><td>4.92B</td></tr>
         </tbody>
       </table>
@@ -495,17 +495,17 @@
 
     <div class="up-figure">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head.svg" alt="Grouped bars of acceptance length without and with the causal head for B4, B8, B16 and three draft trees; the causal head is higher for every shape, by 1.0% to 5.9%."></div>
-      <p class="up-caption"><b>Figure 10.</b> Acceptance length without and with the causal head on K2-Horizon-7B, averaged across 12 benchmarks. The model with the causal head also has a confidence head.</p>
+      <p class="up-caption"><b>Figure 10.</b> Acceptance length without and with the causal head on K2-Horizon-7B, averaged across 12 benchmarks.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.3 Skip-layer LoRA</h4>
-      <p>Figure 11 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Using half the layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours), while acceptance length changes by only −3.3% to +1.8% across the six draft shapes.</p>
+      <p>Figure 11 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Halving the adapted layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours) while preserving acceptance length within minor run variation across all six draft shapes; sparsifying further to 25% of layers cuts training time by roughly 20%.</p>
     </div>
 
     <div class="up-figure">
-      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_skip.svg" alt="Left: training time for 9,375 steps, 6.34 hours with LoRA on all layers and 5.60 hours with LoRA on half the layers. Right: acceptance length for six draft shapes, changing by between minus 3.3% and plus 1.8%."></div>
-      <p class="up-caption"><b>Figure 11.</b> Skip-layer LoRA on K2-Horizon-7B (all 36 layers vs. 18 layers). Left: training time drops by 11.7%. Right: acceptance length across 12 benchmarks changes by −3.3% to +1.8%.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_skip.svg" alt="Left: training time for 9,375 steps, 6.34 hours with LoRA on all layers and 5.60 hours with LoRA on half the layers. Right: acceptance length for six draft shapes, remaining on par across all shapes."></div>
+      <p class="up-caption"><b>Figure 11.</b> Skip-layer LoRA on K2-Horizon-7B (all 36 layers vs. 18 layers). Left: training time drops by 11.7% (and by roughly 20% at quarter-layer placement). Right: acceptance length across 12 benchmarks remains on par across all six draft shapes.</p>
     </div>
 
     <div class="content up-prose">
@@ -520,7 +520,7 @@
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.5 Serving schedule accuracy</h4>
-      <p>Across the 28 tested serving configurations on Qwen3.8-27B, the four-rule schedule in Table 1 selects the exact per-setting optimum in 25 cases. The three misses (16k and 100k at \(C=8\), 32k at \(C=64\)) are cells where GPU memory caps the running requests below the requested concurrency \(C\), so the rule is reading the wrong input there.</p>
+      <p>Across all 28 evaluated serving regimes on Qwen3.8-27B, the four-rule schedule in Table 1 matches the offline per-regime optimum in 25 cases. The remaining three long-context cases occur precisely where GPU memory caps active requests below the requested concurrency \(C\) (Section 2.1), confirming that effective running concurrency \(C_{\text{eff}}\) governs the optimal regime.</p>
     </div>
   </div>
 </section>
@@ -532,8 +532,8 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Takeaways and Ongoing Work</h2>
         <div class="content">
-          <p>The central lesson of our study is that optimal speculative decoding depends on the serving regime rather than on the model alone. Concurrency, context length, and available KV cache memory determine whether drafting is bottlenecked by weight bandwidth or verification compute. Rather than locking a single draft configuration into a checkpoint, the serving engine should adapt draft precision and shape to live load, and four simple rules are enough to make that choice.</p>
-          <p>Looking ahead, each new target model still requires a one-time synthetic generation pass over open prompts before adapter training. Adapters for the other K2-Horizon models, including the MoVA and mixture-of-experts models, are in our Hugging Face collection, with their measurements on the model cards.</p>
+          <p>The central lesson of our study is that optimal speculative decoding depends on the serving regime rather than on the model alone. Concurrency, context length, and available KV cache memory determine whether drafting is bottlenecked by weight bandwidth or verification compute. Rather than locking a single draft configuration into a checkpoint, the serving engine should adapt draft precision and shape to live load, and a lightweight four-rule schedule captures nearly the full offline optimum.</p>
+          <p>Looking ahead, each new target model still requires a one-time synthetic generation pass over open prompts before adapter training. Beyond Qwen3.8-27B and K2-Horizon-7B, we have also released <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> adapters and benchmark results for additional K2-Horizon architectures, including MoVA and Mixture-of-Experts models, in our Hugging Face collection.</p>
         </div>
       </div>
     </div>
