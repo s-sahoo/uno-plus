@@ -228,39 +228,49 @@
 
     <div class="up-figure">
       <div class="up-chartbox">
-        <div class="scroll"><svg class="dg" viewBox="0 0 820 270" role="img" aria-label="Diagram of one decode cycle: the draft pass returns the exact AR token on and three drafts, the, red, mat; the verify pass accepts the, rejects red and replaces it with warm sampled from the residual distribution, and drops mat; three tokens are emitted for two forward passes.">
+        <div class="scroll"><svg class="dg" viewBox="0 0 1040 280" role="img" aria-label="Diagram of one decode cycle with a block of 8: the draft pass returns the exact AR token on and seven drafts; the verify pass accepts the, soft, rug and and, rejects slept and replaces it with purred sampled from the residual distribution, and drops well and now; six tokens are emitted for two forward passes.">
           <text x="20" y="58" class="dg-t" font-weight="600">1. Draft</text><text x="20" y="76" class="dg-small">diffusion pathway</text>
           <text x="20" y="138" class="dg-t" font-weight="600">2. Verify</text><text x="20" y="156" class="dg-small">AR pathway</text>
           <text x="20" y="218" class="dg-t" font-weight="600">3. Output</text>
+          <rect x="136" y="40" width="104" height="40" rx="6" class="dg-tok"></rect><text x="188" y="65" class="dg-t" text-anchor="middle">… cat sat</text>
+          <rect x="250" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="282" y="65" class="dg-t" text-anchor="middle">on</text>
+          <rect x="320" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="352" y="65" class="dg-t" text-anchor="middle">the</text>
+          <rect x="390" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="422" y="65" class="dg-t" text-anchor="middle">soft</text>
+          <rect x="460" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="492" y="65" class="dg-t" text-anchor="middle">rug</text>
+          <rect x="530" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="562" y="65" class="dg-t" text-anchor="middle">and</text>
+          <rect x="600" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="632" y="65" class="dg-t" text-anchor="middle">slept</text>
+          <rect x="670" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="702" y="65" class="dg-t" text-anchor="middle">well</text>
+          <rect x="740" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="772" y="65" class="dg-t" text-anchor="middle">now</text>
+          <text x="282" y="98" class="dg-small" text-anchor="middle">exact AR</text>
+          <text x="822" y="58" class="dg-t">1 exact token + 7 drafts</text><text x="822" y="76" class="dg-small">one forward pass</text>
 
-          <rect x="140" y="40" width="150" height="40" rx="6" class="dg-tok"></rect><text x="215" y="65" class="dg-t" text-anchor="middle">… the cat sat</text>
-          <rect x="300" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="332" y="65" class="dg-t" text-anchor="middle">on</text>
-          <rect x="372" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="404" y="65" class="dg-t" text-anchor="middle">the</text>
-          <rect x="444" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="476" y="65" class="dg-t" text-anchor="middle">red</text>
-          <rect x="516" y="40" width="64" height="40" rx="6" class="dg-draft"></rect><text x="548" y="65" class="dg-t" text-anchor="middle">mat</text>
-          <text x="600" y="58" class="dg-t">1 exact token + 3 drafts</text><text x="600" y="76" class="dg-small">one forward pass</text><text x="332" y="98" class="dg-small" text-anchor="middle">exact AR</text>
+          <text x="282" y="145" class="dg-small" text-anchor="middle">not checked</text>
+          <rect x="320" y="120" width="64" height="40" rx="6" class="dg-ok"></rect><text x="352" y="145" class="dg-okt" text-anchor="middle">✓ the</text>
+          <rect x="390" y="120" width="64" height="40" rx="6" class="dg-ok"></rect><text x="422" y="145" class="dg-okt" text-anchor="middle">✓ soft</text>
+          <rect x="460" y="120" width="64" height="40" rx="6" class="dg-ok"></rect><text x="492" y="145" class="dg-okt" text-anchor="middle">✓ rug</text>
+          <rect x="530" y="120" width="64" height="40" rx="6" class="dg-ok"></rect><text x="562" y="145" class="dg-okt" text-anchor="middle">✓ and</text>
+          <rect x="600" y="120" width="64" height="40" rx="6" class="dg-bad"></rect><text x="632" y="145" class="dg-badt" text-anchor="middle">✗ slept</text>
+          <rect x="670" y="120" width="64" height="40" rx="6" class="dg-off"></rect><text x="702" y="145" class="dg-offt" text-anchor="middle">well</text><line x1="682" y1="140" x2="722" y2="140" class="dg-strike"></line>
+          <rect x="740" y="120" width="64" height="40" rx="6" class="dg-off"></rect><text x="772" y="145" class="dg-offt" text-anchor="middle">now</text><line x1="752" y1="140" x2="792" y2="140" class="dg-strike"></line>
+          <text x="822" y="138" class="dg-t">7 drafts checked</text><text x="822" y="156" class="dg-small">one pass; accept w.p. min(1, p/q)</text><text x="822" y="172" class="dg-small">stop at the first rejection</text>
 
-          <text x="332" y="145" class="dg-small" text-anchor="middle">not checked</text>
-          <rect x="372" y="120" width="64" height="40" rx="6" class="dg-ok"></rect><text x="404" y="145" class="dg-okt" text-anchor="middle">✓ the</text>
-          <rect x="444" y="120" width="64" height="40" rx="6" class="dg-bad"></rect><text x="476" y="145" class="dg-badt" text-anchor="middle">✗ red</text>
-          <rect x="516" y="120" width="64" height="40" rx="6" class="dg-off"></rect><text x="548" y="145" class="dg-offt" text-anchor="middle">mat</text>
-          <line x1="530" y1="140" x2="566" y2="140" class="dg-strike"></line>
-          <text x="600" y="138" class="dg-t">3 drafts checked</text><text x="600" y="156" class="dg-small">one pass; accept w.p. min(1, p/q)</text><text x="600" y="172" class="dg-small">stop at the first rejection</text>
-
-          <rect x="140" y="200" width="150" height="40" rx="6" class="dg-tok"></rect><text x="215" y="225" class="dg-t" text-anchor="middle">… the cat sat</text>
-          <rect x="300" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="332" y="225" class="dg-okt" text-anchor="middle">on</text>
-          <rect x="372" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="404" y="225" class="dg-okt" text-anchor="middle">the</text>
-          <rect x="444" y="200" width="64" height="40" rx="6" class="dg-w"></rect><text x="476" y="225" class="dg-t" text-anchor="middle">warm</text>
-          <text x="476" y="258" class="dg-small" text-anchor="middle">from the residual of p and q</text>
-          <text x="600" y="218" class="dg-t" font-weight="600">3 tokens for 2 passes</text><text x="600" y="236" class="dg-small">plain AR decoding: 1 token per pass</text>
+          <rect x="136" y="200" width="104" height="40" rx="6" class="dg-tok"></rect><text x="188" y="225" class="dg-t" text-anchor="middle">… cat sat</text>
+          <rect x="250" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="282" y="225" class="dg-okt" text-anchor="middle">on</text>
+          <rect x="320" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="352" y="225" class="dg-okt" text-anchor="middle">the</text>
+          <rect x="390" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="422" y="225" class="dg-okt" text-anchor="middle">soft</text>
+          <rect x="460" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="492" y="225" class="dg-okt" text-anchor="middle">rug</text>
+          <rect x="530" y="200" width="64" height="40" rx="6" class="dg-ok"></rect><text x="562" y="225" class="dg-okt" text-anchor="middle">and</text>
+          <rect x="600" y="200" width="64" height="40" rx="6" class="dg-w"></rect><text x="632" y="225" class="dg-t" text-anchor="middle">purred</text>
+          <text x="632" y="258" class="dg-small" text-anchor="middle">from the residual of p and q</text>
+          <text x="822" y="218" class="dg-t" font-weight="600">6 tokens for 2 passes</text><text x="822" y="236" class="dg-small">plain AR decoding: 1 token per pass</text>
         </svg></div>
       </div>
-      <p class="up-caption"><b>Figure 2.</b> One decode cycle with a block of 4, following the example in the Uno blog post. The draft pass returns one exact AR token (“on”) and three drafts. The verify pass accepts “the”, rejects “red”, samples a replacement (“warm”) from the residual distribution, and drops “mat”. The cycle emits 3 tokens in 2 forward passes.</p>
+      <p class="up-caption"><b>Figure 2.</b> One decode cycle with a block of 8. The draft pass returns one exact AR token (“on”) and seven drafts. The verify pass accepts the first four drafts, rejects “slept”, samples a replacement (“purred”) from the residual distribution, and drops the rest. The cycle emits 6 tokens in 2 forward passes.</p>
     </div>
 
     <div class="content up-prose">
       <p><b>Exact output distribution.</b> This rule is the \(\Psi\)-Spec sampler of Uno, and it guarantees that every emitted token follows the exact distribution of the base AR model. Draft trees use the standard tree rule instead: the verifier samples from the AR model and keeps the branch that matches, which is also exact. Poor drafts only reduce how many tokens are accepted per cycle; they never change the output distribution.</p>
-      <p><b>What determines speed.</b> Speedup depends on two numbers: the acceptance length \(\alpha\) (average tokens emitted per cycle, such as 3 in Figure 2) and the wall-clock time of one draft-and-verify cycle. Achieving high throughput requires keeping \(\alpha\) high while keeping each cycle cheap as more users share the GPU.</p>
+      <p><b>What determines speed.</b> Speedup depends on two numbers: the acceptance length \(\alpha\) (average tokens emitted per cycle, such as 6 in Figure 2) and the wall-clock time of one draft-and-verify cycle. Achieving high throughput requires keeping \(\alpha\) high while keeping each cycle cheap as more users share the GPU.</p>
       <p><b>Adapter training.</b> The LoRA adapters are trained via distillation, learning to turn a block of random tokens into a draft in one step, conditioned on the clean tokens before it, so that the draft probabilities match the frozen AR model.</p>
     </div>
   </div>
@@ -273,7 +283,7 @@
       <h2 class="title is-3">2. Three bottlenecks from training to high-load serving</h2>
       <p>Original diffusion-augmented LLMs face one training bottleneck and two serving bottlenecks. Throughout this post, concurrency \(C\) denotes the number of requests decoded in parallel, from a single user (\(C=1\)) to a heavily loaded server (\(C=64\)).</p>
 
-      <p><span class="runin">Bottleneck 1: heavy, model-specific training.</span> For K2-Horizon-7B, Uno trained adapters on up to 6.78B tokens from a proprietary SFT dataset, using curricula over both block size and context length and attaching LoRA to every weight matrix in every layer. This required roughly 60 hours on 64 H200 GPUs and had to be retuned for each new model.</p>
+      <p><span class="runin">Bottleneck 1: heavy, model-specific training.</span> Uno trained adapters on up to 6.78B tokens from a proprietary SFT dataset, using curricula over both block size and context length and attaching LoRA to every weight matrix in every layer. This required roughly 60 hours on 64 H200 GPUs and had to be retuned for each new model.</p>
 
       <p><span class="runin">Bottleneck 2: full-model weight reads during drafting.</span> Because the drafter is the full model, every draft pass reads all model weights from GPU memory. At \(C=1\), this memory read dominates latency. A small auxiliary drafter reads far fewer bytes per step, so with a BF16 draft, the full-model drafter is 13% to 22% slower than DFlash2 at \(C=1\) on Qwen3.8-27B.</p>
 
@@ -285,7 +295,7 @@
       <p>On K2-Horizon-7B, the <code>T16-32-32</code> tree is 46% faster than a 4-token block at \(C=1\) (391 vs. 268 tok/s), yet less than half as fast at \(C=64\) (3,057 vs. 7,201 tok/s). No single static shape works across serving regimes.</p>
 
       <h3 class="title is-4">2.1 Per-request memory at high concurrency</h3>
-      <p>Qwen3.8-27B is a hybrid model: 48 of its 64 layers use linear attention (Gated DeltaNet), so each request also carries a recurrent state. Speculative decoding must be able to roll this state back to the accepted prefix. The SGLang path that serves DFlash2 keeps a copy of the state for every draft position, about 1.2 GB per running request. The Uno-Plus engine instead replays the accepted tokens to rebuild the state, so it keeps no such copy. Given total GPU memory \(M_{\text{HBM}}\), model weight memory \(W_{\text{total}}\), per-request KV cache \(S_{\text{KV}}(L)\) at context length \(L\), and extra per-request state \(S_{\text{aux}}\), effective concurrency is capped at:</p>
+      <p>A separate drafter adds memory in two places. The first is its own weights. The DFlash2 drafter for Qwen3.8-27B is a 5-layer transformer (3.8 GB in BF16) that reuses the target's embedding and LM head and reads hidden states from five target layers. The second is per-request state. Qwen3.8-27B is a hybrid model: 48 of its 64 layers use linear attention (Gated DeltaNet), so each request carries a recurrent state that verification must be able to roll back. The SGLang path that serves DFlash2 keeps a copy of this state for every draft position, about 1.2 GB per running request. At \(C \ge 16\), Uno-Plus adds only its LoRA adapters, and its engine replays the accepted tokens to rebuild the state, so it keeps no such copy. Given total GPU memory \(M_{\text{HBM}}\), weight memory \(W_{\text{total}}\) (target plus drafter), per-request KV cache \(S_{\text{KV}}(L)\) at context length \(L\), and extra per-request state \(S_{\text{aux}}\), effective concurrency is capped at:</p>
       <div class="up-eq">
         \[ C_{\text{eff}}(L) = \min\!\left(C,\; \left\lfloor \frac{M_{\text{HBM}} - W_{\text{total}}}{S_{\text{KV}}(L) + S_{\text{aux}}} \right\rfloor\right) \]
         <small>The concurrency you request is limited by the per-request memory you carry.</small>
@@ -308,7 +318,7 @@
       </ul>
 
       <h3 class="title is-4">3.1 Curriculum-free training from open prompts</h3>
-      <p>Instead of relying on proprietary SFT mixtures and multi-stage training curricula over block size and context length, as Uno did for K2-Horizon-7B, Uno-Plus streamlines adapter training into three principled design choices:</p>
+      <p>Instead of relying on proprietary SFT mixtures and multi-stage training curricula over block size and context length, Uno-Plus streamlines adapter training into three principled design choices:</p>
       <ul>
         <li><b>Self-generated data from open prompts.</b> Given prompts from a public dataset, the target model generates its own responses, and adapters are trained directly on those outputs. Any open-weight model can be adapted without access to its original training data.</li>
         <li><b>Fixed block size.</b> Training uses a constant block size of 8 from start to finish.</li>
@@ -356,7 +366,7 @@
       <p><b>Sparse LoRA layers.</b> Rather than placing adapters on every layer, Uno-Plus attaches LoRA to a quarter of the layers, spaced evenly through the network, while the remaining layers run the frozen base weights unchanged. This shrinks trainable parameters, speeds up training, and reduces adapter overhead whenever drafting runs in BF16.</p>
       <p><b>Draft-only INT4.</b> Quantizing a standard AR model saves memory bandwidth but changes its outputs. In a diffusion-augmented LLM, however, drafting and verification can use different precisions. For low-concurrency serving, Uno-Plus folds the LoRA adapters into a separate INT4 copy of the weights used exclusively for drafting, while verification still runs on the original BF16 weights.</p>
       <div class="up-callout">
-        <p><b>Why output quality is unchanged.</b> Every drafted token is checked against the unmodified BF16 target model via rejection sampling. Because the draft pass now reads INT4 weights, its first token is no longer an exact AR sample, so the verify pass checks that token in BF16 as well. Quantization noise in the INT4 draft can slightly reduce acceptance length \(\alpha\), but it never alters the final output distribution because BF16 weights make every acceptance decision. Drafting reads roughly 4× fewer weight bytes at the cost of 25% extra weight memory.</p>
+        <p><b>Why output quality is unchanged.</b> Every drafted token is checked against the unmodified BF16 target model via rejection sampling. With an INT4 draft, the first token of the draft pass is no longer an exact AR sample, so the verify pass also checks it in BF16, like the other drafts. Quantization noise in the INT4 draft can slightly reduce acceptance length \(\alpha\), but it never alters the final output distribution because BF16 weights make every acceptance decision. Drafting reads roughly 4× fewer weight bytes at the cost of 25% extra weight memory.</p>
       </div>
     </div>
 
@@ -405,7 +415,7 @@
     <div class="content up-prose">
 
       <h3 class="title is-4">3.4 Concurrency-aware draft scheduling</h3>
-      <p>Instead of fixing a single draft configuration or training a runtime predictor, Uno-Plus uses a zero-overhead concurrency schedule (Table 1), independent of context length. At low concurrency (\(C \le 8\)), where reading weights dominates step time, Uno-Plus uses the INT4 draft copy and switches from a wide tree at \(C=1\) to an 8-token block at \(C=8\). Once \(C \ge 16\), the weight reads are shared by many requests, so an INT4 copy has much less to save, and Uno-Plus drafts with the BF16 weights and narrows the block from 8 tokens to 4 at \(C \ge 32\).</p>
+      <p>Instead of fixing a single draft configuration or training a runtime predictor, Uno-Plus uses a zero-overhead concurrency schedule (Table 1), independent of context length. At low concurrency (\(C \le 8\)), where reading weights dominates step time, Uno-Plus uses the INT4 draft copy and switches from a wide tree at \(C=1\) to an 8-token block at \(C=8\). Once \(C \ge 16\), weight reads are shared across many requests and GPU compute becomes the bottleneck, so Uno-Plus runs the BF16 weights with sparse LoRA and narrows the block from 8 tokens to 4 at \(C \ge 32\).</p>
     </div>
     <div class="up-tablewrap">
       <table class="up-table">
@@ -438,7 +448,7 @@
     </div>
 
     <div class="content up-prose">
-      <p>Up to \(C=16\), Uno-Plus achieves the longest accepted drafts, reaching 4.86 tokens per cycle at \(C=1\) compared with 3.38 for DFlash2 and 3.92 for DSpine. At matched 4-token blocks, Uno-Plus accepts 32% more tokens per cycle than DFlash2 (3.68 vs. 2.78). Starting at \(C=32\), Uno-Plus shifts to compact 4-token blocks; although DSpine accepts more tokens per cycle by fixing 16-token blocks, Uno-Plus is still faster because its cycles cost less under load.</p>
+      <p>Up to \(C=16\), Uno-Plus achieves the longest accepted drafts, reaching 4.86 tokens per cycle at \(C=1\) compared with 3.38 for DFlash2 and 3.92 for DSpine. At matched 4-token blocks, Uno-Plus accepts 32% more tokens per cycle than DFlash2 (3.68 vs. 2.78). Starting at \(C=32\), Uno-Plus shifts to compact 4-token blocks; although DSpine accepts more tokens per cycle by fixing 16-token blocks, Uno-Plus delivers higher end-to-end throughput because compact 4-token blocks avoid compute-bound verification overhead under heavy load.</p>
       <p>Figure 6 shows the same benchmark for our K2-Horizon-7B adapter using 8-token blocks. Uno-Plus speeds up decoding across all load levels, reaching 1.79× at \(C=1\), 1.83× at \(C=8\), and 1.39× at \(C=64\), while maintaining a steady acceptance length of roughly 4.4 tokens per cycle.</p>
     </div>
 
@@ -520,7 +530,7 @@
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.5 Serving schedule accuracy</h4>
-      <p>Across all 28 evaluated serving regimes on Qwen3.8-27B, the four-rule schedule in Table 1 matches the offline per-regime optimum in 25 cases. The remaining three long-context cases occur precisely where GPU memory caps active requests below the requested concurrency \(C\) (Section 2.1), where the requested \(C\) is not the concurrency that actually runs.</p>
+      <p>Across all 28 evaluated serving regimes on Qwen3.8-27B, the four-rule schedule in Table 1 matches the offline per-regime optimum in 25 cases. The remaining three long-context cases occur precisely where GPU memory caps active requests below the requested concurrency \(C\) (Section 2.1), confirming that effective running concurrency \(C_{\text{eff}}\) governs the optimal regime.</p>
     </div>
   </div>
 </section>
