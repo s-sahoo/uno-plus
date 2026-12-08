@@ -1,0 +1,2318 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="483.379984pt" height="195.193641pt" viewBox="0 0 483.379984 195.193641" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T00:31:35.160923</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 195.193641 
+L 483.379984 195.193641 
+L 483.379984 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 43.205703 167.532312 
+L 428.907927 167.532312 
+L 428.907927 18.542312 
+L 43.205703 18.542312 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mab3a37b8a8" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mab3a37b8a8" x="63.15936" y="167.532312" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 1k -->
+      <g transform="translate(59.199594 177.476844) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-31" d="M 384 3827 
+L 429 3552 
+L 493 3552 
+L 1318 3923 
+L 1338 3930 
+C 1376 3930 1389 3872 1389 3718 
+L 1389 614 
+C 1389 282 1318 211 973 192 
+L 614 173 
+L 614 -19 
+C 966 -6 1318 0 1670 0 
+C 2003 0 2342 -6 2675 -19 
+L 2675 173 
+L 2342 192 
+C 1990 211 1926 282 1926 614 
+L 1926 4410 
+L 1837 4442 
+C 1421 4224 966 4032 384 3827 
+z
+" transform="scale(0.015625)"/>
+        <path id="TeXGyrePagella-Regular-6b" d="M 134 -19 
+C 403 -6 672 0 941 0 
+C 1203 0 1459 -6 1722 -19 
+L 1722 173 
+L 1440 192 
+C 1222 205 1203 250 1203 653 
+L 1203 1536 
+L 2899 -77 
+L 3514 109 
+L 3514 256 
+C 3360 256 3174 365 2970 563 
+L 2163 1363 
+C 1933 1587 1862 1670 1754 1798 
+L 2579 2445 
+C 2880 2675 3053 2746 3270 2746 
+L 3270 2938 
+L 2630 2938 
+C 2221 2528 1920 2246 1670 2048 
+L 1203 1670 
+L 1203 4595 
+L 1146 4646 
+C 864 4538 653 4486 147 4410 
+L 147 4230 
+L 506 4230 
+C 621 4230 666 4160 666 3968 
+L 666 653 
+C 666 250 646 205 429 192 
+L 134 173 
+L 134 -19 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-31"/>
+       <use xlink:href="#TeXGyrePagella-Regular-6b" transform="translate(49.999985 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mab3a37b8a8" x="132.853266" y="167.532312" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 2k -->
+      <g transform="translate(128.893501 177.476844) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-32" d="M 102 -19 
+C 576 -6 1056 0 1530 0 
+C 2016 0 2509 -6 2995 -19 
+C 2982 115 2982 179 2982 269 
+C 2982 352 2982 416 2995 557 
+L 781 493 
+L 1946 1728 
+C 2566 2387 2758 2739 2758 3219 
+C 2758 3955 2259 4410 1446 4410 
+C 986 4410 672 4282 358 3962 
+L 250 3091 
+L 435 3091 
+L 518 3386 
+C 621 3757 851 3917 1280 3917 
+C 1830 3917 2182 3571 2182 3027 
+C 2182 2547 1914 2074 1190 1306 
+L 102 147 
+L 102 -19 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-32"/>
+       <use xlink:href="#TeXGyrePagella-Regular-6b" transform="translate(49.999985 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mab3a37b8a8" x="272.241078" y="167.532312" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 8k -->
+      <g transform="translate(268.281313 177.476844) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-38" d="M 192 1018 
+C 192 358 723 -128 1446 -128 
+C 2278 -128 2970 525 2970 1318 
+C 2970 1830 2733 2106 2003 2438 
+C 2586 2835 2790 3104 2790 3488 
+C 2790 4038 2336 4410 1658 4410 
+C 896 4410 339 3923 339 3251 
+C 339 2816 512 2573 1075 2208 
+C 813 2086 704 2016 563 1882 
+C 320 1638 192 1350 192 1018 
+z
+M 646 1069 
+C 646 1536 832 1830 1306 2118 
+L 1818 1888 
+C 2221 1709 2464 1395 2464 1050 
+C 2464 512 2061 90 1542 90 
+C 998 90 646 474 646 1069 
+z
+M 819 3482 
+C 819 3904 1126 4192 1581 4192 
+C 2048 4192 2355 3885 2355 3418 
+C 2355 3053 2195 2803 1779 2534 
+L 1427 2707 
+C 1024 2906 819 3162 819 3482 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-38"/>
+       <use xlink:href="#TeXGyrePagella-Regular-6b" transform="translate(49.999985 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mab3a37b8a8" x="341.934984" y="167.532312" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 16k -->
+      <g transform="translate(336.100219 177.476844) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-36" d="M 205 1581 
+C 205 525 717 -128 1542 -128 
+C 2374 -128 2995 531 2995 1402 
+C 2995 2138 2554 2618 1875 2618 
+C 1498 2618 1261 2464 838 2118 
+C 973 3277 1510 3904 2662 4250 
+L 2662 4301 
+L 2426 4410 
+C 1811 4205 1549 4077 1222 3795 
+C 563 3238 205 2458 205 1581 
+z
+M 787 1408 
+C 787 1632 813 1754 883 1862 
+C 1024 2080 1325 2234 1632 2234 
+C 2118 2234 2445 1811 2445 1178 
+C 2445 512 2118 83 1626 83 
+C 1082 83 787 550 787 1408 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-31"/>
+       <use xlink:href="#TeXGyrePagella-Regular-36" transform="translate(49.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-6b" transform="translate(99.999969 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mab3a37b8a8" x="411.62889" y="167.532312" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 32k -->
+      <g transform="translate(405.794125 177.476844) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-33" d="M 96 979 
+C 230 589 282 358 320 38 
+C 659 -77 941 -128 1178 -128 
+C 1690 -128 2278 160 2630 589 
+C 2848 851 2957 1133 2957 1434 
+C 2957 1741 2829 2010 2598 2170 
+C 2438 2285 2291 2336 1971 2394 
+C 2483 2790 2675 3085 2675 3462 
+C 2675 4032 2202 4410 1491 4410 
+C 1056 4410 768 4288 461 3981 
+L 275 3187 
+L 474 3187 
+L 589 3546 
+C 659 3763 1062 3981 1395 3981 
+C 1811 3981 2150 3642 2150 3238 
+C 2150 2758 1773 2355 1318 2355 
+C 1267 2355 1018 2374 1018 2374 
+L 941 2035 
+L 986 1997 
+C 1229 2106 1350 2138 1523 2138 
+C 2054 2138 2362 1798 2362 1216 
+C 2362 563 1971 134 1376 134 
+C 1082 134 819 230 627 410 
+C 474 550 390 698 269 1043 
+L 96 979 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-33"/>
+       <use xlink:href="#TeXGyrePagella-Regular-32" transform="translate(49.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-6b" transform="translate(99.999969 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_6">
+     <!-- Input length (tokens, log scale) -->
+     <g transform="translate(177.106659 189.908406) scale(0.085 -0.085)">
+      <defs>
+       <path id="TeXGyrePagella-Regular-49" d="M 141 -19 
+C 454 -6 762 0 1075 0 
+C 1389 0 1702 -6 2016 -19 
+L 2016 173 
+L 1709 192 
+C 1414 211 1382 262 1382 768 
+L 1382 3642 
+C 1382 4147 1414 4198 1709 4218 
+L 2016 4237 
+L 2016 4429 
+C 1702 4416 1389 4410 1075 4410 
+C 762 4410 454 4416 141 4429 
+L 141 4237 
+L 448 4218 
+C 742 4198 774 4147 774 3642 
+L 774 768 
+C 774 262 742 211 448 192 
+L 141 173 
+L 141 -19 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-6e" d="M 38 -19 
+C 301 -6 570 0 832 0 
+C 1094 0 1363 -6 1626 -19 
+L 1626 173 
+L 1338 192 
+C 1120 205 1101 250 1101 653 
+L 1101 2010 
+C 1101 2298 1523 2611 1914 2611 
+C 2342 2611 2624 2291 2624 1798 
+L 2624 -19 
+C 2790 -6 2963 0 3130 0 
+C 3309 0 3482 -6 3661 -19 
+L 3661 173 
+L 3398 192 
+C 3181 205 3162 243 3162 653 
+L 3162 1888 
+C 3162 2637 2810 3002 2093 3002 
+C 1856 3002 1722 2957 1587 2842 
+L 1101 2419 
+L 1101 2976 
+L 1043 3002 
+C 717 2867 384 2778 45 2739 
+L 45 2560 
+L 282 2560 
+C 538 2560 563 2515 563 2093 
+L 563 653 
+C 563 250 544 205 326 192 
+L 38 173 
+L 38 -19 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-70" d="M 51 -1606 
+L 51 -1798 
+C 320 -1786 582 -1779 851 -1779 
+C 1120 -1779 1382 -1786 1651 -1798 
+L 1651 -1606 
+L 1357 -1587 
+C 1139 -1574 1120 -1530 1120 -1126 
+L 1120 83 
+C 1312 -32 1517 -77 1805 -77 
+C 1990 -77 2157 -38 2259 26 
+L 2989 499 
+C 3245 666 3546 1325 3546 1734 
+C 3546 2445 2957 3002 2214 3002 
+C 1978 3002 1747 2938 1645 2842 
+L 1120 2362 
+L 1120 2976 
+L 1062 3002 
+C 736 2867 403 2778 64 2739 
+L 64 2560 
+L 301 2560 
+C 557 2560 582 2515 582 2093 
+L 582 -1126 
+C 582 -1530 563 -1574 346 -1587 
+L 51 -1606 
+z
+M 1120 627 
+L 1120 1958 
+C 1120 2048 1152 2118 1235 2227 
+C 1421 2464 1683 2586 2003 2586 
+C 2605 2586 2989 2163 2989 1498 
+C 2989 781 2560 250 1984 250 
+C 1632 250 1370 365 1120 627 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-75" d="M 115 2560 
+L 352 2560 
+C 608 2560 634 2515 634 2093 
+L 634 1018 
+C 634 570 672 371 787 211 
+C 928 19 1171 -77 1536 -77 
+C 1824 -77 2080 13 2253 173 
+L 2682 570 
+C 2682 384 2675 282 2656 -19 
+C 2835 -6 3008 0 3187 0 
+C 3366 0 3539 -6 3718 -19 
+L 3718 173 
+L 3456 192 
+C 3238 205 3219 243 3219 653 
+L 3219 2976 
+L 3162 3002 
+C 2835 2867 2502 2778 2163 2739 
+L 2163 2560 
+L 2400 2560 
+C 2656 2560 2682 2515 2682 2093 
+L 2682 1050 
+C 2682 909 2592 730 2445 582 
+C 2266 403 2061 314 1811 314 
+C 1587 314 1408 384 1306 506 
+C 1216 608 1171 806 1171 1088 
+L 1171 2976 
+L 1114 3002 
+C 787 2867 454 2778 115 2739 
+L 115 2560 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-74" d="M 141 2419 
+L 627 2445 
+L 627 602 
+C 627 128 838 -77 1331 -77 
+C 1478 -77 1632 -45 1670 0 
+L 1978 339 
+L 1894 448 
+C 1734 358 1638 326 1517 326 
+C 1267 326 1165 454 1165 768 
+L 1165 2445 
+L 1984 2445 
+L 2042 2790 
+L 1165 2752 
+L 1165 2995 
+C 1165 3264 1184 3494 1235 3904 
+L 1158 3974 
+C 1005 3878 813 3795 614 3731 
+C 634 3539 640 3418 640 3226 
+L 640 2778 
+L 141 2554 
+L 141 2419 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-20" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-6c" d="M 134 -19 
+C 403 -6 666 0 934 0 
+C 1203 0 1466 -6 1734 -19 
+L 1734 173 
+L 1440 192 
+C 1222 205 1203 250 1203 653 
+L 1203 4595 
+L 1146 4646 
+C 864 4538 653 4486 147 4410 
+L 147 4230 
+L 506 4230 
+C 621 4230 666 4160 666 3968 
+L 666 653 
+C 666 250 646 205 429 192 
+L 134 173 
+L 134 -19 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-65" d="M 166 1402 
+C 166 998 256 653 435 410 
+C 685 70 1120 -128 1600 -128 
+C 1837 -128 2074 -77 2336 38 
+C 2509 109 2643 192 2669 230 
+L 2797 448 
+L 2714 512 
+C 2304 269 2157 211 1882 211 
+C 1466 211 1120 397 941 710 
+C 819 922 774 1101 762 1472 
+L 1696 1472 
+C 2138 1472 2413 1491 2854 1562 
+C 2861 1651 2867 1709 2867 1786 
+C 2867 2522 2394 3002 1677 3002 
+C 1440 3002 1165 2918 902 2765 
+C 378 2464 166 2067 166 1402 
+z
+M 774 1728 
+C 774 2029 800 2170 883 2336 
+C 1018 2618 1293 2790 1600 2790 
+C 1811 2790 1978 2707 2093 2534 
+C 2234 2323 2298 2138 2298 1709 
+L 1581 1690 
+C 1286 1690 1120 1696 774 1728 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-67" d="M 205 -826 
+C 205 -1408 774 -1811 1587 -1811 
+C 2554 -1811 3315 -1203 3315 -422 
+C 3315 38 3008 358 2560 358 
+L 1536 358 
+C 1203 358 1050 435 1050 608 
+C 1050 691 1101 762 1267 902 
+C 1306 934 1318 947 1344 973 
+C 1408 966 1446 960 1498 960 
+C 1773 960 2112 1082 2374 1267 
+C 2662 1478 2803 1734 2803 2074 
+C 2803 2202 2784 2285 2733 2419 
+L 3322 2419 
+L 3482 2682 
+L 3456 2758 
+L 2547 2733 
+C 2310 2925 2080 3002 1766 3002 
+C 1485 3002 1158 2912 896 2758 
+C 538 2554 352 2240 352 1850 
+C 352 1376 646 1050 1120 998 
+L 614 608 
+C 550 512 518 429 518 333 
+C 518 154 634 51 941 -38 
+L 384 -339 
+C 294 -390 205 -627 205 -826 
+z
+M 691 -813 
+C 691 -525 858 -269 1114 -154 
+C 1216 -109 1395 -90 1837 -90 
+C 2560 -90 2810 -237 2810 -653 
+C 2810 -1203 2304 -1613 1632 -1613 
+C 1075 -1613 691 -1286 691 -813 
+z
+M 890 2003 
+C 890 2496 1126 2784 1536 2784 
+C 1971 2784 2266 2426 2266 1882 
+C 2266 1466 1997 1178 1606 1178 
+C 1178 1178 890 1510 890 2003 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-68" d="M 38 -19 
+C 301 -6 570 0 832 0 
+C 1094 0 1363 -6 1626 -19 
+L 1626 173 
+L 1338 192 
+C 1120 205 1101 250 1101 653 
+L 1101 2010 
+C 1101 2298 1523 2611 1914 2611 
+C 2342 2611 2624 2291 2624 1798 
+L 2624 -19 
+C 2790 -6 2963 0 3130 0 
+C 3309 0 3482 -6 3661 -19 
+L 3661 173 
+L 3398 192 
+C 3181 205 3162 243 3162 653 
+L 3162 1888 
+C 3162 2637 2810 3002 2093 3002 
+C 1856 3002 1722 2957 1587 2842 
+L 1101 2419 
+L 1101 4595 
+L 1043 4646 
+C 762 4538 550 4486 45 4410 
+L 45 4230 
+L 403 4230 
+C 518 4230 563 4160 563 3968 
+L 563 653 
+C 563 250 544 205 326 192 
+L 38 173 
+L 38 -19 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-28" d="M 794 1344 
+C 794 320 1331 -678 2214 -1562 
+C 2234 -1523 2259 -1491 2291 -1459 
+C 2323 -1427 2355 -1402 2394 -1382 
+C 1581 -570 1203 403 1203 1344 
+L 1203 1856 
+C 1203 2797 1581 3770 2394 4582 
+C 2355 4602 2323 4627 2291 4659 
+C 2259 4691 2234 4723 2214 4762 
+C 1331 3878 794 2880 794 1856 
+L 794 1344 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-6f" d="M 205 1389 
+C 205 486 774 -128 1600 -128 
+C 2586 -128 3290 557 3290 1517 
+C 3290 2381 2662 3002 1786 3002 
+C 851 3002 205 2342 205 1389 
+z
+M 800 1606 
+C 800 2374 1107 2790 1670 2790 
+C 2259 2790 2694 2150 2694 1280 
+C 2694 544 2368 83 1850 83 
+C 1222 83 800 698 800 1606 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-73" d="M 192 26 
+C 525 -83 774 -128 1069 -128 
+C 1907 -128 2502 320 2502 947 
+C 2502 1146 2451 1293 2323 1421 
+C 2157 1587 1946 1658 1382 1766 
+C 858 1869 685 1997 685 2291 
+C 685 2611 909 2790 1299 2790 
+C 1728 2790 2054 2566 2054 2266 
+L 2054 2118 
+L 2234 2118 
+C 2240 2490 2246 2643 2266 2842 
+C 1926 2957 1696 3002 1434 3002 
+C 691 3002 237 2650 237 2074 
+C 237 1766 378 1549 672 1414 
+C 845 1338 1184 1235 1619 1139 
+C 1907 1075 2029 941 2029 698 
+C 2029 352 1709 109 1254 109 
+C 787 109 454 333 454 653 
+L 454 915 
+L 262 915 
+C 262 474 243 282 192 26 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-2c" d="M 102 -922 
+L 192 -992 
+L 454 -870 
+C 973 -198 1216 205 1395 698 
+L 1306 787 
+C 1133 730 1018 691 678 595 
+C 634 109 474 -307 102 -922 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-63" d="M 166 1344 
+C 166 480 774 -128 1632 -128 
+C 1965 -128 2445 -6 2509 90 
+L 2643 294 
+L 2579 390 
+C 2342 262 2138 205 1907 205 
+C 1197 205 730 755 730 1600 
+C 730 2285 1050 2669 1626 2669 
+C 1907 2669 2214 2541 2330 2381 
+L 2374 1990 
+L 2554 1990 
+C 2554 2285 2586 2547 2643 2778 
+C 2387 2931 2163 3002 1901 3002 
+C 1594 3002 1235 2880 851 2637 
+C 403 2355 166 1907 166 1344 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-61" d="M 205 710 
+C 205 211 506 -77 1011 -77 
+C 1126 -77 1235 -58 1280 -26 
+L 2074 525 
+L 2042 -19 
+C 2208 -6 2374 0 2541 0 
+C 2701 0 2854 -6 3014 -19 
+L 3014 173 
+L 2765 186 
+C 2611 192 2586 243 2586 557 
+L 2586 1728 
+C 2586 2662 2317 3002 1574 3002 
+C 1299 3002 1043 2931 800 2784 
+L 461 2579 
+L 461 2163 
+L 627 2118 
+L 710 2317 
+C 838 2618 909 2662 1203 2662 
+C 1805 2662 2054 2426 2074 1843 
+L 1440 1728 
+C 570 1568 205 1267 205 710 
+z
+M 755 800 
+C 755 1037 883 1261 1075 1382 
+C 1235 1478 1587 1568 2074 1638 
+L 2074 794 
+C 1888 531 1485 288 1235 288 
+C 979 288 755 525 755 800 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-29" d="M 525 -1382 
+C 563 -1402 595 -1427 627 -1459 
+C 659 -1491 685 -1523 704 -1562 
+C 1587 -678 2125 320 2125 1344 
+L 2125 1856 
+C 2125 2880 1587 3878 704 4762 
+C 685 4723 659 4691 627 4659 
+C 595 4627 563 4602 525 4582 
+C 1338 3770 1715 2797 1715 1856 
+L 1715 1344 
+C 1715 403 1338 -570 525 -1382 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#TeXGyrePagella-Regular-49"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(33.699997 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-70" transform="translate(91.899994 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-75" transform="translate(151.999985 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(212.299973 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(244.899963 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(269.899948 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(298.999939 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(346.899933 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-67" transform="translate(405.09993 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(460.699921 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(493.299911 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(551.499908 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-28" transform="translate(576.499893 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(622.099884 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(654.699875 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6b" transform="translate(709.299866 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(764.899857 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(812.79985 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(870.999847 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-2c" transform="translate(913.399841 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(938.399826 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(963.399811 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(992.499802 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-67" transform="translate(1047.099792 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1102.699783 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(1127.699768 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-63" transform="translate(1170.099762 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(1214.499756 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(1264.499741 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(1293.599731 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-29" transform="translate(1341.499725 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 43.205703 165.737252 
+L 428.907927 165.737252 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #e3e5e8; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <defs>
+       <path id="ma32f898863" d="M 0 0 
+L -2.5 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma32f898863" x="43.205703" y="165.737252" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- +120% -->
+      <g transform="translate(15.455703 168.459518) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-2b" d="M 512 1408 
+L 2240 1408 
+L 2240 -320 
+C 2304 -307 2368 -301 2432 -301 
+C 2496 -301 2560 -307 2624 -320 
+L 2624 1408 
+L 4352 1408 
+C 4339 1472 4333 1536 4333 1600 
+C 4333 1664 4339 1728 4352 1792 
+L 2624 1792 
+L 2624 3520 
+C 2560 3507 2496 3501 2432 3501 
+C 2368 3501 2304 3507 2240 3520 
+L 2240 1792 
+L 512 1792 
+C 525 1728 531 1664 531 1600 
+C 531 1536 525 1472 512 1408 
+z
+" transform="scale(0.015625)"/>
+        <path id="TeXGyrePagella-Regular-30" d="M 186 2074 
+C 186 1325 320 678 544 365 
+C 768 51 1126 -128 1523 -128 
+C 2490 -128 2976 704 2976 2342 
+C 2976 3744 2560 4410 1683 4410 
+C 691 4410 186 3622 186 2074 
+z
+M 723 2304 
+C 723 3654 960 4186 1568 4186 
+C 2189 4186 2438 3558 2438 2022 
+C 2438 659 2195 96 1606 96 
+C 986 96 723 742 723 2304 
+z
+" transform="scale(0.015625)"/>
+        <path id="TeXGyrePagella-Regular-25" d="M 250 3341 
+C 250 2771 666 2355 1235 2355 
+C 1830 2355 2272 2810 2272 3424 
+C 2272 3987 1856 4410 1299 4410 
+C 691 4410 250 3962 250 3341 
+z
+M 710 3366 
+C 710 3917 928 4262 1280 4262 
+C 1606 4262 1811 3936 1811 3411 
+C 1811 2861 1587 2502 1242 2502 
+C 902 2502 710 2816 710 3366 
+z
+M 1344 -128 
+L 1600 -128 
+L 3942 4538 
+L 3686 4538 
+L 1344 -128 
+z
+M 3110 986 
+C 3110 416 3526 0 4096 0 
+C 4691 0 5133 454 5133 1069 
+C 5133 1632 4717 2054 4160 2054 
+C 3552 2054 3110 1606 3110 986 
+z
+M 3571 1011 
+C 3571 1562 3789 1907 4141 1907 
+C 4467 1907 4672 1581 4672 1056 
+C 4672 506 4448 147 4102 147 
+C 3763 147 3571 461 3571 1011 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-2b"/>
+       <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(75.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-32" transform="translate(125.999969 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(175.999954 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(225.999939 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 43.205703 129.836047 
+L 428.907927 129.836047 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #e3e5e8; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#ma32f898863" x="43.205703" y="129.836047" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- +140% -->
+      <g transform="translate(15.455703 132.558313) scale(0.075 -0.075)">
+       <defs>
+        <path id="TeXGyrePagella-Regular-34" d="M 13 1306 
+L 83 1158 
+L 1792 1158 
+L 1792 678 
+C 1792 294 1722 205 1408 192 
+L 1011 173 
+L 1011 -19 
+C 1357 -6 1696 0 2042 0 
+C 2368 0 2694 -6 3021 -19 
+L 3021 173 
+L 2714 192 
+C 2400 211 2330 294 2330 678 
+L 2330 1158 
+C 2707 1158 2842 1152 3021 1133 
+L 3021 1587 
+C 3021 1587 2707 1568 2502 1568 
+L 2330 1568 
+L 2330 2458 
+C 2330 3597 2342 4147 2374 4410 
+L 2298 4442 
+L 1824 4269 
+L 13 1306 
+z
+M 416 1568 
+L 1792 3821 
+L 1792 1568 
+L 416 1568 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyrePagella-Regular-2b"/>
+       <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(75.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-34" transform="translate(125.999969 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(175.999954 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(225.999939 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 43.205703 93.934843 
+L 428.907927 93.934843 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #e3e5e8; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#ma32f898863" x="43.205703" y="93.934843" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- +160% -->
+      <g transform="translate(15.455703 96.657108) scale(0.075 -0.075)">
+       <use xlink:href="#TeXGyrePagella-Regular-2b"/>
+       <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(75.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-36" transform="translate(125.999969 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(175.999954 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(225.999939 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 43.205703 58.033638 
+L 428.907927 58.033638 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #e3e5e8; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#ma32f898863" x="43.205703" y="58.033638" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- +180% -->
+      <g transform="translate(15.455703 60.755903) scale(0.075 -0.075)">
+       <use xlink:href="#TeXGyrePagella-Regular-2b"/>
+       <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(75.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-38" transform="translate(125.999969 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(175.999954 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(225.999939 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 43.205703 22.132433 
+L 428.907927 22.132433 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #e3e5e8; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#ma32f898863" x="43.205703" y="22.132433" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- +200% -->
+      <g transform="translate(15.455703 24.854699) scale(0.075 -0.075)">
+       <use xlink:href="#TeXGyrePagella-Regular-2b"/>
+       <use xlink:href="#TeXGyrePagella-Regular-32" transform="translate(75.999985 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(125.999969 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(175.999954 0)"/>
+       <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(225.999939 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_12">
+     <!-- Throughput vs. AR -->
+     <g transform="translate(9.050469 129.552117) rotate(-90) scale(0.085 -0.085)">
+      <defs>
+       <path id="TeXGyrePagella-Regular-54" d="M 115 4429 
+C 147 4064 160 3814 160 3398 
+L 358 3398 
+L 384 3904 
+C 390 4058 461 4115 640 4115 
+L 1632 4115 
+C 1651 3898 1658 3750 1658 3475 
+L 1658 768 
+C 1658 262 1626 211 1331 192 
+L 1024 173 
+L 1024 -19 
+C 1338 -6 1645 0 1958 0 
+C 2272 0 2586 -6 2899 -19 
+L 2899 173 
+L 2592 192 
+C 2298 211 2266 262 2266 768 
+L 2266 3475 
+C 2266 3763 2272 3904 2291 4115 
+L 3283 4115 
+C 3462 4115 3533 4058 3539 3904 
+L 3565 3398 
+L 3763 3398 
+C 3763 3814 3776 4064 3808 4429 
+L 2426 4410 
+L 1414 4410 
+L 115 4429 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-72" d="M 134 -19 
+C 397 -6 659 0 922 0 
+C 1229 0 1530 -6 1837 -19 
+L 1837 173 
+L 1504 192 
+C 1216 211 1203 230 1203 653 
+L 1203 1754 
+C 1203 2138 1459 2458 1773 2458 
+C 1965 2458 2099 2368 2202 2163 
+L 2336 2163 
+L 2394 2931 
+C 2323 2976 2208 3002 2093 3002 
+C 1901 3002 1696 2899 1562 2739 
+L 1203 2317 
+L 1203 2976 
+L 1146 3002 
+C 819 2867 486 2778 147 2739 
+L 147 2560 
+L 384 2560 
+C 640 2560 666 2515 666 2093 
+L 666 653 
+C 666 250 646 205 429 192 
+L 134 173 
+L 134 -19 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-76" d="M 38 2758 
+L 256 2746 
+C 371 2739 390 2682 454 2534 
+L 1555 -45 
+L 1875 -45 
+C 1914 166 2010 365 2138 653 
+L 2893 2317 
+C 3040 2643 3123 2739 3251 2746 
+L 3450 2758 
+L 3450 2938 
+C 3251 2925 3046 2918 2848 2918 
+C 2650 2918 2445 2925 2246 2938 
+L 2246 2758 
+L 2509 2746 
+C 2714 2733 2714 2547 2541 2112 
+L 2272 1434 
+L 1875 538 
+L 1114 2381 
+C 1043 2560 1011 2739 1216 2746 
+L 1530 2758 
+L 1530 2938 
+C 1280 2925 1030 2918 781 2918 
+C 531 2918 288 2925 38 2938 
+L 38 2758 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-2e" d="M 429 339 
+C 429 147 602 -32 787 -32 
+C 992 -32 1171 141 1171 339 
+C 1171 531 992 710 794 710 
+C 602 710 429 531 429 339 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-41" d="M 96 -19 
+C 326 -6 563 0 794 0 
+C 1050 0 1312 -6 1568 -19 
+L 1568 173 
+L 1331 192 
+C 1107 211 1024 256 1024 358 
+C 1024 442 1114 717 1248 1037 
+L 1427 1466 
+L 3270 1466 
+L 3565 730 
+C 3674 461 3699 378 3699 320 
+C 3699 250 3597 205 3437 192 
+L 3136 173 
+L 3136 -19 
+C 3430 -6 3731 0 4026 0 
+C 4294 0 4570 -6 4838 -19 
+L 4838 173 
+L 4621 192 
+C 4454 205 4384 326 4160 845 
+L 2611 4480 
+L 2406 4480 
+C 2406 4480 2336 4262 2093 3718 
+L 678 506 
+C 595 320 474 205 333 192 
+L 96 173 
+L 96 -19 
+z
+M 1536 1722 
+L 2349 3629 
+L 3155 1722 
+L 1536 1722 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyrePagella-Regular-52" d="M 141 -19 
+C 454 -6 762 0 1075 0 
+C 1389 0 1702 -6 2016 -19 
+L 2016 173 
+L 1709 192 
+C 1414 211 1382 262 1382 768 
+L 1382 4109 
+C 1600 4160 1792 4186 2010 4186 
+C 2675 4186 3046 3878 3046 3334 
+C 3046 2746 2579 2374 1837 2374 
+L 1651 2374 
+L 1651 2272 
+C 1792 2118 1843 2048 1946 1907 
+L 3123 326 
+L 3386 -19 
+C 3533 -6 3674 0 3821 0 
+C 3974 0 4128 -6 4282 -19 
+L 4282 173 
+C 4077 192 3974 230 3891 339 
+L 2438 2234 
+C 2797 2323 2963 2394 3174 2541 
+C 3507 2778 3686 3098 3686 3469 
+C 3686 4083 3270 4429 2438 4429 
+C 2054 4429 1677 4410 1293 4410 
+C 922 4410 557 4416 186 4429 
+L 186 4237 
+L 448 4218 
+C 742 4198 774 4141 774 3642 
+L 774 768 
+C 774 262 742 211 448 192 
+L 141 173 
+L 141 -19 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#TeXGyrePagella-Regular-54"/>
+      <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(61.299988 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-72" transform="translate(119.499985 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(158.999969 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-75" transform="translate(213.59996 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-67" transform="translate(273.899948 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(329.499939 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-70" transform="translate(387.699936 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-75" transform="translate(447.799927 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(508.099915 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(540.699905 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-76" transform="translate(565.69989 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(622.199875 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-2e" transform="translate(664.599869 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(689.599854 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-41" transform="translate(714.599838 0)"/>
+      <use xlink:href="#TeXGyrePagella-Regular-52" transform="translate(792.399826 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 63.15936 75.98424 
+L 132.853266 75.98424 
+L 272.241078 75.98424 
+L 341.934984 111.885445 
+L 411.62889 129.836047 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke-dasharray: 6.4,3.2; stroke-dashoffset: 0; stroke: #bcbfc6; stroke-width: 1.6"/>
+    <defs>
+     <path id="md704995271" d="M 0 1.6 
+C 0.424325 1.6 0.831328 1.431414 1.131371 1.131371 
+C 1.431414 0.831328 1.6 0.424325 1.6 0 
+C 1.6 -0.424325 1.431414 -0.831328 1.131371 -1.131371 
+C 0.831328 -1.431414 0.424325 -1.6 0 -1.6 
+C -0.424325 -1.6 -0.831328 -1.431414 -1.131371 -1.131371 
+C -1.431414 -0.831328 -1.6 -0.424325 -1.6 0 
+C -1.6 0.424325 -1.431414 0.831328 -1.131371 1.131371 
+C -0.831328 1.431414 -0.424325 1.6 0 1.6 
+z
+" style="stroke: #bcbfc6"/>
+    </defs>
+    <g clip-path="url(#p0a5ad590e9)">
+     <use xlink:href="#md704995271" x="63.15936" y="75.98424" style="fill: #bcbfc6; stroke: #bcbfc6"/>
+     <use xlink:href="#md704995271" x="132.853266" y="75.98424" style="fill: #bcbfc6; stroke: #bcbfc6"/>
+     <use xlink:href="#md704995271" x="272.241078" y="75.98424" style="fill: #bcbfc6; stroke: #bcbfc6"/>
+     <use xlink:href="#md704995271" x="341.934984" y="111.885445" style="fill: #bcbfc6; stroke: #bcbfc6"/>
+     <use xlink:href="#md704995271" x="411.62889" y="129.836047" style="fill: #bcbfc6; stroke: #bcbfc6"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 43.205703 167.532312 
+L 43.205703 18.542312 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 43.205703 167.532312 
+L 428.907927 167.532312 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <!-- Axis starts at +120%, not at AR -->
+    <g style="fill: #7d8496" transform="translate(52.565671 159.283039) scale(0.07 -0.07)">
+     <defs>
+      <path id="TeXGyrePagella-Regular-78" d="M 128 0 
+L 678 0 
+C 678 0 723 147 1062 602 
+L 1536 1229 
+L 2387 -19 
+C 2515 -6 2650 0 2778 0 
+C 2912 0 3040 -6 3174 -19 
+L 3174 173 
+L 3014 192 
+C 2938 198 2861 250 2790 346 
+L 1843 1626 
+L 2752 2688 
+C 2790 2733 2861 2758 2970 2758 
+L 3059 2758 
+L 3059 2938 
+L 2534 2938 
+L 1741 1818 
+L 1254 2560 
+C 1158 2701 1088 2784 870 3002 
+L 128 2874 
+L 160 2707 
+L 294 2694 
+C 410 2682 550 2598 614 2509 
+L 1382 1395 
+L 429 269 
+C 384 211 301 173 237 173 
+L 128 173 
+L 128 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Regular-69" d="M 134 -19 
+C 403 -6 666 0 934 0 
+C 1203 0 1466 -6 1734 -19 
+L 1734 173 
+L 1440 192 
+C 1222 205 1203 250 1203 653 
+L 1203 2976 
+L 1146 3002 
+C 819 2867 486 2778 147 2739 
+L 147 2560 
+L 384 2560 
+C 640 2560 666 2515 666 2093 
+L 666 653 
+C 666 250 646 205 429 192 
+L 134 173 
+L 134 -19 
+z
+M 614 3789 
+C 614 3597 742 3469 934 3469 
+C 1126 3469 1254 3597 1254 3789 
+C 1254 3974 1126 4109 941 4109 
+C 742 4109 614 3981 614 3789 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyrePagella-Regular-41"/>
+     <use xlink:href="#TeXGyrePagella-Regular-78" transform="translate(77.799988 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-69" transform="translate(129.399979 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(158.099976 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(200.499969 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(225.499954 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(267.899948 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(300.499939 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-72" transform="translate(350.499924 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(389.999908 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(422.599899 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(464.999893 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(489.999878 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(539.999863 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(572.599854 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-2b" transform="translate(597.599838 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(673.599823 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-32" transform="translate(723.599808 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(773.599792 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(823.599777 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-2c" transform="translate(907.599762 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(932.599747 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(957.599731 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(1015.799728 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(1070.399719 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1102.99971 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(1127.999695 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(1177.99968 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1210.59967 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-41" transform="translate(1235.599655 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-52" transform="translate(1313.399643 0)"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <path d="M 63.15936 93.934843 
+L 132.853266 93.934843 
+L 272.241078 40.083035 
+L 341.934984 93.934843 
+L 411.62889 129.836047 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #898e99; stroke-width: 1.6; stroke-linecap: square"/>
+    <defs>
+     <path id="mf431aa0189" d="M 0 1.6 
+C 0.424325 1.6 0.831328 1.431414 1.131371 1.131371 
+C 1.431414 0.831328 1.6 0.424325 1.6 0 
+C 1.6 -0.424325 1.431414 -0.831328 1.131371 -1.131371 
+C 0.831328 -1.431414 0.424325 -1.6 0 -1.6 
+C -0.424325 -1.6 -0.831328 -1.431414 -1.131371 -1.131371 
+C -1.431414 -0.831328 -1.6 -0.424325 -1.6 0 
+C -1.6 0.424325 -1.431414 0.831328 -1.131371 1.131371 
+C -0.831328 1.431414 -0.424325 1.6 0 1.6 
+z
+" style="stroke: #898e99"/>
+    </defs>
+    <g clip-path="url(#p0a5ad590e9)">
+     <use xlink:href="#mf431aa0189" x="63.15936" y="93.934843" style="fill: #898e99; stroke: #898e99"/>
+     <use xlink:href="#mf431aa0189" x="132.853266" y="93.934843" style="fill: #898e99; stroke: #898e99"/>
+     <use xlink:href="#mf431aa0189" x="272.241078" y="40.083035" style="fill: #898e99; stroke: #898e99"/>
+     <use xlink:href="#mf431aa0189" x="341.934984" y="93.934843" style="fill: #898e99; stroke: #898e99"/>
+     <use xlink:href="#mf431aa0189" x="411.62889" y="129.836047" style="fill: #898e99; stroke: #898e99"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- Uno-Plus +140% -->
+    <g style="fill: #4f46e5" transform="translate(420.62889 124.637969) scale(0.078 -0.078)">
+     <defs>
+      <path id="TeXGyrePagella-Bold-55" d="M 166 4122 
+L 403 4102 
+C 691 4077 710 4038 710 3475 
+L 710 1133 
+C 710 371 1402 -109 2502 -109 
+C 3731 -109 4320 448 4320 1606 
+L 4320 3475 
+C 4320 4038 4339 4077 4627 4102 
+L 4864 4122 
+L 4864 4358 
+C 4621 4346 4378 4339 4134 4339 
+C 3891 4339 3642 4346 3398 4358 
+L 3398 4122 
+L 3635 4102 
+C 3923 4077 3942 4038 3942 3475 
+L 3942 1933 
+C 3942 1254 3859 915 3642 691 
+C 3462 506 3168 416 2739 416 
+C 2304 416 2016 512 1843 717 
+C 1670 922 1613 1222 1613 1888 
+L 1613 3475 
+C 1613 4038 1632 4077 1920 4102 
+L 2157 4122 
+L 2157 4358 
+C 1824 4346 1491 4339 1158 4339 
+C 826 4339 499 4346 166 4358 
+L 166 4122 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-6e" d="M 154 -19 
+C 429 -6 704 0 979 0 
+C 1267 0 1555 -6 1843 -19 
+L 1843 218 
+L 1619 230 
+C 1421 243 1389 294 1389 640 
+L 1389 2029 
+C 1389 2253 1651 2464 1933 2464 
+C 2355 2464 2534 2240 2534 1728 
+L 2534 -19 
+C 2726 -6 2918 0 3110 0 
+C 3328 0 3539 -6 3757 -19 
+L 3757 218 
+L 3546 230 
+C 3347 243 3315 294 3315 640 
+L 3315 1830 
+C 3315 2323 3258 2566 3091 2746 
+C 2925 2918 2662 3014 2349 3014 
+C 2157 3014 2003 2976 1901 2893 
+L 1389 2496 
+L 1389 2976 
+L 1350 3014 
+C 685 2797 506 2758 154 2739 
+L 154 2509 
+L 442 2490 
+C 589 2477 608 2419 608 2042 
+L 608 640 
+C 608 294 576 243 378 230 
+L 154 218 
+L 154 -19 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-6f" d="M 256 1434 
+C 256 448 781 -109 1709 -109 
+C 2733 -109 3309 474 3309 1510 
+C 3309 2483 2784 3014 1837 3014 
+C 819 3014 256 2451 256 1434 
+z
+M 1126 1587 
+C 1126 2362 1318 2707 1760 2707 
+C 2221 2707 2438 2253 2438 1312 
+C 2438 531 2259 198 1824 198 
+C 1363 198 1126 666 1126 1587 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-2d" d="M 102 1299 
+L 154 1248 
+L 1824 1248 
+C 1856 1427 1926 1658 2029 1888 
+L 1971 1952 
+L 320 1952 
+C 256 1728 179 1517 102 1299 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-50" d="M 250 -19 
+C 582 -6 915 0 1248 0 
+C 1600 0 1952 -6 2304 -19 
+L 2304 237 
+L 2003 256 
+C 1709 275 1696 301 1696 864 
+L 1696 3981 
+C 1792 4019 1907 4038 2080 4038 
+C 2611 4038 2880 3750 2880 3181 
+C 2880 2669 2624 2336 2221 2336 
+L 2106 2336 
+L 1990 2336 
+L 1990 2086 
+C 2112 2067 2234 2042 2362 2042 
+C 3187 2042 3802 2624 3802 3398 
+C 3802 4038 3136 4358 2592 4358 
+C 2182 4358 1766 4339 1357 4339 
+C 986 4339 621 4346 250 4358 
+L 250 4122 
+L 486 4102 
+C 774 4077 794 4038 794 3475 
+L 794 864 
+C 794 294 787 282 486 256 
+L 250 237 
+L 250 -19 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-6c" d="M 154 4102 
+L 493 4083 
+C 634 4077 659 4013 659 3635 
+L 659 640 
+C 659 294 627 243 429 230 
+L 205 218 
+L 205 -19 
+C 480 -6 755 0 1030 0 
+C 1318 0 1606 -6 1894 -19 
+L 1894 218 
+L 1670 230 
+C 1472 243 1440 294 1440 640 
+L 1440 4570 
+L 1389 4608 
+L 928 4467 
+C 742 4410 525 4371 154 4333 
+L 154 4102 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-75" d="M 160 2509 
+L 448 2490 
+C 595 2477 614 2419 614 2042 
+L 614 896 
+C 614 250 960 -109 1581 -109 
+C 1766 -109 1926 -58 2022 38 
+L 2509 512 
+L 2477 -19 
+C 2682 -6 2880 0 3085 0 
+C 3302 0 3514 -6 3731 -19 
+L 3731 218 
+L 3520 230 
+C 3315 243 3290 294 3290 640 
+L 3290 2976 
+L 3226 3014 
+L 2778 2874 
+C 2566 2810 2451 2790 2054 2739 
+L 2054 2509 
+L 2342 2490 
+C 2490 2477 2509 2419 2509 2042 
+L 2509 1043 
+C 2509 723 2234 467 1894 467 
+C 1530 467 1395 691 1395 1306 
+L 1395 2976 
+L 1331 3014 
+L 883 2874 
+C 672 2810 563 2790 160 2739 
+L 160 2509 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-73" d="M 250 70 
+C 621 -58 902 -109 1242 -109 
+C 2048 -109 2592 333 2592 992 
+C 2592 1453 2355 1690 1779 1818 
+L 1254 1933 
+C 1005 1990 902 2086 902 2291 
+C 902 2547 1114 2707 1466 2707 
+C 1728 2707 2003 2586 2022 2458 
+L 2086 2086 
+L 2317 2086 
+L 2368 2867 
+C 2118 2976 1920 3014 1581 3014 
+C 717 3014 250 2669 250 2029 
+C 250 1606 480 1338 928 1229 
+L 1478 1094 
+C 1773 1024 1882 915 1882 691 
+C 1882 390 1658 198 1293 198 
+C 992 198 774 294 576 531 
+L 544 973 
+L 294 973 
+L 250 70 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-20" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-2b" d="M 512 1312 
+L 2144 1312 
+L 2144 -320 
+C 2240 -307 2336 -301 2432 -301 
+C 2528 -301 2624 -307 2720 -320 
+L 2720 1312 
+L 4352 1312 
+C 4339 1408 4333 1504 4333 1600 
+C 4333 1696 4339 1792 4352 1888 
+L 2720 1888 
+L 2720 3520 
+C 2624 3507 2528 3501 2432 3501 
+C 2336 3501 2240 3507 2144 3520 
+L 2144 1888 
+L 512 1888 
+C 525 1792 531 1696 531 1600 
+C 531 1504 525 1408 512 1312 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-31" d="M 224 3642 
+C 224 3482 250 3360 314 3194 
+L 1210 3610 
+C 1325 3661 1306 3514 1306 3373 
+L 1306 538 
+C 1306 352 1184 250 941 237 
+L 480 218 
+L 480 -19 
+C 915 -6 1344 0 1779 0 
+C 2157 0 2534 -6 2912 -19 
+L 2912 218 
+L 2515 237 
+C 2272 250 2150 346 2150 538 
+L 2150 2598 
+C 2150 3104 2163 3507 2214 4224 
+L 2138 4288 
+C 1357 3981 621 3731 224 3642 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-34" d="M 77 1306 
+L 122 1056 
+L 1683 1056 
+L 1683 710 
+C 1683 416 1555 250 1318 237 
+L 909 218 
+L 909 -19 
+C 1286 -6 1664 0 2042 0 
+C 2368 0 2701 -6 3027 -19 
+L 3027 218 
+L 2797 237 
+C 2554 256 2432 416 2432 710 
+L 2432 1056 
+L 3002 1056 
+L 3002 1562 
+L 2995 1581 
+L 2432 1581 
+L 2432 2381 
+L 2470 4224 
+L 2426 4301 
+L 1645 4128 
+C 896 3034 442 2214 77 1306 
+z
+M 525 1581 
+C 614 1779 704 1984 806 2176 
+L 1203 2918 
+C 1498 3462 1434 3302 1683 3706 
+L 1683 1581 
+L 525 1581 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-30" d="M 211 1933 
+C 211 506 614 -109 1549 -109 
+C 2547 -109 2995 614 2995 2227 
+C 2995 2912 2918 3341 2733 3667 
+C 2528 4032 2170 4224 1702 4224 
+C 1139 4224 762 4019 518 3590 
+C 301 3213 211 2714 211 1933 
+z
+M 979 2381 
+C 979 3085 1024 3411 1152 3648 
+C 1248 3821 1389 3904 1568 3904 
+C 1754 3904 1907 3789 2010 3571 
+C 2138 3296 2227 2470 2227 1613 
+C 2227 704 2016 211 1632 211 
+C 1440 211 1286 326 1184 544 
+C 1056 819 979 1523 979 2381 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Bold-25" d="M 390 3424 
+C 390 2835 845 2381 1434 2381 
+C 2029 2381 2477 2835 2477 3430 
+C 2477 4032 2035 4480 1446 4480 
+C 826 4480 390 4045 390 3424 
+z
+M 1030 3450 
+C 1030 4000 1165 4275 1440 4275 
+C 1702 4275 1837 3994 1837 3430 
+C 1837 2854 1709 2586 1434 2586 
+C 1158 2586 1030 2854 1030 3450 
+z
+M 1498 -58 
+L 1811 -58 
+L 4154 4570 
+L 3840 4570 
+L 1498 -58 
+z
+M 3213 1043 
+C 3213 454 3667 0 4256 0 
+C 4851 0 5299 454 5299 1050 
+C 5299 1651 4858 2099 4269 2099 
+C 3648 2099 3213 1664 3213 1043 
+z
+M 3853 1069 
+C 3853 1619 3987 1894 4262 1894 
+C 4525 1894 4659 1613 4659 1050 
+C 4659 474 4531 205 4256 205 
+C 3981 205 3853 474 3853 1069 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyrePagella-Bold-55"/>
+     <use xlink:href="#TeXGyrePagella-Bold-6e" transform="translate(77.799988 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-6f" transform="translate(138.899979 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-2d" transform="translate(194.499969 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-50" transform="translate(227.799957 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-6c" transform="translate(288.899948 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-75" transform="translate(322.199936 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-73" transform="translate(383.299927 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-20" transform="translate(427.699921 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-2b" transform="translate(452.699905 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-31" transform="translate(528.69989 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-34" transform="translate(578.699875 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-30" transform="translate(628.69986 0)"/>
+     <use xlink:href="#TeXGyrePagella-Bold-25" transform="translate(678.699844 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- DFlash2 +140% -->
+    <g style="fill: #2b2f38" transform="translate(420.62889 135.571547) scale(0.078 -0.078)">
+     <defs>
+      <path id="TeXGyrePagella-Regular-44" d="M 141 4237 
+L 397 4218 
+C 691 4198 723 4141 723 3642 
+L 723 608 
+C 723 422 666 282 563 230 
+L 365 128 
+L 365 -19 
+C 659 -6 960 0 1254 0 
+C 1562 0 1875 -19 2182 -19 
+C 3002 -19 3616 192 4064 634 
+C 4525 1088 4806 1779 4806 2464 
+C 4806 3654 3923 4429 2573 4429 
+C 2202 4429 1830 4410 1459 4410 
+C 1018 4410 582 4416 141 4429 
+L 141 4237 
+z
+M 1331 314 
+L 1331 4122 
+C 1498 4154 1722 4173 2042 4173 
+C 2752 4173 3328 4045 3667 3706 
+C 3974 3398 4122 2938 4122 2298 
+C 4122 1581 3904 1030 3482 685 
+C 3098 371 2714 262 1990 262 
+C 1696 262 1498 275 1331 314 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Regular-46" d="M 141 -19 
+C 454 -6 762 0 1075 0 
+C 1389 0 1702 -6 2016 -19 
+L 2016 173 
+L 1709 192 
+C 1414 211 1382 262 1382 768 
+L 1382 2093 
+L 2406 2112 
+C 2688 2112 2810 2086 2854 1875 
+C 2880 1734 2886 1498 2886 1498 
+L 3078 1498 
+C 3066 1734 3059 1971 3059 2208 
+C 3059 2458 3066 2701 3078 2950 
+L 2886 2950 
+L 2854 2618 
+C 2835 2400 2675 2374 2394 2374 
+C 2048 2374 1664 2381 1382 2400 
+L 1382 4109 
+C 1574 4154 1690 4160 2067 4160 
+C 2374 4160 2733 4122 2931 4070 
+C 3085 4032 3104 4000 3104 3853 
+L 3104 3437 
+L 3328 3437 
+C 3328 3821 3360 4128 3430 4410 
+L 2650 4429 
+C 2189 4416 1728 4410 1267 4410 
+C 890 4410 518 4416 141 4429 
+L 141 4237 
+L 448 4218 
+C 742 4198 774 4147 774 3642 
+L 774 768 
+C 774 262 742 211 448 192 
+L 141 173 
+L 141 -19 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyrePagella-Regular-44"/>
+     <use xlink:href="#TeXGyrePagella-Regular-46" transform="translate(77.399994 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(132.999985 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(162.099976 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(212.09996 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(254.499954 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-32" transform="translate(312.699951 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(362.699936 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-2b" transform="translate(387.699921 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(463.699905 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-34" transform="translate(513.69989 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(563.699875 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(613.69986 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- DSpine +140% -->
+    <g style="fill: #2b2f38" transform="translate(420.62889 146.571547) scale(0.078 -0.078)">
+     <defs>
+      <path id="TeXGyrePagella-Regular-53" d="M 154 3098 
+C 154 2784 237 2554 422 2381 
+C 640 2182 934 2080 1555 1997 
+C 2048 1926 2272 1850 2438 1709 
+C 2605 1568 2682 1389 2682 1146 
+C 2682 570 2202 154 1536 154 
+C 1024 154 525 403 493 666 
+L 442 1094 
+L 237 1094 
+C 243 979 243 877 243 838 
+C 243 544 230 403 192 115 
+C 557 -45 928 -128 1299 -128 
+C 2413 -128 3219 544 3219 1472 
+C 3219 1773 3136 1984 2957 2150 
+C 2733 2362 2464 2445 1747 2541 
+C 966 2643 691 2854 691 3347 
+C 691 3885 1094 4269 1658 4269 
+C 1907 4269 2144 4218 2317 4122 
+C 2528 4013 2598 3917 2618 3731 
+L 2656 3366 
+L 2861 3366 
+C 2861 3706 2886 3923 2950 4269 
+C 2438 4474 2150 4538 1798 4538 
+C 845 4538 154 3936 154 3098 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyrePagella-Regular-44"/>
+     <use xlink:href="#TeXGyrePagella-Regular-53" transform="translate(77.399994 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-70" transform="translate(129.899979 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-69" transform="translate(189.999969 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(218.699966 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(276.899963 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(324.799957 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-2b" transform="translate(349.799942 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(425.799927 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-34" transform="translate(475.799911 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(525.799896 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(575.799881 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- C = 1  ·  values rounded to the nearest 10%  ·  DFlash2 solid, DSpine dashed -->
+    <g style="fill: #5b606b" transform="translate(43.205703 8.542312) scale(0.078 -0.078)">
+     <defs>
+      <path id="TeXGyrePagella-Regular-43" d="M 141 2189 
+C 141 806 1152 -128 2656 -128 
+C 3187 -128 3667 -13 4109 218 
+L 4288 538 
+L 4230 602 
+C 3834 346 3392 218 2906 218 
+C 1658 218 826 1050 826 2310 
+C 826 3488 1555 4269 2656 4269 
+C 3283 4269 3930 4013 3930 3763 
+L 3930 3302 
+L 4128 3302 
+C 4134 3622 4160 3853 4250 4275 
+C 3706 4454 3238 4538 2771 4538 
+C 2214 4538 1683 4403 1254 4154 
+C 525 3725 141 3053 141 2189 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Regular-3d" d="M 512 704 
+L 4352 704 
+C 4339 768 4333 832 4333 896 
+C 4333 960 4339 1024 4352 1088 
+L 512 1088 
+C 525 1024 531 960 531 896 
+C 531 832 525 768 512 704 
+z
+M 512 2112 
+L 4352 2112 
+C 4339 2176 4333 2240 4333 2304 
+C 4333 2368 4339 2432 4352 2496 
+L 512 2496 
+C 525 2432 531 2368 531 2304 
+C 531 2240 525 2176 512 2112 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Regular-b7" d="M 512 1600 
+C 512 1370 666 1216 896 1216 
+C 1126 1216 1280 1370 1280 1600 
+C 1280 1830 1126 1984 896 1984 
+C 666 1984 512 1830 512 1600 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyrePagella-Regular-64" d="M 224 1382 
+C 224 870 397 448 710 192 
+C 928 6 1229 -77 1645 -77 
+C 1773 -77 1920 -51 1952 -26 
+L 2662 570 
+L 2630 -19 
+C 2797 -6 2957 0 3123 0 
+C 3315 0 3514 -6 3706 -19 
+L 3706 173 
+L 3411 192 
+C 3194 205 3174 250 3174 653 
+L 3174 4595 
+L 3117 4646 
+C 2835 4538 2624 4486 2118 4410 
+L 2118 4230 
+L 2477 4230 
+C 2592 4230 2637 4160 2637 3968 
+L 2637 2797 
+C 2278 2950 2099 3002 1875 3002 
+C 1702 3002 1549 2963 1389 2880 
+L 826 2586 
+C 461 2394 224 1926 224 1382 
+z
+M 781 1594 
+C 781 2291 1126 2701 1702 2701 
+C 1946 2701 2202 2618 2426 2464 
+C 2560 2374 2637 2291 2637 2240 
+L 2637 1414 
+C 2637 998 2624 934 2541 787 
+C 2362 486 2048 288 1747 288 
+C 1184 288 781 832 781 1594 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyrePagella-Regular-43"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(70.899994 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-3d" transform="translate(95.899979 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(171.899963 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(196.899948 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(246.899933 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(271.899918 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-b7" transform="translate(296.899902 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(324.899887 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(349.899872 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-76" transform="translate(374.899857 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(431.399841 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(481.399826 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-75" transform="translate(510.499817 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(570.799805 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(618.699799 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(661.099792 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-72" transform="translate(686.099777 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(725.599762 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-75" transform="translate(780.199753 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(840.499741 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-64" transform="translate(898.699738 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(959.799728 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-64" transform="translate(1007.699722 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1068.799713 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(1093.799698 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(1126.399689 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1180.99968 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(1205.999664 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(1238.599655 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(1296.799652 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1344.699646 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(1369.699631 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(1427.899628 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(1475.799622 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-72" transform="translate(1525.799606 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(1565.299591 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(1613.199585 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-74" transform="translate(1655.599579 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1688.19957 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-31" transform="translate(1713.199554 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-30" transform="translate(1763.199539 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-25" transform="translate(1813.199524 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1897.199509 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1922.199493 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-b7" transform="translate(1947.199478 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(1975.199463 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(2000.199448 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-44" transform="translate(2025.199432 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-46" transform="translate(2102.599426 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(2158.199417 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(2187.299408 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(2237.299393 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(2279.699387 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-32" transform="translate(2337.899384 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(2387.899368 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(2412.899353 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6f" transform="translate(2455.299347 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6c" transform="translate(2509.899338 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-69" transform="translate(2538.999329 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-64" transform="translate(2567.699326 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-2c" transform="translate(2628.799316 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(2653.799301 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-44" transform="translate(2678.799286 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-53" transform="translate(2756.19928 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-70" transform="translate(2808.699265 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-69" transform="translate(2868.799255 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-6e" transform="translate(2897.499252 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(2955.699249 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-20" transform="translate(3003.599243 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-64" transform="translate(3028.599228 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-61" transform="translate(3089.699219 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-73" transform="translate(3139.699203 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-68" transform="translate(3182.099197 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-65" transform="translate(3240.299194 0)"/>
+     <use xlink:href="#TeXGyrePagella-Regular-64" transform="translate(3288.199188 0)"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <path d="M 63.15936 129.836047 
+L 132.853266 111.885445 
+L 272.241078 40.083035 
+L 341.934984 93.934843 
+L 411.62889 129.836047 
+" clip-path="url(#p0a5ad590e9)" style="fill: none; stroke: #4f46e5; stroke-width: 2.2; stroke-linecap: square"/>
+    <defs>
+     <path id="m3e8102b68e" d="M 0 2.3 
+C 0.609967 2.3 1.195034 2.057657 1.626346 1.626346 
+C 2.057657 1.195034 2.3 0.609967 2.3 0 
+C 2.3 -0.609967 2.057657 -1.195034 1.626346 -1.626346 
+C 1.195034 -2.057657 0.609967 -2.3 0 -2.3 
+C -0.609967 -2.3 -1.195034 -2.057657 -1.626346 -1.626346 
+C -2.057657 -1.195034 -2.3 -0.609967 -2.3 0 
+C -2.3 0.609967 -2.057657 1.195034 -1.626346 1.626346 
+C -1.195034 2.057657 -0.609967 2.3 0 2.3 
+z
+" style="stroke: #4f46e5"/>
+    </defs>
+    <g clip-path="url(#p0a5ad590e9)">
+     <use xlink:href="#m3e8102b68e" x="63.15936" y="129.836047" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#m3e8102b68e" x="132.853266" y="111.885445" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#m3e8102b68e" x="272.241078" y="40.083035" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#m3e8102b68e" x="341.934984" y="93.934843" style="fill: #4f46e5; stroke: #4f46e5"/>
+     <use xlink:href="#m3e8102b68e" x="411.62889" y="129.836047" style="fill: #4f46e5; stroke: #4f46e5"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <path d="M 51.950376 139.698547 
+L 53.862876 139.698547 
+L 53.862876 141.611047 
+C 53.975376 141.595813 54.087876 141.588782 54.200376 141.588782 
+C 54.312876 141.588782 54.425376 141.595813 54.537876 141.611047 
+L 54.537876 139.698547 
+L 56.450376 139.698547 
+C 56.435141 139.586047 56.42811 139.473547 56.42811 139.361047 
+C 56.42811 139.248547 56.435141 139.136047 56.450376 139.023547 
+L 54.537876 139.023547 
+L 54.537876 137.111047 
+C 54.425376 137.126282 54.312876 137.133313 54.200376 137.133313 
+C 54.087876 137.133313 53.975376 137.126282 53.862876 137.111047 
+L 53.862876 139.023547 
+L 51.950376 139.023547 
+C 51.96561 139.136047 51.972641 139.248547 51.972641 139.361047 
+C 51.972641 139.473547 51.96561 139.586047 51.950376 139.698547 
+z
+M 57.312875 136.968079 
+C 57.312875 137.155579 57.343343 137.298547 57.418343 137.493079 
+L 58.468343 137.005579 
+C 58.603109 136.945813 58.580843 137.118079 58.580843 137.283313 
+L 58.580843 140.605579 
+C 58.580843 140.823547 58.437875 140.943079 58.153109 140.958313 
+L 57.612875 140.980579 
+L 57.612875 141.258313 
+C 58.12264 141.243079 58.625375 141.236047 59.13514 141.236047 
+C 59.578109 141.236047 60.019906 141.243079 60.462875 141.258313 
+L 60.462875 140.980579 
+L 59.99764 140.958313 
+C 59.712875 140.943079 59.569906 140.830579 59.569906 140.605579 
+L 59.569906 138.191516 
+C 59.569906 137.598547 59.58514 137.126282 59.644906 136.286047 
+L 59.555843 136.211047 
+C 58.640609 136.570813 57.778109 136.863782 57.312875 136.968079 
+z
+M 60.890608 139.705579 
+L 60.943342 139.998547 
+L 62.772639 139.998547 
+L 62.772639 140.404016 
+C 62.772639 140.748547 62.622639 140.943079 62.344905 140.958313 
+L 61.865608 140.980579 
+L 61.865608 141.258313 
+C 62.307405 141.243079 62.750373 141.236047 63.193342 141.236047 
+C 63.575373 141.236047 63.965608 141.243079 64.347639 141.258313 
+L 64.347639 140.980579 
+L 64.078108 140.958313 
+C 63.793342 140.936047 63.650373 140.748547 63.650373 140.404016 
+L 63.650373 139.998547 
+L 64.318342 139.998547 
+L 64.318342 139.405579 
+L 64.310139 139.383313 
+L 63.650373 139.383313 
+L 63.650373 138.445813 
+L 63.694905 136.286047 
+L 63.643342 136.195813 
+L 62.728108 136.398547 
+C 61.850373 137.680579 61.318342 138.641516 60.890608 139.705579 
+z
+M 61.415608 139.383313 
+C 61.519905 139.151282 61.625373 138.911047 61.744905 138.686047 
+L 62.210139 137.816516 
+C 62.555842 137.179016 62.480842 137.366516 62.772639 136.893079 
+L 62.772639 139.383313 
+L 61.415608 139.383313 
+z
+M 64.797638 138.970813 
+C 64.797638 140.643079 65.269904 141.363782 66.365607 141.363782 
+C 67.535138 141.363782 68.060138 140.516516 68.060138 138.626282 
+C 68.060138 137.823547 67.969904 137.320813 67.753107 136.938782 
+C 67.512872 136.511047 67.093341 136.286047 66.544904 136.286047 
+C 65.885138 136.286047 65.443341 136.526282 65.157404 137.029016 
+C 64.903107 137.470813 64.797638 138.055579 64.797638 138.970813 
+z
+M 65.697638 138.445813 
+C 65.697638 137.620813 65.750372 137.238782 65.900372 136.961047 
+C 66.012872 136.758313 66.178107 136.661047 66.387872 136.661047 
+C 66.605841 136.661047 66.785138 136.795813 66.905841 137.051282 
+C 67.055841 137.373547 67.160138 138.341516 67.160138 139.345813 
+C 67.160138 140.411047 66.912872 140.988782 66.462872 140.988782 
+C 66.237872 140.988782 66.057404 140.854016 65.937872 140.598547 
+C 65.787872 140.276282 65.697638 139.451282 65.697638 138.445813 
+z
+M 68.757402 137.223547 
+C 68.757402 137.913782 69.290606 138.445813 69.98084 138.445813 
+C 70.678106 138.445813 71.203106 137.913782 71.203106 137.216516 
+C 71.203106 136.511047 70.685137 135.986047 69.994902 135.986047 
+C 69.26834 135.986047 68.757402 136.495813 68.757402 137.223547 
+z
+M 69.507402 137.193079 
+C 69.507402 136.548547 69.665606 136.226282 69.987871 136.226282 
+C 70.294902 136.226282 70.453106 136.555579 70.453106 137.216516 
+C 70.453106 137.891516 70.303106 138.205579 69.98084 138.205579 
+C 69.657402 138.205579 69.507402 137.891516 69.507402 137.193079 
+z
+M 70.05584 141.304016 
+L 70.422637 141.304016 
+L 73.16834 135.880579 
+L 72.800371 135.880579 
+L 70.05584 141.304016 
+z
+M 72.065606 140.013782 
+C 72.065606 140.704016 72.597637 141.236047 73.287871 141.236047 
+C 73.985137 141.236047 74.510137 140.704016 74.510137 140.005579 
+C 74.510137 139.301282 73.99334 138.776282 73.303106 138.776282 
+C 72.575371 138.776282 72.065606 139.286047 72.065606 140.013782 
+z
+M 72.815606 139.983313 
+C 72.815606 139.338782 72.972637 139.016516 73.294902 139.016516 
+C 73.603106 139.016516 73.760137 139.345813 73.760137 140.005579 
+C 73.760137 140.680579 73.610137 140.995813 73.287871 140.995813 
+C 72.965606 140.995813 72.815606 140.680579 72.815606 139.983313 
+z
+" style="fill: #4f46e5; stroke: #ffffff; stroke-width: 1.8"/>
+    <path d="M 51.950376 139.698547 
+L 53.862876 139.698547 
+L 53.862876 141.611047 
+C 53.975376 141.595813 54.087876 141.588782 54.200376 141.588782 
+C 54.312876 141.588782 54.425376 141.595813 54.537876 141.611047 
+L 54.537876 139.698547 
+L 56.450376 139.698547 
+C 56.435141 139.586047 56.42811 139.473547 56.42811 139.361047 
+C 56.42811 139.248547 56.435141 139.136047 56.450376 139.023547 
+L 54.537876 139.023547 
+L 54.537876 137.111047 
+C 54.425376 137.126282 54.312876 137.133313 54.200376 137.133313 
+C 54.087876 137.133313 53.975376 137.126282 53.862876 137.111047 
+L 53.862876 139.023547 
+L 51.950376 139.023547 
+C 51.96561 139.136047 51.972641 139.248547 51.972641 139.361047 
+C 51.972641 139.473547 51.96561 139.586047 51.950376 139.698547 
+z
+M 57.312875 136.968079 
+C 57.312875 137.155579 57.343343 137.298547 57.418343 137.493079 
+L 58.468343 137.005579 
+C 58.603109 136.945813 58.580843 137.118079 58.580843 137.283313 
+L 58.580843 140.605579 
+C 58.580843 140.823547 58.437875 140.943079 58.153109 140.958313 
+L 57.612875 140.980579 
+L 57.612875 141.258313 
+C 58.12264 141.243079 58.625375 141.236047 59.13514 141.236047 
+C 59.578109 141.236047 60.019906 141.243079 60.462875 141.258313 
+L 60.462875 140.980579 
+L 59.99764 140.958313 
+C 59.712875 140.943079 59.569906 140.830579 59.569906 140.605579 
+L 59.569906 138.191516 
+C 59.569906 137.598547 59.58514 137.126282 59.644906 136.286047 
+L 59.555843 136.211047 
+C 58.640609 136.570813 57.778109 136.863782 57.312875 136.968079 
+z
+M 60.890608 139.705579 
+L 60.943342 139.998547 
+L 62.772639 139.998547 
+L 62.772639 140.404016 
+C 62.772639 140.748547 62.622639 140.943079 62.344905 140.958313 
+L 61.865608 140.980579 
+L 61.865608 141.258313 
+C 62.307405 141.243079 62.750373 141.236047 63.193342 141.236047 
+C 63.575373 141.236047 63.965608 141.243079 64.347639 141.258313 
+L 64.347639 140.980579 
+L 64.078108 140.958313 
+C 63.793342 140.936047 63.650373 140.748547 63.650373 140.404016 
+L 63.650373 139.998547 
+L 64.318342 139.998547 
+L 64.318342 139.405579 
+L 64.310139 139.383313 
+L 63.650373 139.383313 
+L 63.650373 138.445813 
+L 63.694905 136.286047 
+L 63.643342 136.195813 
+L 62.728108 136.398547 
+C 61.850373 137.680579 61.318342 138.641516 60.890608 139.705579 
+z
+M 61.415608 139.383313 
+C 61.519905 139.151282 61.625373 138.911047 61.744905 138.686047 
+L 62.210139 137.816516 
+C 62.555842 137.179016 62.480842 137.366516 62.772639 136.893079 
+L 62.772639 139.383313 
+L 61.415608 139.383313 
+z
+M 64.797638 138.970813 
+C 64.797638 140.643079 65.269904 141.363782 66.365607 141.363782 
+C 67.535138 141.363782 68.060138 140.516516 68.060138 138.626282 
+C 68.060138 137.823547 67.969904 137.320813 67.753107 136.938782 
+C 67.512872 136.511047 67.093341 136.286047 66.544904 136.286047 
+C 65.885138 136.286047 65.443341 136.526282 65.157404 137.029016 
+C 64.903107 137.470813 64.797638 138.055579 64.797638 138.970813 
+z
+M 65.697638 138.445813 
+C 65.697638 137.620813 65.750372 137.238782 65.900372 136.961047 
+C 66.012872 136.758313 66.178107 136.661047 66.387872 136.661047 
+C 66.605841 136.661047 66.785138 136.795813 66.905841 137.051282 
+C 67.055841 137.373547 67.160138 138.341516 67.160138 139.345813 
+C 67.160138 140.411047 66.912872 140.988782 66.462872 140.988782 
+C 66.237872 140.988782 66.057404 140.854016 65.937872 140.598547 
+C 65.787872 140.276282 65.697638 139.451282 65.697638 138.445813 
+z
+M 68.757402 137.223547 
+C 68.757402 137.913782 69.290606 138.445813 69.98084 138.445813 
+C 70.678106 138.445813 71.203106 137.913782 71.203106 137.216516 
+C 71.203106 136.511047 70.685137 135.986047 69.994902 135.986047 
+C 69.26834 135.986047 68.757402 136.495813 68.757402 137.223547 
+z
+M 69.507402 137.193079 
+C 69.507402 136.548547 69.665606 136.226282 69.987871 136.226282 
+C 70.294902 136.226282 70.453106 136.555579 70.453106 137.216516 
+C 70.453106 137.891516 70.303106 138.205579 69.98084 138.205579 
+C 69.657402 138.205579 69.507402 137.891516 69.507402 137.193079 
+z
+M 70.05584 141.304016 
+L 70.422637 141.304016 
+L 73.16834 135.880579 
+L 72.800371 135.880579 
+L 70.05584 141.304016 
+z
+M 72.065606 140.013782 
+C 72.065606 140.704016 72.597637 141.236047 73.287871 141.236047 
+C 73.985137 141.236047 74.510137 140.704016 74.510137 140.005579 
+C 74.510137 139.301282 73.99334 138.776282 73.303106 138.776282 
+C 72.575371 138.776282 72.065606 139.286047 72.065606 140.013782 
+z
+M 72.815606 139.983313 
+C 72.815606 139.338782 72.972637 139.016516 73.294902 139.016516 
+C 73.603106 139.016516 73.760137 139.345813 73.760137 140.005579 
+C 73.760137 140.680579 73.610137 140.995813 73.287871 140.995813 
+C 72.965606 140.995813 72.815606 140.680579 72.815606 139.983313 
+z
+" style="fill: #4f46e5"/>
+   </g>
+   <g id="text_19">
+    <path d="M 261.032094 30.61077 
+L 262.944594 30.61077 
+L 262.944594 32.52327 
+C 263.057094 32.508035 263.169594 32.501004 263.282094 32.501004 
+C 263.394594 32.501004 263.507094 32.508035 263.619594 32.52327 
+L 263.619594 30.61077 
+L 265.532094 30.61077 
+C 265.516859 30.49827 265.509828 30.38577 265.509828 30.27327 
+C 265.509828 30.16077 265.516859 30.04827 265.532094 29.93577 
+L 263.619594 29.93577 
+L 263.619594 28.02327 
+C 263.507094 28.038504 263.394594 28.045535 263.282094 28.045535 
+C 263.169594 28.045535 263.057094 28.038504 262.944594 28.02327 
+L 262.944594 29.93577 
+L 261.032094 29.93577 
+C 261.047328 30.04827 261.054359 30.16077 261.054359 30.27327 
+C 261.054359 30.38577 261.047328 30.49827 261.032094 30.61077 
+z
+M 266.394593 27.880301 
+C 266.394593 28.067801 266.425061 28.21077 266.500061 28.405301 
+L 267.550061 27.917801 
+C 267.684827 27.858035 267.662561 28.030301 267.662561 28.195535 
+L 267.662561 31.517801 
+C 267.662561 31.73577 267.519593 31.855301 267.234827 31.870535 
+L 266.694593 31.892801 
+L 266.694593 32.170535 
+C 267.204358 32.155301 267.707093 32.14827 268.216858 32.14827 
+C 268.659827 32.14827 269.101624 32.155301 269.544593 32.170535 
+L 269.544593 31.892801 
+L 269.079358 31.870535 
+C 268.794593 31.855301 268.651624 31.742801 268.651624 31.517801 
+L 268.651624 29.103739 
+C 268.651624 28.51077 268.666858 28.038504 268.726624 27.19827 
+L 268.637561 27.12327 
+C 267.722327 27.483035 266.859827 27.776004 266.394593 27.880301 
+z
+M 270.114123 28.945535 
+C 270.114123 29.86077 270.557092 30.378739 271.344592 30.378739 
+C 271.591857 30.378739 271.741857 30.326004 271.891857 30.19827 
+L 272.364123 29.78577 
+C 272.319592 30.23577 272.289123 30.438504 272.207092 30.701004 
+C 272.064123 31.180301 271.794592 31.54827 271.45006 31.73577 
+C 271.232092 31.855301 270.88756 31.945535 270.684826 31.945535 
+C 270.639123 31.945535 270.557092 31.938504 270.451623 31.92327 
+L 270.384826 32.058035 
+L 270.669592 32.276004 
+C 271.164123 32.253739 271.37506 32.216239 271.704357 32.066239 
+C 272.732092 31.616239 273.354357 30.542801 273.354357 29.22327 
+C 273.354357 27.91077 272.791857 27.19827 271.741857 27.19827 
+C 270.73756 27.19827 270.114123 27.866239 270.114123 28.945535 
+z
+M 271.00006 28.578739 
+C 271.00006 27.955301 271.254357 27.588504 271.689123 27.588504 
+C 272.147326 27.588504 272.401623 28.030301 272.401623 28.817801 
+C 272.401623 29.441239 272.20006 29.726004 271.757092 29.726004 
+C 271.284826 29.726004 271.00006 29.291239 271.00006 28.578739 
+z
+M 273.879356 29.883035 
+C 273.879356 31.555301 274.351622 32.276004 275.447325 32.276004 
+C 276.616856 32.276004 277.141856 31.428739 277.141856 29.538504 
+C 277.141856 28.73577 277.051622 28.233035 276.834825 27.851004 
+C 276.59459 27.42327 276.175059 27.19827 275.626622 27.19827 
+C 274.966856 27.19827 274.525059 27.438504 274.239122 27.941239 
+C 273.984825 28.383035 273.879356 28.967801 273.879356 29.883035 
+z
+M 274.779356 29.358035 
+C 274.779356 28.533035 274.83209 28.151004 274.98209 27.87327 
+C 275.09459 27.670535 275.259825 27.57327 275.46959 27.57327 
+C 275.687559 27.57327 275.866856 27.708035 275.987559 27.963504 
+C 276.137559 28.28577 276.241856 29.253739 276.241856 30.258035 
+C 276.241856 31.32327 275.99459 31.901004 275.54459 31.901004 
+C 275.31959 31.901004 275.139122 31.766239 275.01959 31.51077 
+C 274.86959 31.188504 274.779356 30.363504 274.779356 29.358035 
+z
+M 277.83912 28.13577 
+C 277.83912 28.826004 278.372324 29.358035 279.062558 29.358035 
+C 279.759824 29.358035 280.284824 28.826004 280.284824 28.128739 
+C 280.284824 27.42327 279.766855 26.89827 279.07662 26.89827 
+C 278.350058 26.89827 277.83912 27.408035 277.83912 28.13577 
+z
+M 278.58912 28.105301 
+C 278.58912 27.46077 278.747324 27.138504 279.069589 27.138504 
+C 279.37662 27.138504 279.534824 27.467801 279.534824 28.128739 
+C 279.534824 28.803739 279.384824 29.117801 279.062558 29.117801 
+C 278.73912 29.117801 278.58912 28.803739 278.58912 28.105301 
+z
+M 279.137558 32.216239 
+L 279.504355 32.216239 
+L 282.250058 26.792801 
+L 281.882089 26.792801 
+L 279.137558 32.216239 
+z
+M 281.147324 30.926004 
+C 281.147324 31.616239 281.679355 32.14827 282.369589 32.14827 
+C 283.066855 32.14827 283.591855 31.616239 283.591855 30.917801 
+C 283.591855 30.213504 283.075058 29.688504 282.384824 29.688504 
+C 281.657089 29.688504 281.147324 30.19827 281.147324 30.926004 
+z
+M 281.897324 30.895535 
+C 281.897324 30.251004 282.054355 29.928739 282.37662 29.928739 
+C 282.684824 29.928739 282.841855 30.258035 282.841855 30.917801 
+C 282.841855 31.592801 282.691855 31.908035 282.369589 31.908035 
+C 282.047324 31.908035 281.897324 31.592801 281.897324 30.895535 
+z
+" style="fill: #4f46e5; stroke: #ffffff; stroke-width: 1.8"/>
+    <path d="M 261.032094 30.61077 
+L 262.944594 30.61077 
+L 262.944594 32.52327 
+C 263.057094 32.508035 263.169594 32.501004 263.282094 32.501004 
+C 263.394594 32.501004 263.507094 32.508035 263.619594 32.52327 
+L 263.619594 30.61077 
+L 265.532094 30.61077 
+C 265.516859 30.49827 265.509828 30.38577 265.509828 30.27327 
+C 265.509828 30.16077 265.516859 30.04827 265.532094 29.93577 
+L 263.619594 29.93577 
+L 263.619594 28.02327 
+C 263.507094 28.038504 263.394594 28.045535 263.282094 28.045535 
+C 263.169594 28.045535 263.057094 28.038504 262.944594 28.02327 
+L 262.944594 29.93577 
+L 261.032094 29.93577 
+C 261.047328 30.04827 261.054359 30.16077 261.054359 30.27327 
+C 261.054359 30.38577 261.047328 30.49827 261.032094 30.61077 
+z
+M 266.394593 27.880301 
+C 266.394593 28.067801 266.425061 28.21077 266.500061 28.405301 
+L 267.550061 27.917801 
+C 267.684827 27.858035 267.662561 28.030301 267.662561 28.195535 
+L 267.662561 31.517801 
+C 267.662561 31.73577 267.519593 31.855301 267.234827 31.870535 
+L 266.694593 31.892801 
+L 266.694593 32.170535 
+C 267.204358 32.155301 267.707093 32.14827 268.216858 32.14827 
+C 268.659827 32.14827 269.101624 32.155301 269.544593 32.170535 
+L 269.544593 31.892801 
+L 269.079358 31.870535 
+C 268.794593 31.855301 268.651624 31.742801 268.651624 31.517801 
+L 268.651624 29.103739 
+C 268.651624 28.51077 268.666858 28.038504 268.726624 27.19827 
+L 268.637561 27.12327 
+C 267.722327 27.483035 266.859827 27.776004 266.394593 27.880301 
+z
+M 270.114123 28.945535 
+C 270.114123 29.86077 270.557092 30.378739 271.344592 30.378739 
+C 271.591857 30.378739 271.741857 30.326004 271.891857 30.19827 
+L 272.364123 29.78577 
+C 272.319592 30.23577 272.289123 30.438504 272.207092 30.701004 
+C 272.064123 31.180301 271.794592 31.54827 271.45006 31.73577 
+C 271.232092 31.855301 270.88756 31.945535 270.684826 31.945535 
+C 270.639123 31.945535 270.557092 31.938504 270.451623 31.92327 
+L 270.384826 32.058035 
+L 270.669592 32.276004 
+C 271.164123 32.253739 271.37506 32.216239 271.704357 32.066239 
+C 272.732092 31.616239 273.354357 30.542801 273.354357 29.22327 
+C 273.354357 27.91077 272.791857 27.19827 271.741857 27.19827 
+C 270.73756 27.19827 270.114123 27.866239 270.114123 28.945535 
+z
+M 271.00006 28.578739 
+C 271.00006 27.955301 271.254357 27.588504 271.689123 27.588504 
+C 272.147326 27.588504 272.401623 28.030301 272.401623 28.817801 
+C 272.401623 29.441239 272.20006 29.726004 271.757092 29.726004 
+C 271.284826 29.726004 271.00006 29.291239 271.00006 28.578739 
+z
+M 273.879356 29.883035 
+C 273.879356 31.555301 274.351622 32.276004 275.447325 32.276004 
+C 276.616856 32.276004 277.141856 31.428739 277.141856 29.538504 
+C 277.141856 28.73577 277.051622 28.233035 276.834825 27.851004 
+C 276.59459 27.42327 276.175059 27.19827 275.626622 27.19827 
+C 274.966856 27.19827 274.525059 27.438504 274.239122 27.941239 
+C 273.984825 28.383035 273.879356 28.967801 273.879356 29.883035 
+z
+M 274.779356 29.358035 
+C 274.779356 28.533035 274.83209 28.151004 274.98209 27.87327 
+C 275.09459 27.670535 275.259825 27.57327 275.46959 27.57327 
+C 275.687559 27.57327 275.866856 27.708035 275.987559 27.963504 
+C 276.137559 28.28577 276.241856 29.253739 276.241856 30.258035 
+C 276.241856 31.32327 275.99459 31.901004 275.54459 31.901004 
+C 275.31959 31.901004 275.139122 31.766239 275.01959 31.51077 
+C 274.86959 31.188504 274.779356 30.363504 274.779356 29.358035 
+z
+M 277.83912 28.13577 
+C 277.83912 28.826004 278.372324 29.358035 279.062558 29.358035 
+C 279.759824 29.358035 280.284824 28.826004 280.284824 28.128739 
+C 280.284824 27.42327 279.766855 26.89827 279.07662 26.89827 
+C 278.350058 26.89827 277.83912 27.408035 277.83912 28.13577 
+z
+M 278.58912 28.105301 
+C 278.58912 27.46077 278.747324 27.138504 279.069589 27.138504 
+C 279.37662 27.138504 279.534824 27.467801 279.534824 28.128739 
+C 279.534824 28.803739 279.384824 29.117801 279.062558 29.117801 
+C 278.73912 29.117801 278.58912 28.803739 278.58912 28.105301 
+z
+M 279.137558 32.216239 
+L 279.504355 32.216239 
+L 282.250058 26.792801 
+L 281.882089 26.792801 
+L 279.137558 32.216239 
+z
+M 281.147324 30.926004 
+C 281.147324 31.616239 281.679355 32.14827 282.369589 32.14827 
+C 283.066855 32.14827 283.591855 31.616239 283.591855 30.917801 
+C 283.591855 30.213504 283.075058 29.688504 282.384824 29.688504 
+C 281.657089 29.688504 281.147324 30.19827 281.147324 30.926004 
+z
+M 281.897324 30.895535 
+C 281.897324 30.251004 282.054355 29.928739 282.37662 29.928739 
+C 282.684824 29.928739 282.841855 30.258035 282.841855 30.917801 
+C 282.841855 31.592801 282.691855 31.908035 282.369589 31.908035 
+C 282.047324 31.908035 281.897324 31.592801 281.897324 30.895535 
+z
+" style="fill: #4f46e5"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0a5ad590e9">
+   <rect x="43.205703" y="18.542312" width="385.702224" height="148.99"/>
+  </clipPath>
+ </defs>
+</svg>
