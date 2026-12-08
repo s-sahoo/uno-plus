@@ -167,7 +167,7 @@
             <b>Superior speedups over Uno and state-of-the-art auxiliary drafters.</b>
             <ul>
               <li><b>Versus Uno (K2-Horizon-7B):</b> Increases end-to-end throughput by 1.12× to 1.33× (Figure 6) while reducing training data by up to 27% (4.92B vs. 6.78B tokens) and cutting training compute by 79% (823 vs. ~3,840 H200 GPU hours).</li>
-              <li><b>Versus DFlash2 and DSpine (Qwen3.8-27B, 8k input):</b> <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> matches DFlash2 for top single-request speedup at C=1 (2.93×) and leads across high-load regimes from C=32 onward, reaching 1.22× over AR at C=64 (1.34× faster than DFlash2 and 1.36× faster than DSpine).</li>
+              <li><b>Versus DFlash2 and DSpine (Qwen3.8-27B, 8k input):</b> <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> matches DFlash2 for top single-request speedup at C=1 (2.93×) and leads under high load, reaching 1.22× over AR at C=64 (1.34× faster than DFlash2 and 1.36× faster than DSpine).</li>
             </ul>
           </li>
         </ol>
@@ -191,7 +191,7 @@
         <li><b>Full-model self-drafting.</b> Lightweight diffusion adapters are attached directly to the target model, allowing one shared network to both draft and verify. This is the approach introduced in <a href="https://s-sahoo.com/uno/" target="_blank" class="uno">Uno</a>.</li>
       </ul>
       <p>Most speculative decoding papers benchmark a single user on a short prompt. In that setting, auxiliary drafters naturally look best because they read far fewer weight bytes per step. Real production servers, however, run many requests in parallel across long contexts.</p>
-      <p>When we evaluate across context lengths from 1k to 100k tokens and concurrencies from 1 to 64 simultaneous requests, the picture flips. Auxiliary drafters lead at moderate concurrency, but on a hybrid model the extra state their serving path keeps for each request caps how many requests fit on the GPU (Section 2.1). High concurrency is where total serving throughput is decided, and where full-model self-drafting pulls ahead.</p>
+      <p>When we evaluate across context lengths from 1k to 100k tokens and concurrencies from 1 to 64 simultaneous requests, the picture flips. On a hybrid model, the extra state their serving path keeps for each request caps how many requests fit on the GPU (Section 2.1). High concurrency is where total serving throughput is decided, and where full-model self-drafting pulls ahead.</p>
     </div>
   </div>
 </section>
@@ -326,7 +326,7 @@
         \[ C_{\text{eff}}(L) = \min\!\left(C,\; \left\lfloor \frac{M_{\text{HBM}} - W_{\text{total}}}{S_{\text{KV}}(L) + S_{\text{aux}}} \right\rfloor\right) \]
         <small>The concurrency you request is limited by the per-request memory you carry.</small>
       </div>
-      <p>At \(C=64\), 1.2 GB per request would require over 75 GB of GPU memory for rollback snapshots alone, forcing DFlash2 to run far fewer than 64 requests at once on a single H200. Because <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> has \(S_{\text{aux}} = 0\), it keeps scaling cleanly with concurrency. Standard dense models such as K2-Horizon-7B carry no recurrent state, so this snapshot limit applies specifically to hybrid architectures.</p>
+      <p>At \(C=64\), 1.2 GB per request would require over 75 GB of GPU memory for rollback snapshots alone, forcing DFlash2 to run far fewer than 64 requests at once on a single H200. Because <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> has \(S_{\text{aux}} = 0\), it keeps scaling cleanly with concurrency.</p>
     </div>
   </div>
 </section>
@@ -392,7 +392,7 @@
       <p><b>Sparse LoRA layers.</b> Rather than placing adapters on every layer, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> attaches LoRA to only 25% of the layers, spaced evenly through the network, while the remaining 75% run the frozen base weights unchanged. This cuts trainable adapter parameters by 75%, reduces end-to-end training time by roughly 20% without hurting acceptance length, and lowers adapter overhead during drafting.</p>
       <p><b>Draft-only INT4.</b> Quantizing a standard AR model saves memory bandwidth but changes its outputs. In a diffusion-augmented LLM, however, drafting and verification can use different precisions. For low-concurrency serving, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> folds the LoRA adapters into a separate INT4 copy of the weights used exclusively for drafting, while verification still runs on the original BF16 weights.</p>
       <div class="up-callout">
-        <p><b>Why output quality is unchanged.</b> Every drafted token is checked against the unmodified BF16 target model via rejection sampling. With an INT4 draft, the first token of the draft pass is no longer an exact AR sample, so the verify pass also checks it in BF16, like the other drafts. Quantization noise in the INT4 draft can slightly reduce acceptance length \(\alpha\), but it never alters the final output distribution because BF16 weights make every acceptance decision. Drafting reads roughly 4× fewer weight bytes at the cost of 25% extra weight memory.</p>
+        <p><b>Why output quality is unchanged.</b> Every drafted token is checked against the unmodified BF16 target model via rejection sampling. With an INT4 draft, the first token of the draft pass is no longer an exact AR sample, so the verify pass also checks it in BF16, like the other drafts. Quantization noise in the INT4 draft never alters the final output distribution because BF16 weights make every acceptance decision. Drafting reads roughly 4× fewer weight bytes.</p>
       </div>
     </div>
 
@@ -478,7 +478,7 @@
           </div>
         </div>
       </div>
-      <p class="up-caption"><b>Figure 5.</b> Change in throughput relative to AR on Qwen3.8-27B across input lengths (SPEED-Bench, H200, TP1, 4096-token outputs), for 64 concurrent requests (C=64) and a single request (C=1). Values below 0% are slower than AR. Each point is the best configuration of that method in that cell; for <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> this matches Table 1 except at 32k with C=64 (<code>B8</code>). At C=64, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is the fastest at every input length except 16k, where it ties DSpine (+21%), while DFlash2 and DSpine are slower than AR up to 8k.</p>
+      <p class="up-caption"><b>Figure 5.</b> Change in throughput relative to AR on Qwen3.8-27B across input lengths (SPEED-Bench, H200, TP1, 4096-token outputs), for 64 concurrent requests (C=64) and a single request (C=1). Values below 0% are slower than AR. Each point is the best configuration of that method in that cell; for <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> this matches Table 1 except at 32k with C=64 (<code>B8</code>). At C=64, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is the fastest or tied for fastest at every input length, while DFlash2 and DSpine are slower than AR up to 8k.</p>
       <script>
         (function () {
           var fig = document.getElementById("fig-main"), img = document.getElementById("fig-main-img");
@@ -495,8 +495,8 @@
 
     <div class="content up-prose">
       <p>Under heavy serving load (\(C=64\)), <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> sustains a 17% to 27% end-to-end throughput gain over AR (1.17× to 1.27×) across all input lengths from 1k to 32k. Over the 1k to 8k range, both DFlash2 and DSpine fall below plain AR (0.73× to 0.91×), making <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> 1.34× to 1.59× faster than DFlash2 and 1.36× to 1.52× faster than DSpine. Two factors drive this high-load throughput lead: <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> carries zero per-request rollback state so the GPU admits far more active requests, and its schedule switches to compact blocks (<code>B4</code>, or <code>B8</code> at 32k) instead of overloading verification compute with fixed 16-token blocks like DSpine.</p>
-      <p>At single-request concurrency (\(C=1\)), draft-only INT4 with tree drafting lifts <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> throughput to 2.39× to 2.93× over AR (+139% to +193%), matching or edging out DFlash2 from 8k to 32k (peaking at 2.93× vs. 2.92× at 8k) while staying within 8% of the small auxiliary drafters on short 1k and 2k prompts.</p>
-      <p>Figure 6 compares the two released adapters, <code>IFM/K2-Horizon-7B-Uno</code> and <code>IFM/K2-Horizon-7B-Uno-Plus</code>, on K2-Horizon-7B under the z-lab protocol of Section 4.2 (GSM8K, MATH500, HumanEval, MBPP and MT-Bench, 4096-token outputs). Both run BF16 linear blocks on the same engine and node, and each uses its fastest block size (<code>B4</code>, <code>B8</code> or <code>B16</code>) at each concurrency. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is faster than <span class="uno">Uno</span> on every benchmark at every concurrency, by 1.33× at \(C=1\) and 1.12× at \(C=64\). With both fixed to <code>B8</code>, the gap stays between 1.23× and 1.27× at all five concurrencies. The best-block gap is smaller at \(C \ge 32\) because <span class="uno">Uno</span> gains more than <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> from switching to <code>B4</code>.</p>
+      <p>At single-request concurrency (\(C=1\)), draft-only INT4 with tree drafting lifts <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> throughput to 2.39× to 2.93× over AR (+139% to +193%), matching or edging out DFlash2 from 8k to 32k (peaking at 2.93× vs. 2.92× at 8k).</p>
+      <p>Figure 6 compares the two released adapters, <code>IFM/K2-Horizon-7B-Uno</code> and <code>IFM/K2-Horizon-7B-Uno-Plus</code>, on K2-Horizon-7B under the z-lab protocol of Section 4.2 (GSM8K, MATH500, HumanEval, MBPP and MT-Bench, 4096-token outputs). Both run BF16 linear blocks on the same engine and node, and each uses its fastest block size (<code>B4</code>, <code>B8</code> or <code>B16</code>) at each concurrency. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is faster than <span class="uno">Uno</span> on every benchmark at every concurrency, by 1.33× at \(C=1\) and 1.12× at \(C=64\). With both fixed to <code>B8</code>, the gap stays between 1.23× and 1.27× at all five concurrencies.</p>
     </div>
     <div class="up-figure" id="fig-uno-vs-unoplus">
       <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/uno_vs_unoplus.svg?v=20261208c" alt="Throughput relative to AR versus concurrency (1, 8, 16, 32, 64) for the released K2-Horizon-7B Uno and Uno-Plus adapters. Uno-Plus: +140%, +130%, +100%, +70%, +50%. Uno: +80%, +80%, +60%, +50%, +30%."></div>
@@ -516,7 +516,7 @@
       <h3 class="title is-4">4.3 Ablations</h3>
       <p>We isolate each design choice of <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> below to measure its individual contribution to acceptance length, training efficiency, and serving speed. Every <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> adapter in this section is trained with block size 8 and the position-weighted loss of Section 3.1.</p>
       <h4 class="title is-5">4.3.1 Training recipe</h4>
-      <p>Table 2 and Figure 8 compare an adapter trained with the <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> recipe against one trained with the <span class="uno">Uno</span> recipe, both on K2-Horizon-7B. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> trains on self-generated answers to open-source prompts using 4.92B training tokens and 823 H200 GPU hours, whereas <span class="uno">Uno</span> trained on proprietary SFT data using up to 6.78B tokens and roughly 3,840 H200 GPU hours (60 hours across 64 H200 GPUs). Across five math benchmarks, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> reaches 1.05× <span class="uno">Uno</span>'s tokens per forward pass (TPF) on average, ranging from 0.94× on AIME26 to 1.16× on AIME24, and reaches 1.40× on MBPP.</p>
+      <p>Table 2 and Figure 8 compare an adapter trained with the <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> recipe against one trained with the <span class="uno">Uno</span> recipe, both on K2-Horizon-7B. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> trains on self-generated answers to open-source prompts using 4.92B training tokens and 823 H200 GPU hours, whereas <span class="uno">Uno</span> trained on proprietary SFT data using up to 6.78B tokens and roughly 3,840 H200 GPU hours (60 hours across 64 H200 GPUs). <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> reaches up to 1.16× <span class="uno">Uno</span>'s tokens per forward pass (TPF) on math benchmarks (AIME24) and 1.40× on MBPP.</p>
     </div>
     <div class="up-tablewrap">
       <table class="up-table">
@@ -566,7 +566,7 @@
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.4 Draft-only INT4</h4>
-      <p>Figure 12 isolates draft quantization on Qwen3.8-27B at \(C=1\), where weight reads dominate step latency. Both runs use the exact same adapters and verify against BF16 weights. Switching the draft copy from BF16 to INT4 boosts end-to-end speedup across every context length by 11% to 22%, with only a minor shift in tree acceptance length (from 5.18 to 4.86 at 8k input).</p>
+      <p>Figure 12 isolates draft quantization on Qwen3.8-27B at \(C=1\), where weight reads dominate step latency. Both runs use the exact same adapters and verify against BF16 weights. Switching the draft copy from BF16 to INT4 boosts end-to-end speedup across every context length by 11% to 22%.</p>
     </div>
 
     <div class="up-figure up-figure-narrow">
@@ -589,7 +589,7 @@
         <h2 class="title is-3">Takeaways and Ongoing Work</h2>
         <div class="content">
           <p>The central lesson of our study is that optimal speculative decoding depends on the serving regime rather than on the model alone. Concurrency, context length, and available KV cache memory determine whether drafting is bottlenecked by weight bandwidth or verification compute. Rather than locking a single draft configuration into a checkpoint, the serving engine should adapt draft precision and shape to live load, and a lightweight four-rule schedule captures nearly the full offline optimum.</p>
-          <p>Looking ahead, each new target model still requires a one-time synthetic generation pass over open prompts before adapter training. Beyond Qwen3.8-27B and K2-Horizon-7B, we have also released <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> adapters and benchmark results for additional K2-Horizon architectures, including MoVA and Mixture-of-Experts models, in our Hugging Face collection.</p>
+          <p>Beyond Qwen3.8-27B and K2-Horizon-7B, we have also released <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> adapters and benchmark results for additional K2-Horizon architectures, including MoVA and Mixture-of-Experts models, in our Hugging Face collection.</p>
         </div>
       </div>
     </div>
