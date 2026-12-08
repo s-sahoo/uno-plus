@@ -165,3 +165,78 @@ h2:hover > .up-anchor, h3:hover > .up-anchor, h4:hover > .up-anchor, .up-anchor:
 section h2[id], section h3[id], section h4[id], section[id] { scroll-margin-top: 16px; }
 svg.dg .dg-q { fill: #f3ebfc; stroke: #8b3dd9; stroke-width: 1.6; }
 svg.dg .dg-qt { fill: #5b1f99; font-size: 15px; font-weight: 700; }
+
+/* concurrency tabs above a figure */
+.up-plotwrap { position: relative; }
+.up-seg { position: absolute; top: 0; right: 0.5%; z-index: 2; display: inline-flex; gap: 0;
+  font-family: 'TeX Gyre Pagella', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', serif; }
+.up-seg-btn { font-family: inherit; font-size: clamp(.74rem, 1.3vw, .9rem); line-height: 1; padding: 4px 10px; margin: 0;
+  border: 1px solid #BCBFC6; background: #fff; color: #2B2F38; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.up-seg-btn + .up-seg-btn { border-left: 0; }
+.up-seg-btn:first-child { border-radius: 3px 0 0 3px; }
+.up-seg-btn:last-child { border-radius: 0 3px 3px 0; }
+.up-seg-btn:hover { background: #f3f3f6; }
+.up-seg-btn.is-active { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+.up-seg-btn:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; }
+@media (max-width: 640px) { .up-plotwrap { display: flex; flex-direction: column; } .up-seg { position: static; order: -1; display: flex; width: max-content; margin: 0 0 8px auto; } }
+
+/* exact AR token (the first token of the draft pass) */
+svg.dg .dg-exact { fill: #fff3dc; stroke: #c27a00; stroke-width: 1.4; }
+svg.dg .dg-exactt { fill: #8a5300; font-size: 15px; font-weight: 600; }
+svg.dg .dg-exacts { fill: #a86a00; font-size: 12.5px; }
+
+/* Key Innovations list spacing: keep sub-bullets tight under their own heading, separate numbered items */
+.content ol.up-innovations > li + li { margin-top: 1em; }
+.content ol.up-innovations > li > ul { margin-top: 0.2em; margin-bottom: 0; }
+.content ol.up-innovations > li > ul > li + li { margin-top: 0.2em; }
+
+/* Day / Night theme toggle (top of the page). Night mode recolors the page; figures stay on a light card so the
+   plots and diagrams keep their print colors. */
+.up-theme { position: fixed; top: 14px; right: 16px; z-index: 40; display: inline-flex; padding: 3px; gap: 2px;
+  background: rgba(255, 255, 255, .92); border: 1px solid #e1e3e8; border-radius: 999px; box-shadow: 0 1px 4px rgba(20, 24, 40, .10);
+  font-family: 'Google Sans', sans-serif; }
+.up-theme-btn { font: inherit; font-size: .82rem; line-height: 1; padding: 6px 12px; border: 0; border-radius: 999px;
+  background: transparent; color: #5b606b; cursor: pointer; transition: background .15s, color .15s; }
+.up-theme-btn:hover { color: #16181d; }
+.up-theme-btn[aria-pressed="true"] { background: #4F46E5; color: #fff; }
+.up-theme-btn:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; }
+@media (max-width: 640px) { .up-theme { top: 8px; right: 8px; } .up-theme-btn { padding: 5px 9px; font-size: .76rem; } }
+
+html[data-theme="dark"] {
+  --bg: #121419; --surface: #1a1d24; --surface-sunk: #232731; --ink: #e8eaef; --ink-soft: #c2c7d1; --ink-faint: #949bab;
+  --rule: #2f3440; --accent: #7d9bff; --accent-soft: #1f2846;
+  color-scheme: dark; background-color: #121419;
+}
+html[data-theme="dark"] body { background-color: #121419; color: #d5d9e0; }
+html[data-theme="dark"] .hero, html[data-theme="dark"] .section, html[data-theme="dark"] .footer { background-color: #121419; }
+html[data-theme="dark"] .hero.is-light { background-color: #181b22; }
+html[data-theme="dark"] .title, html[data-theme="dark"] .subtitle, html[data-theme="dark"] .content h1,
+html[data-theme="dark"] .content h2, html[data-theme="dark"] .content h3, html[data-theme="dark"] .content h4,
+html[data-theme="dark"] strong, html[data-theme="dark"] b { color: #eef0f4; }
+html[data-theme="dark"] .content, html[data-theme="dark"] .up-prose, html[data-theme="dark"] .publication-authors,
+html[data-theme="dark"] .footer p { color: #d0d4dc; }
+html[data-theme="dark"] a { color: #8fb0ff; }
+html[data-theme="dark"] .publication-authors a { color: #6cb8f5 !important; }
+html[data-theme="dark"] .up-prose code, html[data-theme="dark"] .content code { color: #e6e8ee; background: #262a33; }
+html[data-theme="dark"] .content pre, html[data-theme="dark"] pre { background: #1c1f27; color: #dfe2e8; }
+html[data-theme="dark"] .up-caption, html[data-theme="dark"] table.up-table caption { color: #aab1bd; }
+html[data-theme="dark"] .up-caption b { color: #e6e8ee; }
+html[data-theme="dark"] table.up-table, html[data-theme="dark"] .content table { background: transparent; color: #d5d9e0; }
+html[data-theme="dark"] table.up-table th, html[data-theme="dark"] table.up-table td,
+html[data-theme="dark"] .content table th, html[data-theme="dark"] .content table td { border-color: var(--rule); color: inherit; }
+html[data-theme="dark"] .unp .u, html[data-theme="dark"] .uno { color: #8aa4ff; }
+html[data-theme="dark"] .unp .p { color: #c08bf5; }
+html[data-theme="dark"] .up-placeholder { background: #221c2e; border-color: #5b4880; color: #b9b2c6; }
+html[data-theme="dark"] .seg button { background: #1a1d24; }
+html[data-theme="dark"] .up-theme { background: rgba(26, 29, 36, .92); border-color: #2f3440; }
+html[data-theme="dark"] .up-theme-btn { color: #aab1bd; }
+html[data-theme="dark"] .up-theme-btn:hover { color: #fff; }
+/* figures keep a light card */
+html[data-theme="dark"] .up-chartbox { background: #ffffff; border-color: #ffffff; }
+html[data-theme="dark"] .up-figure .scroll { background: #ffffff; border-radius: 10px; padding: 8px; }
+html[data-theme="dark"] .up-figure > img, html[data-theme="dark"] .up-figure > a > img { background: #ffffff; border-radius: 10px; padding: 8px; }
+html[data-theme="dark"] .hero.is-light, html[data-theme="dark"] .hero.is-light .content { color: #d0d4dc; }
+html[data-theme="dark"] .hero.is-light .title, html[data-theme="dark"] .hero.is-light .subtitle,
+html[data-theme="dark"] .hero.is-light strong, html[data-theme="dark"] .hero.is-light b { color: #eef0f4; }
+html[data-theme="dark"] code { color: #ff9cb0; background: #262a33; }
+html[data-theme="dark"] pre code { background: transparent; color: inherit; }
