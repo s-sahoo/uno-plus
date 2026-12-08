@@ -350,7 +350,7 @@
         <li><b>Fixed block size.</b> Training uses a constant block size of 8 from start to finish.</li>
         <li><b>Position-weighted loss.</b> Because verification stops at the first rejected token, an early error discards the rest of the block, whereas an error at the end costs only one token. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> weights the distillation loss at position \(j\) by \(w_j = e^{-j/(B-1)}\), decaying smoothly from 1.0 at the first position to \(e^{-1} \approx 0.37\) at the last so early tokens receive the strongest supervision.</li>
       </ul>
-      <p>This recipe is also substantially more efficient in both data and compute. On K2-Horizon-7B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> trains on 4.92B open-prompt tokens compared with up to 6.78B proprietary tokens for <span class="uno">Uno</span>, cutting training compute by 79% (from roughly 3,840 H200 GPU hours down to 823) while achieving 1.05× higher tokens per forward pass across math benchmarks and 1.40× on MBPP (Section 4.3.1).</p>
+      <p>This recipe is also substantially more efficient in both data and compute. On K2-Horizon-7B, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> trains on 4.92B open-prompt tokens compared with up to 6.78B proprietary tokens for <span class="uno">Uno</span>, cutting training compute by 79% (from roughly 3,840 H200 GPU hours down to 823) while reaching up to 1.16× higher tokens per forward pass on math benchmarks (AIME24) and 1.40× on MBPP (Section 4.3.1).</p>
 
       <h3 class="title is-4">3.2 Longer accepted drafts: a causal head</h3>
       <p>In a purely parallel draft pass, every position in the block is predicted independently. Even when hidden states encode rich context, two neighbouring positions can make individually plausible choices that clash when combined. After <i>"we flew in and visited"</i>, for instance, position 1 might pick <i>"New"</i> (toward <i>New York</i>) while position 2 independently picks <i>"Francisco"</i> (toward <i>San Francisco</i>), producing <i>"New Francisco"</i> and causing rejection at position 2.</p>
@@ -478,7 +478,7 @@
           </div>
         </div>
       </div>
-      <p class="up-caption"><b>Figure 5.</b> Change in throughput relative to AR on Qwen3.8-27B across input lengths (SPEED-Bench, H200, TP1, 4096-token outputs), for 64 concurrent requests (C=64) and a single request (C=1). Values below 0% are slower than AR. Each point is the best configuration of that method in that cell; for <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> this matches Table 1 except at 32k with C=64 (<code>B8</code>). At C=64, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is the fastest or tied for fastest at every input length, while DFlash2 and DSpine are slower than AR up to 8k.</p>
+      <p class="up-caption"><b>Figure 5.</b> Change in throughput relative to AR on Qwen3.8-27B across input lengths (SPEED-Bench, H200, TP1, 4096-token outputs), for 64 concurrent requests (C=64) and a single request (C=1). Values below 0% are slower than AR. Each point is the best configuration of that method in that cell. At C=64, <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is the fastest or tied for fastest at every input length, while DFlash2 and DSpine are slower than AR up to 8k.</p>
       <script>
         (function () {
           var fig = document.getElementById("fig-main"), img = document.getElementById("fig-main-img");
@@ -495,7 +495,7 @@
 
     <div class="content up-prose">
       <p>Under heavy serving load (\(C=64\)), <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> sustains a 17% to 27% end-to-end throughput gain over AR (1.17× to 1.27×) across all input lengths from 1k to 32k. Over the 1k to 8k range, both DFlash2 and DSpine fall below plain AR (0.73× to 0.91×), making <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> 1.34× to 1.59× faster than DFlash2 and 1.36× to 1.52× faster than DSpine. Two factors drive this high-load throughput lead: <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> carries zero per-request rollback state so the GPU admits far more active requests, and its schedule switches to compact blocks (<code>B4</code>, or <code>B8</code> at 32k) instead of overloading verification compute with fixed 16-token blocks like DSpine.</p>
-      <p>At single-request concurrency (\(C=1\)), draft-only INT4 with tree drafting lifts <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> throughput to 2.39× to 2.93× over AR (+139% to +193%), matching or edging out DFlash2 from 8k to 32k (peaking at 2.93× vs. 2.92× at 8k).</p>
+      <p>At single-request concurrency (\(C=1\)), draft-only INT4 with tree drafting lifts <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> throughput to 2.39× to 2.93× over AR (+139% to +193%), matching DFlash2 from 8k to 32k.</p>
       <p>Figure 6 compares the two released adapters, <code>IFM/K2-Horizon-7B-Uno</code> and <code>IFM/K2-Horizon-7B-Uno-Plus</code>, on K2-Horizon-7B under the z-lab protocol of Section 4.2 (GSM8K, MATH500, HumanEval, MBPP and MT-Bench, 4096-token outputs). Both run BF16 linear blocks on the same engine and node, and each uses its fastest block size (<code>B4</code>, <code>B8</code> or <code>B16</code>) at each concurrency. <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> is faster than <span class="uno">Uno</span> on every benchmark at every concurrency, by 1.33× at \(C=1\) and 1.12× at \(C=64\). With both fixed to <code>B8</code>, the gap stays between 1.23× and 1.27× at all five concurrencies.</p>
     </div>
     <div class="up-figure" id="fig-uno-vs-unoplus">
@@ -546,17 +546,17 @@
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.2 Causal head</h4>
-      <p>Figure 10 measures the effect of adding the causal head on K2-Horizon-7B. Across both linear blocks and draft trees, the causal head consistently increases acceptance length by 1.0% to 5.9%.</p>
+      <p>Figure 10 measures the effect of adding the causal head on K2-Horizon-7B. Across both linear blocks and draft trees, the causal head consistently increases acceptance length by 1.0% to 5.9%, and this carries through to serving speed: under the z-lab protocol, end-to-end throughput rises by 3.9% to 7.7% with 8- and 16-token blocks at every concurrency from \(C=1\) to \(C=64\).</p>
     </div>
 
     <div class="up-figure">
-      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head.svg" alt="Grouped bars of acceptance length without and with the causal head for B4, B8, B16 and three draft trees; the causal head is higher for every shape, by 1.0% to 5.9%."></div>
-      <p class="up-caption"><b>Figure 10.</b> Acceptance length without and with the causal head on K2-Horizon-7B, averaged across 12 benchmarks.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/abl_head_tput.svg?v=20261208b" alt="Curves of the end-to-end throughput gain from the causal head against concurrency C = 1, 8, 16, 32 and 64. B8: +5.8%, +5.5%, +6.5%, +3.9%, +5.5%. B16: +5.6%, +5.7%, +7.1%, +7.7%, +7.2%."></div>
+      <p class="up-caption"><b>Figure 10.</b> End-to-end throughput gain from the causal head on K2-Horizon-7B (z-lab protocol, H200, TP1, 4096-token outputs), geometric mean over GSM8K, MATH500, HumanEval, MBPP and MT-Bench. Both variants run on the same node.</p>
     </div>
 
     <div class="content up-prose">
       <h4 class="title is-5">4.3.3 Skip-layer LoRA</h4>
-      <p>Figure 11 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Halving the adapted layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours) while preserving acceptance length within minor run variation across all six draft shapes; sparsifying further to 25% of layers cuts training time by roughly 20%.</p>
+      <p>Figure 11 compares placing LoRA on all 36 layers versus half of the layers (18 layers) on K2-Horizon-7B. Halving the adapted layers cuts trainable parameters from 349M to 175M and reduces training time by 11.7% (from 6.34 to 5.60 hours) while preserving acceptance length across all six draft shapes; sparsifying further to 25% of layers cuts training time by roughly 20%.</p>
     </div>
 
     <div class="up-figure">
@@ -570,8 +570,8 @@
     </div>
 
     <div class="up-figure up-figure-narrow">
-      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg" alt="Grouped bars of speedup over AR at C=1 for a BF16 and an INT4 draft at six input lengths; INT4 is higher everywhere, by 11% to 22%."></div>
-      <p class="up-caption"><b>Figure 12.</b> Single-request speedup over AR by input length on Qwen3.8-27B (H200, TP1). Each bar uses the best draft shape at that precision. Draft-only INT4 lifts <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> from 1.92× to 2.53× up to 2.12× to 2.93×.</p>
+      <div class="up-chartbox"><img class="up-figimg" src="static/images/plots/int4_c1.svg?v=20261208a" alt="Curves of throughput relative to AR at C=1 for a BF16 and an INT4 draft across six input lengths, rounded to 0.1x. BF16: +100%, +110%, +150%, +120%, +110%, +90%. INT4: +140%, +150%, +190%, +160%, +140%, +110%."></div>
+      <p class="up-caption"><b>Figure 12.</b> Single-request speedup over AR by input length on Qwen3.8-27B (H200, TP1). Each point uses the best draft shape at that precision. Draft-only INT4 lifts <span class="unp"><span class="u">Uno</span><span class="p">-Plus</span></span> from 1.92× to 2.53× up to 2.12× to 2.93×.</p>
     </div>
 
     <div class="content up-prose">
